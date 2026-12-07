@@ -103,35 +103,47 @@ class _CameraScannerPageState extends State<CameraScannerPage>
 
   Future<void> _ensurePerms() async {
     // location permission
-    final locStatus = await Geolocator.checkPermission();
-    if (locStatus == LocationPermission.denied) {
-      await Geolocator.requestPermission();
+    try {
+      final locStatus = await Geolocator.checkPermission();
+      if (locStatus == LocationPermission.denied) {
+        await Geolocator.requestPermission();
+      }
+    } catch (_) {
+      // Location isn't available on this device; the scanner still opens.
     }
     // camera handled by plugin when initializing
   }
 
+  /// Location is optional: on devices without GPS/location services (or if
+  /// the fix is slow) this gives up quietly so the camera still starts.
   Future<void> _initLocation() async {
-    final en = await Geolocator.isLocationServiceEnabled();
-    if (!en) return;
-    var perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) {
-      perm = await Geolocator.requestPermission();
-    }
-    if (perm == LocationPermission.deniedForever ||
-        perm == LocationPermission.denied) {
-      return;
-    }
-
-    _pos = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.best);
-    Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.best, distanceFilter: 2),
-    ).listen((p) {
-      if (mounted) {
-        setState(() => _pos = p);
+    try {
+      final en = await Geolocator.isLocationServiceEnabled();
+      if (!en) return;
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
       }
-    });
+      if (perm == LocationPermission.deniedForever ||
+          perm == LocationPermission.denied) {
+        return;
+      }
+
+      Geolocator.getPositionStream(
+        locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.best, distanceFilter: 2),
+      ).listen((p) {
+        if (mounted) {
+          setState(() => _pos = p);
+        }
+      }, onError: (_) {});
+      final first = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.best,
+          timeLimit: const Duration(seconds: 8));
+      if (mounted) setState(() => _pos ??= first);
+    } catch (_) {
+      // No location hardware, service off, or timed out: keep going.
+    }
   }
 
   Future<void> _initHeading() async {

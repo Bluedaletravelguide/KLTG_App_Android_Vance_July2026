@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/models/listing_item.dart';
@@ -6,6 +7,8 @@ import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
 import 'generated/l10n.dart';
+import 'package:kltheguide/widgets/content_end_marker.dart';
+import 'widgets/content_safe_area.dart';
 
 class Stay extends StatefulWidget {
   const Stay({super.key});
@@ -66,7 +69,8 @@ class _StayState extends State<Stay> {
             ),
           ),
         ),
-        body: Container(
+        body: ContentSafeArea(child: TopBannerAdLayout(
+        child: Container(
           color: palette.background,
           child: TabBarView(
             children: [
@@ -77,6 +81,7 @@ class _StayState extends State<Stay> {
             ],
           ),
         ),
+      )),
       ),
     );
   }
@@ -107,14 +112,18 @@ class _StayTab extends StatelessWidget {
         return ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(vertical: 8),
-          itemCount: items.length,
-          itemBuilder: (context, index) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: ListingCard.fromItem(items[index], category: 'Stay'),
-          ),
+          // One extra slot for the "-END-" marker after the last entry.
+          itemCount: items.length + 1,
+          itemBuilder: (context, index) => index == items.length
+              ? const ContentEndMarker()
+              : Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: ListingCard.fromItem(items[index],
+                      index: index, category: 'Stay'),
+                ),
         );
       },
     );
   }
 }
-

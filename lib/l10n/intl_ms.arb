@@ -1,5 +1,13 @@
 {
     "@@locale": "ms",
+    "showLess": "Tunjukkan Kurang",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "Baca Lagi",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
   "appTitle": "KL The Guide",
   "@appTitle": {
     "description": "Tajuk aplikasi"
@@ -16,6 +24,42 @@
   "@language": {
     "description": "Label untuk tetapan bahasa"
   },
+    "appearance": "Penampilan",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "Cerah",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "Gelap",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "Warna Aksen",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "Pemberitahuan",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "Pop-up Promosi",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "Paparkan pop-up iklan dan baucar semasa aplikasi dibuka",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "Pemberitahuan Push",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "Dapatkan amaran tentang baucar, acara dan kemas kini baharu",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
+    },
   "home": "Laman Utama",
   "@home": {
     "description": "Label untuk skrin utama"

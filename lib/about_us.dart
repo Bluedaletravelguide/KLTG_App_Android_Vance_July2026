@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
+import 'package:kltheguide/theme/app_component_colors.dart';
 import 'package:kltheguide/theme/app_icons.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
@@ -7,6 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'generated/l10n.dart';
 import 'services/api_service.dart';
 import 'widgets/api_future_view.dart';
+import 'widgets/content_safe_area.dart';
 
 class AboutUsPage extends StatelessWidget {
   const AboutUsPage({super.key});
@@ -14,6 +16,11 @@ class AboutUsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
+    final theme = Theme.of(context);
+    final cards = theme.extension<AppComponentColors>() ??
+        (theme.brightness == Brightness.dark
+            ? AppComponentColors.dark
+            : AppComponentColors.light);
 
     return Scaffold(
       backgroundColor: palette.background,
@@ -32,7 +39,7 @@ class AboutUsPage extends StatelessWidget {
         ),
         actions: [AppBarMore(iconColor: palette.accent)],
       ),
-      body: ApiFutureView<Map<String, dynamic>>(
+      body: ContentSafeArea(child: ApiFutureView<Map<String, dynamic>>(
         load: fetchSiteInfo,
         builder: (context, info) => SingleChildScrollView(
           child: Column(
@@ -44,7 +51,7 @@ class AboutUsPage extends StatelessWidget {
                 child: Column(
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: palette.card,
                         borderRadius: BorderRadius.circular(20),
@@ -100,7 +107,7 @@ class AboutUsPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: palette.card,
                         borderRadius: BorderRadius.circular(20),
@@ -126,7 +133,7 @@ class AboutUsPage extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 28),
+              const SizedBox(height: 16),
 
               // Social Media Section
               Padding(
@@ -146,31 +153,27 @@ class AboutUsPage extends StatelessWidget {
                       children: [
                         _buildSocialMediaButton(
                           icon: Icons.facebook_sharp,
-                          color: Colors.blue,
+                          colors: cards.facebook,
                           label: 'Facebook',
                           url: field(info, 'facebook_url'),
-                          palette: palette,
                         ),
                         _buildSocialMediaButton(
                           icon: MyFlutterApp.instagram_1,
-                          color: Colors.pink,
+                          colors: cards.instagram,
                           label: 'Instagram',
                           url: field(info, 'instagram_url'),
-                          palette: palette,
                         ),
                         _buildSocialMediaButton(
                           icon: Icons.tiktok,
-                          color: Colors.black,
+                          colors: cards.tiktok,
                           label: 'TikTok',
                           url: field(info, 'tiktok_url'),
-                          palette: palette,
                         ),
                         _buildSocialMediaButton(
                           icon: Icons.public,
-                          color: palette.accent,
+                          colors: cards.website,
                           label: 'Website',
                           url: field(info, 'website_url'),
-                          palette: palette,
                         ),
                       ],
                     ),
@@ -178,33 +181,33 @@ class AboutUsPage extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 28),
+              const SizedBox(height: 16),
 
               // Version Section
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                // Same blue card as the Find Us cards: no shadow; the
+                // border (dark mode only) is drawn on top, adding no size.
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: palette.card,
+                    color: cards.appVersion.background,
                     borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.06),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                  ),
+                  foregroundDecoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: cards.appVersion.border),
                   ),
                   child: FutureBuilder<PackageInfo>(
                     future: PackageInfo.fromPlatform(),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Padding(
-                          padding: EdgeInsets.all(8.0),
+                        return Padding(
+                          padding: const EdgeInsets.all(8.0),
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
+                            color: cards.appVersion.label,
                           ),
                         );
                       } else if (snapshot.hasError) {
@@ -226,18 +229,28 @@ class AboutUsPage extends StatelessWidget {
 
                         return Column(
                           children: [
-                            Icon(
-                              Icons.info_outline_rounded,
-                              color: palette.accent,
-                              size: 32,
+                            // 32px icon in a white circle. The circle's
+                            // padding comes out of the gap below, so the
+                            // card keeps its height.
+                            Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: cards.appVersion.iconCircle,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.info_outline_rounded,
+                                color: cards.appVersion.icon,
+                                size: 32,
+                              ),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 6),
                             Text(
                               S.of(context).appVersion(appVersion, buildNumber),
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: palette.textPrimary,
+                                color: cards.appVersion.label,
                               ),
                             ),
                           ],
@@ -250,7 +263,7 @@ class AboutUsPage extends StatelessWidget {
 
               // Footer
               Padding(
-                padding: const EdgeInsets.only(bottom: 24),
+                padding: const EdgeInsets.only(bottom: 16),
                 child: Column(
                   children: [
                     Text(
@@ -274,7 +287,7 @@ class AboutUsPage extends StatelessWidget {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -313,44 +326,40 @@ class AboutUsPage extends StatelessWidget {
     );
   }
 
+  /// Find Us card: same blue card colors as Home's quick access cards
+  /// (from [AppComponentColors]); sizes unchanged. No shadow; the border
+  /// (dark mode only) is stroked on the shape, so it adds no size.
   Widget _buildSocialMediaButton({
     required IconData icon,
-    required Color color,
+    required ActionCardColors colors,
     required String label,
     required String url,
-    required HomePalette palette,
   }) {
+    final radius = BorderRadius.circular(16);
     return Material(
-      color: Colors.transparent,
+      color: colors.background,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: colors.border, width: 1),
+      ),
       child: InkWell(
         onTap: url.isEmpty ? null : () => UrlService.launchURL(url),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: radius,
         child: Container(
           width: 140,
           padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-          decoration: BoxDecoration(
-            color: palette.card,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.2),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
+                  color: colors.iconCircle,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   icon,
-                  color: color,
+                  color: colors.icon,
                   size: 32,
                 ),
               ),
@@ -360,7 +369,7 @@ class AboutUsPage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: palette.textPrimary,
+                  color: colors.label,
                 ),
               ),
             ],

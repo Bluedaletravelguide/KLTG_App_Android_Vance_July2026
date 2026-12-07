@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:kltheguide/models/home_banner.dart';
+import 'package:kltheguide/models/nearby_place.dart';
 import 'package:kltheguide/services/cache_service.dart';
 
 const String kApiUrl = 'https://www.kltheguide.com.my/admin/functions.php';
@@ -111,6 +113,67 @@ Future<List<Map<String, dynamic>>> fetchRawList(String action) {
   );
 }
 
+// appAdsSettings: app-wide settings (desiredVersion / desiredBuildNumber for
+// the update check, admobrandomswitch for interstitial ads). Fetched once
+// per session and shared; a failed request is retried on the next call.
+Future<Map<String, dynamic>>? _adsSettings;
+
+Future<Map<String, dynamic>> fetchAdsSettings() async {
+  final pending = _adsSettings ??= _loadAdsSettings();
+  try {
+    return await pending;
+  } catch (_) {
+    if (identical(_adsSettings, pending)) _adsSettings = null;
+    rethrow;
+  }
+}
+
+Future<Map<String, dynamic>> _loadAdsSettings() async {
+  final res = await http.post(Uri.parse(kApiUrl),
+      body: {'appAdsSettings': 'appAdsSettings'}).timeout(
+      const Duration(seconds: 15));
+  if (res.statusCode != 200) {
+    throw Exception('API appAdsSettings failed: ${res.statusCode}');
+  }
+  final decoded = jsonDecode(res.body);
+  if (decoded is! Map) {
+    throw Exception('appAdsSettings returned an unexpected shape');
+  }
+  return decoded.cast<String, dynamic>();
+}
+
+// Home banner carousel slides. Not cached: if the request fails the
+// carousel is hidden rather than showing stale banners. Entries without an
+// image are dropped.
+Future<List<HomeBanner>> fetchHomeBanners() async {
+  final res = await http.post(Uri.parse(kApiUrl),
+      body: {'appHomeBanners': '1'}).timeout(const Duration(seconds: 15));
+  if (res.statusCode != 200) {
+    throw Exception('API appHomeBanners failed: ${res.statusCode}');
+  }
+  final decoded = jsonDecode(res.body);
+  if (decoded is! List) return [];
+  return decoded
+      .whereType<Map>()
+      .map((e) => HomeBanner.fromJson(e.cast<String, dynamic>()))
+      .where((b) => b.image.isNotEmpty)
+      .toList();
+}
+
+// Banner impression (clicks: 0) / tap (clicks: 1) for the existing `banner`
+// handler. Fire and forget: never throws, never blocks the caller.
+void postHomeBannerStat(HomeBanner banner, {required bool clicked}) {
+  http
+      .post(Uri.parse(kApiUrl), body: {
+        'banner': '1',
+        'banner_name': banner.name,
+        'banner_filename': banner.filename,
+        'clicks': clicked ? '1' : '0',
+      })
+      .timeout(const Duration(seconds: 15))
+      .then((_) {}, onError: (_) {});
+}
+
 // Sends a Travel Buddy chat message (plus recent conversation history) to
 // the Gemini-backed appTravelBuddyAI action and returns {answer, quickReplies}.
 // history entries look like {'role': 'user'|'bot', 'text': '...'}.
@@ -135,6 +198,34 @@ Future<Map<String, dynamic>> fetchTravelBuddyAI(
     throw Exception('appTravelBuddyAI error: ${map['error']}');
   }
   return map;
+}
+
+// "Near me" search: places within [radiusKm] of (lat, lng), nearest first.
+// [category] is a NearMeQuery category key, or '' for all categories. Not
+// cached — results depend on where the user is standing.
+Future<NearbyPlacesResult> fetchNearbyPlaces({
+  required double lat,
+  required double lng,
+  String category = '',
+  double radiusKm = 5,
+  int limit = 20,
+}) async {
+  final res = await http.post(Uri.parse(kApiUrl), body: {
+    'appNearbyPlaces': '1',
+    'lat': lat.toString(),
+    'lng': lng.toString(),
+    'category': category,
+    'radius_km': radiusKm.toString(),
+    'limit': limit.toString(),
+  }).timeout(const Duration(seconds: 20));
+  if (res.statusCode != 200) {
+    throw Exception('API appNearbyPlaces failed: ${res.statusCode}');
+  }
+  final decoded = jsonDecode(res.body);
+  if (decoded is! Map) {
+    throw Exception('appNearbyPlaces returned an unexpected shape');
+  }
+  return NearbyPlacesResult.fromJson(decoded.cast<String, dynamic>());
 }
 
 // Strips a human-readable phone string (e.g. "+603-7886 9219") down to a

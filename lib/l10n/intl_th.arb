@@ -1,5 +1,13 @@
 {
     "@@locale": "th",
+    "showLess": "แสดงน้อยลง",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "อ่านเพิ่มเติม",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "คู่มือกรุงเทพ",
     "@appTitle": {
         "description": "ชื่อของแอปพลิเคชัน"
@@ -15,6 +23,42 @@
     "language": "ภาษา",
     "@language": {
         "description": "ป้ายกำกับสำหรับรายการตั้งค่าภาษา"
+    },
+    "appearance": "??????????????",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "?????",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "???",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "??????",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "????????????",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "???????????????",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "????????????????????????????????????",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "??????????????????",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "????????????????????????????? ??????? ?????????????",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "หน้าแรก",
     "@home": {

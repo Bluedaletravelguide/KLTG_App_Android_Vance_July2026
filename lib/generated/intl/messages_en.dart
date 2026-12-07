@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("Contest"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("Events"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("Accent Color"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -49,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL The Guide"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "april": MessageLookupByLibrary.simpleMessage("april"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "ASEAN Sculpture Garden",
@@ -180,6 +182,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Malaysia’s currency unit is divided into two. The term Ringgit Malaysia (RM) is used to refer to paper money. The denominations are RM1, RM5, RM10, RM 20, RM 50 and RM100. Whereas the coins are referred to as sen (cents). The denominations are 5 sen, 10 sen, 20 sen and 50 sen.",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("Currency"),
+    "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "Dataran Merdeka, also known as Merdeka Square, is KL s most well-known landmark.",
     ),
@@ -256,6 +259,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "Just 45 minutes away from KL, Genting Highlands is a cool hill station nestled in the cool mountain air and surrounded by a magnificent 100 million-year-old rainforest. If you want to escape the hustle and bustle of city life, Genting Highlands has a plethora of three and five-star properties with onsite eateries, facilities, impeccable service, and luxurious guestrooms with stunning mountain views.",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "Get alerts for new vouchers, events, and updates",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "Getting Around KL",
@@ -459,6 +465,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, City Centre, 50000 Kuala Lumpur",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("Light"),
     "lincKL": MessageLookupByLibrary.simpleMessage("The LINC KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "10:00 am - 10:00 pm (Daily)",
@@ -654,6 +661,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "No events this month",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "november": MessageLookupByLibrary.simpleMessage("November"),
     "october": MessageLookupByLibrary.simpleMessage("October"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -740,6 +748,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Press back again to exit",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage(
+      "Promotional Popups",
+    ),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage("Pulau Langkawi"),
     "pulauLangkawiContent": MessageLookupByLibrary.simpleMessage(
       "The island of Langkawi is home to some of the best beaches in Peninsular Malaysia. The island combines stretches of mountains and mangroves with glistening coastlines. Take a day trip to Pulau Dayang Bunting listed by UNESCO, feed the eagles and watch the monkeys swim for food. Or take your towel and sunbathe off on Pantai Cenang before you drink in a beachside bar. Another perk is that this island is duty-free, don\'t be afraid to release your inner shopaholic when you\'re there!",
@@ -748,10 +759,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "One of the largest islands off Malaysia\'s East Coast, Pulau Redang is renowned for its crystal clear waters and sandy white beaches. It is one of nine islands, forming a marine sanctuary park offering tourists the opportunity to snorkel and dive. The beach is full of soft white sand. You can see coral and fish just a few metres from the beach.",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage(
+      "Push Notifications",
+    ),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "The RapidKL Bus is commonly seen at most train stations and usually acts as a transit-based mode of transportation for passengers to directly get to their preferred destinations. Each trip on the bus can cost up to RM5.00 per trip which can be paid by using exact change or through tapping your Touch n’ Go card upon entry and exit. Helpline: 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("RapidKL Bus"),
+    "readMore": MessageLookupByLibrary.simpleMessage("Read More"),
     "recommendations": MessageLookupByLibrary.simpleMessage("Recommendations"),
     "restaurants": MessageLookupByLibrary.simpleMessage("Restaurants"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("The Ritz-Carlton"),
@@ -790,6 +805,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "Shop Until You Drop At Petaling Street",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "Show ad and voucher popups on launch",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("Show Less"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("Sightseeing"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "Sin Sze Si Ya Temple",

@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("प्रतियोगिता"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("इवेंट स्क्रीन"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("हमारे बारे में"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("??????? ???"),
     "address": MessageLookupByLibrary.simpleMessage("पता"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("एओन फैंटेसी"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -49,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL द गाइड"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("??????"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "आसियान स्कल्पचर गार्डन",
     ),
@@ -174,6 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "मलेशिया की मुद्रा इकाई दो भागों में विभाजित है। कागजी मुद्रा के लिए रिंगिट मलेशिया (RM) का उपयोग किया जाता है। इसके विभिन्न मूल्यवर्ग हैं: RM1, RM5, RM10, RM20, RM50, और RM100। जबकि सिक्कों को सेन (सेंट्स) कहा जाता है। इसके मूल्यवर्ग हैं: 5 सेन, 10 सेन, 20 सेन, और 50 सेन।",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("मुद्रा"),
+    "dark": MessageLookupByLibrary.simpleMessage("????"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "दातारन मर्डेका, जिसे मर्डेका स्क्वायर के नाम से भी जाना जाता है, KL का सबसे प्रसिद्ध स्थल है...",
     ),
@@ -247,6 +250,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "केएल से सिर्फ 45 मिनट की दूरी पर, जेंटिंग हाइलैंड्स एक ठंडी पहाड़ी स्टेशन है, जो ठंडी पहाड़ी हवा और 100 मिलियन साल पुराने शानदार वर्षावन से घिरा है। यदि आप शहरी जीवन की हलचल से दूर जाना चाहते हैं, तो जेंटिंग हाइलैंड्स में तीन और पांच सितारा होटलों की भरमार है, जिनमें रेस्तरां, सुविधाएँ, उत्कृष्ट सेवा और पहाड़ के सुंदर दृश्य वाले लक्जरी कमरे हैं।",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "?? ?????, ????? ?? ????? ?? ??? ????? ????",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "KL के आसपास यात्रा",
@@ -449,6 +455,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "जालान हैंग कस्तूरी, सिटी सेंटर, 50000 कुआलालंपुर",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("?????"),
     "lincKL": MessageLookupByLibrary.simpleMessage("द लिंक KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "सुबह 10:00 बजे - रात 10:00 बजे (रोजाना)",
@@ -638,6 +645,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "इस महीने कोई घटना नहीं है",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("???????"),
     "november": MessageLookupByLibrary.simpleMessage("नवंबर"),
     "october": MessageLookupByLibrary.simpleMessage("अक्टूबर"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -721,6 +729,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "बाहर निकलने के लिए पुनः बैक दबाएं",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("पिछला"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage("?????? ???-??"),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage(
       "पुलाऊ लंगकावी द्वीप",
     ),
@@ -731,10 +740,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "मलेशिया के पूर्वी तट के सबसे बड़े द्वीपों में से एक, पुलाऊ रेडांग अपने क्रिस्टल साफ पानी और सफेद रेत के समुद्र तटों के लिए प्रसिद्ध है। यह नौ द्वीपों में से एक है, जो एक समुद्री अभयारण्य पार्क का हिस्सा है, जो पर्यटकों को स्नॉर्कलिंग और डाइविंग का अवसर प्रदान करता है। समुद्र तट सफेद और नरम रेत से भरा हुआ है। आप समुद्र तट से कुछ ही मीटर की दूरी पर मूंगा और मछली देख सकते हैं।",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage("??? ???????"),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "रैपिडKL बस आमतौर पर अधिकांश ट्रेन स्टेशनों पर देखी जाती है और आमतौर पर यात्रियों को उनके गंतव्य तक सीधे पहुंचाने के लिए ट्रांज़िट आधारित परिवहन साधन के रूप में काम करती है। प्रत्येक यात्रा का खर्च RM5.00 प्रति यात्रा हो सकता है, जिसे सटीक राशि से या प्रवेश और निकास के समय अपने \'टच एन गो\' कार्ड को टैप करके भुगतान किया जा सकता है। हेल्पलाइन: 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("रैपिडKL बस"),
+    "readMore": MessageLookupByLibrary.simpleMessage("और पढ़ें"),
     "recommendations": MessageLookupByLibrary.simpleMessage("अनुशंसाएं"),
     "restaurants": MessageLookupByLibrary.simpleMessage("रेस्तरां"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("द रिट्ज-कार्लटन"),
@@ -774,6 +785,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "पेटलिंग स्ट्रीट पर खरीदारी करते रहें जब तक थक न जाएं",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "????? ?? ???????? ?? ????? ???-?? ??????",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("कम दिखाएँ"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("दर्शनीय स्थल"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "सिन स्ज़े सि या मंदिर",

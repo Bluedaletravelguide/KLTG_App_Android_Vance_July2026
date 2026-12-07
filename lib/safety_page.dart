@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
+import 'widgets/content_safe_area.dart';
 
 const _safetyTips = [
   'Use licensed taxis or e-hailing apps (e.g. Grab) rather than unmetered cabs.',
@@ -36,7 +37,7 @@ class SafetyPage extends StatelessWidget {
         ),
         actions: [AppBarMore(iconColor: palette.accent)],
       ),
-      body: SingleChildScrollView(
+      body: ContentSafeArea(child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +72,7 @@ class SafetyPage extends StatelessWidget {
               label: 'Mobile emergency (works even without a local SIM)',
               palette: palette,
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 16),
             Text(
               'Staying safe in KL',
               style: TextStyle(
@@ -83,7 +84,7 @@ class SafetyPage extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: palette.card,
                 borderRadius: BorderRadius.circular(20),
@@ -122,7 +123,7 @@ class SafetyPage extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
@@ -147,7 +148,7 @@ class _EmergencyCard extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => UrlService.launchURL('tel:$number'),
+        onTap: () => UrlService.callPhone(context, number),
         borderRadius: BorderRadius.circular(16),
         child: Semantics(
           button: true,

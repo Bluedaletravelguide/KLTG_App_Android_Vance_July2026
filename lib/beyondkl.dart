@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/home_page_v2.dart';
+import 'package:kltheguide/widgets/content_card.dart';
 import 'package:kltheguide/models/content_item.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/services/url_service.dart';
 
 import 'generated/l10n.dart';
+import 'package:kltheguide/widgets/content_end_marker.dart';
+import 'package:kltheguide/widgets/responsive_grid.dart';
+import 'widgets/content_safe_area.dart';
 
 class CardListWidget extends StatelessWidget {
   final List<ContentItem> data;
@@ -21,229 +27,120 @@ class CardListWidget extends StatelessWidget {
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 8),
-        itemCount: data.length,
+        // One extra slot for the "-END-" marker after the last entry.
+        itemCount: data.length + 1,
         itemBuilder: (context, index) {
+          if (index == data.length) return const ContentEndMarker();
           final item = data[index];
+          final hasMap = item.mapsUrl.isNotEmpty;
+          void openMap() => UrlService.launchURL(item.mapsUrl);
 
-          return Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: palette.card,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () {
-                  if (item.mapsUrl.isNotEmpty) {
-                    UrlService.launchURL(item.mapsUrl);
-                  }
-                },
-                borderRadius: BorderRadius.circular(16),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Image with overlay gradient
-                      Stack(
-                        children: [
-                          CachedNetworkImage(
-                            imageUrl: item.imageUrl,
-                            fit: BoxFit.cover,
-                            height: 220,
-                            width: double.infinity,
-                            memCacheHeight: 660,
-                            placeholder: (context, url) => Container(
-                              height: 220,
-                              color: palette.card,
-                              child: Center(
-                                child: CircularProgressIndicator(color: palette.accent),
-                              ),
-                            ),
-                            errorWidget: (context, url, error) => Container(
-                              height: 220,
-                              color: palette.card,
-                              child: const Icon(Icons.error, size: 50),
-                            ),
-                          ),
-                          if (item.mapsUrl.isNotEmpty)
-                            Positioned(
-                              top: 12,
-                              right: 12,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: palette.accent,
-                                  borderRadius: BorderRadius.circular(20),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.3),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.location_on,
-                                      color: Colors.white,
-                                      size: 16,
-                                    ),
-                                    SizedBox(width: 4),
-                                    Text(
-                                      'View Map',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-
-                      // Content Section
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Title with icon
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    color: palette.accent.withValues(alpha: 0.12),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Icon(
-                                    Icons.place,
-                                    color: palette.accent,
-                                    size: 20,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Text(
-                                    item.title,
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                      color: palette.textPrimary,
-                                      letterSpacing: 0.3,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-
-                            // Content/Description
-                            if (item.description.isNotEmpty)
-                              Container(
-                                padding: const EdgeInsets.all(14),
-                                decoration: BoxDecoration(
-                                  color: palette.accent.withValues(alpha: 0.06),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Icon(
-                                      Icons.info_outline,
-                                      size: 20,
-                                      color: palette.textSecondary,
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: Text(
-                                        item.description.replaceAll('\\n', '\n'),
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: palette.textSecondary,
-                                          height: 1.5,
-                                          letterSpacing: 0.2,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                            // Location Button (if location exists)
-                            if (item.mapsUrl.isNotEmpty) ...[
-                              const SizedBox(height: 16),
-                              SizedBox(
-                                width: double.infinity,
-                                child: Material(
-                                  color: palette.accent,
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: InkWell(
-                                    onTap: () => UrlService.launchURL(item.mapsUrl),
-                                    borderRadius: BorderRadius.circular(12),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 14,
-                                      ),
-                                      child: const Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            Icons.map_outlined,
-                                            color: Colors.white,
-                                            size: 20,
-                                          ),
-                                          SizedBox(width: 10),
-                                          Text(
-                                            'View on Map',
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 16,
-                                              letterSpacing: 0.5,
-                                            ),
-                                          ),
-                                          SizedBox(width: 4),
-                                          Icon(
-                                            Icons.arrow_forward_rounded,
-                                            color: Colors.white,
-                                            size: 18,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ],
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: ContentCard(
+              index: index,
+              title: item.title,
+              imageUrl: item.imageUrl,
+              imageHeight: 220,
+              memCacheHeight: 660,
+              borderRadius: 16,
+              description: item.description,
+              onTap: hasMap ? openMap : null,
+              imageOverlays: [
+                if (hasMap)
+                  Positioned(
+                    top: 12,
+                    right: 12,
+                    child: _ViewMapChip(palette: palette),
                   ),
-                ),
-              ),
+              ],
+              footer: hasMap
+                  ? _ViewOnMapButton(palette: palette, onTap: openMap)
+                  : null,
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _ViewMapChip extends StatelessWidget {
+  final HomePalette palette;
+  const _ViewMapChip({required this.palette});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: palette.accent,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.3),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.location_on, color: Colors.white, size: 16),
+          SizedBox(width: 4),
+          Text(
+            'View Map',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 12,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ViewOnMapButton extends StatelessWidget {
+  final HomePalette palette;
+  final VoidCallback onTap;
+  const _ViewOnMapButton({required this.palette, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: Material(
+        color: palette.accent,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: const Padding(
+            padding: EdgeInsets.symmetric(vertical: 14),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.map_outlined, color: Colors.white, size: 20),
+                SizedBox(width: 10),
+                Text(
+                  'View on Map',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                SizedBox(width: 4),
+                Icon(Icons.arrow_forward_rounded,
+                    color: Colors.white, size: 18),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -304,18 +201,17 @@ class BeyondKL extends StatelessWidget {
           ),
         ),
       ),
-      body: Container(
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: Container(
         color: palette.background,
-        child: GridView.builder(
+        // 2 / 3 / 4 columns by available width; re-lays out live on
+        // fold/unfold and rotation.
+        child: ResponsiveGrid(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 0.85,
-          ),
+          spacing: 12,
+          childAspectRatio: 0.85,
           itemCount: dataList.length,
-          itemBuilder: (context, index) {
+          itemBuilder: (context, index, tileWidth) {
             final item = dataList[index];
             return _BeyondKLGridTile(
               name: item["name"],
@@ -323,10 +219,12 @@ class BeyondKL extends StatelessWidget {
               icon: item["icon"],
               index: index,
               palette: palette,
+              titleFontSize: ResponsiveGrid.scaledFontSize(tileWidth, 15),
             );
           },
         ),
       ),
+      )),
     );
   }
 }
@@ -337,6 +235,7 @@ class _BeyondKLGridTile extends StatelessWidget {
   final IconData icon;
   final int index;
   final HomePalette palette;
+  final double titleFontSize;
 
   const _BeyondKLGridTile({
     required this.name,
@@ -344,6 +243,7 @@ class _BeyondKLGridTile extends StatelessWidget {
     required this.icon,
     required this.index,
     required this.palette,
+    this.titleFontSize = 15,
   });
 
   @override
@@ -354,7 +254,7 @@ class _BeyondKLGridTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          Navigator.pushNamed(context, '/beyondkl-$index',
+          pushNamedWithAd(context, '/beyondkl-$index',
               arguments: {'index': index});
         },
         child: Stack(
@@ -381,7 +281,10 @@ class _BeyondKLGridTile extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withValues(alpha: 0.75)],
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.75)
+                  ],
                   stops: const [0.4, 1.0],
                 ),
               ),
@@ -406,14 +309,17 @@ class _BeyondKLGridTile extends StatelessWidget {
                 name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Raleway',
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: titleFontSize,
                   fontWeight: FontWeight.w800,
                   height: 1.2,
-                  shadows: [
-                    Shadow(offset: Offset(0, 1), blurRadius: 3.0, color: Colors.black45),
+                  shadows: const [
+                    Shadow(
+                        offset: Offset(0, 1),
+                        blurRadius: 3.0,
+                        color: Colors.black45),
                   ],
                 ),
               ),
@@ -450,7 +356,8 @@ class _BeyondKLPage extends StatelessWidget {
           ),
         ),
       ),
-      body: ApiFutureView<List<Map<String, dynamic>>>(
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: ApiFutureView<List<Map<String, dynamic>>>(
         load: () => fetchList(action),
         isEmpty: (data) => data.isEmpty,
         builder: (context, data) {
@@ -467,6 +374,7 @@ class _BeyondKLPage extends StatelessWidget {
           return CardListWidget(data: items, palette: palette);
         },
       ),
+      )),
     );
   }
 }

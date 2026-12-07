@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/basket_service.dart';
 import 'package:kltheguide/services/api_service.dart';
+import 'widgets/content_safe_area.dart';
 
 const String _bankName = 'Alliance Bank Malaysia Berhad';
 const String _bankAccountName = 'Bluedale Publishing (M) Sdn Bhd';
@@ -441,7 +442,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
+      body: ContentSafeArea(child: SingleChildScrollView(
         controller: _scroll,
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         child: Column(
@@ -695,7 +696,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
             ]),
           ],
         ),
-      ),
+      )),
     );
   }
 }

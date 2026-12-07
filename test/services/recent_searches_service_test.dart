@@ -19,12 +19,12 @@ void main() {
     expect(await RecentSearchesService.getRecent(), ['SPA', 'shop']);
   });
 
-  test('add caps the list at 8 entries', () async {
+  test('add caps the list at 5 entries', () async {
     for (var i = 0; i < 10; i++) {
       await RecentSearchesService.add('query $i');
     }
     final recent = await RecentSearchesService.getRecent();
-    expect(recent, hasLength(8));
+    expect(recent, hasLength(5));
     expect(recent.first, 'query 9');
   });
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/main.dart';
 import 'package:kltheguide/services/onboarding_service.dart';
@@ -50,7 +51,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
   int _index = 0;
 
   @override
+  void initState() {
+    super.initState();
+    // No app open ad over onboarding.
+    AdCoordinator.instance.inOnboarding = true;
+  }
+
+  @override
   void dispose() {
+    AdCoordinator.instance.inOnboarding = false;
     _controller.dispose();
     super.dispose();
   }

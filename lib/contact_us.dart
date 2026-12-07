@@ -6,6 +6,7 @@ import 'package:kltheguide/services/url_service.dart';
 import 'generated/l10n.dart';
 import 'services/api_service.dart';
 import 'widgets/api_future_view.dart';
+import 'widgets/content_safe_area.dart';
 
 class ContactUsPage extends StatelessWidget {
   const ContactUsPage({super.key});
@@ -31,7 +32,7 @@ class ContactUsPage extends StatelessWidget {
         ),
         actions: [AppBarMore(iconColor: palette.accent)],
       ),
-      body: ApiFutureView<Map<String, dynamic>>(
+      body: ContentSafeArea(child: ApiFutureView<Map<String, dynamic>>(
         load: fetchSiteInfo,
         builder: (context, info) => SingleChildScrollView(
           child: Column(
@@ -97,7 +98,7 @@ class ContactUsPage extends StatelessWidget {
                       iconColor: Colors.blue,
                       title: S.of(context).phone,
                       subtitle: field(info, 'phone'),
-                      onTap: () => UrlService.launchURL(telUri(field(info, 'phone'))),
+                      onTap: () => UrlService.callPhone(context, field(info, 'phone')),
                       palette: palette,
                     ),
                     const SizedBox(height: 12),
@@ -126,14 +127,14 @@ class ContactUsPage extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
 
               // Working Hours Section
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: palette.card,
                     borderRadius: BorderRadius.circular(20),
@@ -178,11 +179,11 @@ class ContactUsPage extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 40),
+              const SizedBox(height: 20),
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -201,7 +202,7 @@ class ContactUsPage extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: palette.card,
             borderRadius: BorderRadius.circular(16),

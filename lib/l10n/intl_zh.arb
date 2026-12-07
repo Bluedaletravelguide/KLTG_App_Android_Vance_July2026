@@ -1,5 +1,13 @@
 {
     "@@locale": "zh",
+    "showLess": "收起",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "阅读更多",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "吉隆坡指南",
     "@appTitle": {
       "description": "应用程序的标题"
@@ -15,6 +23,42 @@
     "language": "语言",
     "@language": {
       "description": "语言设置项的标签"
+    },
+    "appearance": "??",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "??",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "??",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "???",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "??",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "????",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "?????????????",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "????",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "???????????????",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "首页",
     "@home": {

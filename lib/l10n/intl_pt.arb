@@ -1,5 +1,13 @@
 {
     "@@locale": "pt",
+    "showLess": "Mostrar menos",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "Ler mais",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "KL O Guia",
     "@appTitle": {
       "description": "O título do aplicativo"
@@ -15,6 +23,42 @@
     "language": "Idioma",
     "@language": {
       "description": "Rótulo para o item de configuração de idioma"
+    },
+    "appearance": "Apar?ncia",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "Claro",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "Escuro",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "Cor de destaque",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "Notifica??es",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "Pop-ups promocionais",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "Mostrar pop-ups de an?ncios e vouchers ao iniciar",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "Notifica??es push",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "Receba alertas sobre novos vouchers, eventos e atualiza??es",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "Início",
     "@home": {

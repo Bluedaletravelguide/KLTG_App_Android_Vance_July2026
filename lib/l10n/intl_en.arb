@@ -1,5 +1,13 @@
 {
     "@@locale": "en",
+    "showLess": "Show Less",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "Read More",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "KL The Guide",
     "@appTitle": {
       "description": "The title of the application"
@@ -16,6 +24,42 @@
   "@language": {
     "description": "Label for the language setting entry"
   },
+    "appearance": "Appearance",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "Light",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "Dark",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "Accent Color",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "Notifications",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "Promotional Popups",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "Show ad and voucher popups on launch",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "Push Notifications",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "Get alerts for new vouchers, events, and updates",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
+    },
     "home": "Home",
     "@home": {
       "description": "The home screen label"

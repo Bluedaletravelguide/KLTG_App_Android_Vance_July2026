@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("Paligsahan"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("Mga Kaganapan"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("Tungkol sa Amin"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("Kulay ng accent"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -49,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL Ang Gabay"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("Hitsura"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "ASEAN Sculpture Garden",
     ),
@@ -182,6 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ang yunit ng pera ng Malaysia ay nahahati sa dalawa. Ang terminong Ringgit Malaysia (RM) ay ginagamit upang tumukoy sa papel na pera. Ang mga denominasyon ay RM1, RM5, RM10, RM 20, RM 50 at RM100. Samantala, ang mga barya ay tinatawag na sen (sentimo). Ang mga denominasyon ay 5 sen, 10 sen, 20 sen at 50 sen.",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("Pera"),
+    "dark": MessageLookupByLibrary.simpleMessage("Madilim"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "Ang Dataran Merdeka, kilala rin bilang Merdeka Square, ay ang pinakakilalang palatandaan ng KL...",
     ),
@@ -259,6 +262,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "45 minuto lamang ang layo mula sa KL, ang Genting Highlands ay isang malamig na istasyon ng bundok na napapalibutan ng malamig na hangin sa bundok at napakagandang 100 milyong taong gulang na kagubatan. Kung nais mong takasan ang ingay ng lungsod, ang Genting Highlands ay may maraming mga three at five-star na hotel na may mga kainan, pasilidad, mahusay na serbisyo, at marangyang kuwartong may tanawin ng bundok.",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "Tumanggap ng mga alerto para sa mga bagong voucher, event, at update",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage("Paglibot sa KL"),
     "gleneagles": MessageLookupByLibrary.simpleMessage(
@@ -461,6 +467,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, Sentro ng Lungsod, 50000 Kuala Lumpur",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("Maliwanag"),
     "lincKL": MessageLookupByLibrary.simpleMessage("The LINC KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "10:00 am - 10:00 pm (Araw-araw)",
@@ -661,6 +668,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "Walang mga kaganapan ngayong buwan",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("Mga Notification"),
     "november": MessageLookupByLibrary.simpleMessage("Nobyembre"),
     "october": MessageLookupByLibrary.simpleMessage("Oktubre"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -751,6 +759,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pindutin muli ang back para lumabas",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Nakaraan"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage(
+      "Mga Promotional Popup",
+    ),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage(
       "Isla ng Pulau Langkawi",
     ),
@@ -761,10 +772,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "Isa sa pinakamalaking mga isla sa silangang baybayin ng Malaysia, kilala ang Pulau Redang sa kristal na malinaw na tubig at mapuputing buhangin na dalampasigan. Isa ito sa siyam na isla na bumubuo ng marine sanctuary park na nagbibigay ng pagkakataon sa mga turista na mag-snorkel at mag-dive. Ang dalampasigan ay puno ng malambot na puting buhangin. Makikita mo ang mga korales at isda sa ilang metro lamang mula sa dalampasigan.",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage(
+      "Mga Push Notification",
+    ),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "Ang RapidKL Bus ay karaniwang makikita sa karamihan ng mga istasyon ng tren at kadalasang nagsisilbing transit-based na transportasyon para sa mga pasahero upang makarating nang diretso sa kanilang napiling destinasyon. Bawat biyahe sa bus ay maaaring magkahalaga ng hanggang RM5.00 bawat biyahe na maaaring bayaran gamit ang eksaktong barya o sa pamamagitan ng pag-tap ng iyong Touch n Go card sa pagpasok at paglabas. Helpline: 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("RapidKL Bus"),
+    "readMore": MessageLookupByLibrary.simpleMessage("Magbasa Pa"),
     "recommendations": MessageLookupByLibrary.simpleMessage(
       "Mga Rekomendasyon",
     ),
@@ -806,6 +821,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "Mamili Hanggang Mapagod Sa Petaling Street",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "Ipakita ang mga ad at voucher popup sa pagbukas ng app",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("Ipakita ang Mas Kaunti"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("Pagpasyalan"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "Sin Sze Si Ya Temple",

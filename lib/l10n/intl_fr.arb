@@ -1,5 +1,13 @@
 {
     "@@locale": "fr",
+    "showLess": "Afficher moins",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "Lire la suite",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "KL Le Guide",
     "@appTitle": {
       "description": "Le titre de l'application"
@@ -15,6 +23,42 @@
     "language": "Langue",
     "@language": {
       "description": "Libellé de l'élément de paramètre de langue"
+    },
+    "appearance": "Apparence",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "Clair",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "Sombre",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "Couleur d?accentuation",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "Notifications",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "Fen?tres promotionnelles",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "Afficher les publicit?s et les coupons au lancement",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "Notifications push",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "Recevoir des alertes pour les nouveaux coupons, ?v?nements et mises ? jour",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "Accueil",
     "@home": {

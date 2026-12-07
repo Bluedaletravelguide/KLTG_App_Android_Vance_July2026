@@ -7,6 +7,7 @@ import 'package:kltheguide/models/trip_item.dart';
 import 'package:kltheguide/services/trip_planner_service.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/widgets/state_views.dart';
+import 'widgets/content_safe_area.dart';
 
 // Google's documented Maps URL API (not a guessed/fabricated link) — accepts
 // plain place names or addresses for origin/destination, no geocoding needed.
@@ -182,7 +183,7 @@ class _TripPlannerPageState extends State<TripPlannerPage> {
           ),
         ],
       ),
-      body: ValueListenableBuilder<List<TripDay>>(
+      body: ContentSafeArea(child: ValueListenableBuilder<List<TripDay>>(
         valueListenable: TripPlannerService.days,
         builder: (context, days, _) {
           if (days.isEmpty) {
@@ -337,7 +338,7 @@ class _TripPlannerPageState extends State<TripPlannerPage> {
             ],
           );
         },
-      ),
+      )),
     );
   }
 }

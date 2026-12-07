@@ -1,5 +1,13 @@
 {
     "@@locale": "hi",
+    "showLess": "कम दिखाएँ",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "और पढ़ें",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "KL द गाइड",
     "@appTitle": {
       "description": "एप्लिकेशन का शीर्षक"
@@ -15,6 +23,42 @@
     "language": "भाषा",
     "@language": {
       "description": "भाषा सेटिंग प्रविष्टि के लिए लेबल"
+    },
+    "appearance": "??????",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "?????",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "????",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "??????? ???",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "???????",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "?????? ???-??",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "????? ?? ???????? ?? ????? ???-?? ??????",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "??? ???????",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "?? ?????, ????? ?? ????? ?? ??? ????? ????",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "होम",
     "@home": {

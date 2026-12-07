@@ -1,16 +1,18 @@
 // ignore_for_file: camel_case_types
 
 import 'package:flutter/material.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/models/content_item.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import 'package:kltheguide/services/ad_config.dart';
 import 'package:pdfrx/pdfrx.dart';
+import 'package:kltheguide/widgets/responsive_grid.dart';
+import 'widgets/content_safe_area.dart';
 
 class CardListWidget extends StatelessWidget {
   final List<ContentItem> data;
@@ -31,7 +33,7 @@ class CardListWidget extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               if (item.description != '') {
-                Navigator.push(
+                pushWithAd(
                   context,
                   MaterialPageRoute(
                     builder: (context) => PdfViewerPage(
@@ -160,7 +162,7 @@ class CardListWidget extends StatelessWidget {
                     ],
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(16),
                     child: Row(
                       children: [
                         Expanded(
@@ -275,7 +277,8 @@ class Ebook extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: palette.background,
-      body: Column(
+      body: TopBannerAdLayout(
+        child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
@@ -304,27 +307,27 @@ class Ebook extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: GridView.builder(
+            // 2 / 3 / 4 columns by available width; re-lays out live on
+            // fold/unfold and rotation.
+            child: ResponsiveGrid(
               padding: const EdgeInsets.all(16),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.65,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
+              spacing: 16,
+              childAspectRatio: 0.65,
               itemCount: dataList.length,
-              itemBuilder: (context, index) {
+              itemBuilder: (context, index, tileWidth) {
                 final item = dataList[index];
                 return CardItem(
                   name: item["name"],
                   image: item["image"],
                   index: index,
                   palette: palette,
+                  titleFontSize: ResponsiveGrid.scaledFontSize(tileWidth, 16),
                 );
               },
             ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -335,6 +338,7 @@ class CardItem extends StatelessWidget {
   final String image;
   final int index;
   final HomePalette palette;
+  final double titleFontSize;
 
   const CardItem({
     super.key,
@@ -342,13 +346,14 @@ class CardItem extends StatelessWidget {
     required this.image,
     required this.index,
     required this.palette,
+    this.titleFontSize = 16,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, '/ebook-$index', arguments: {
+        pushNamedWithAd(context, '/ebook-$index', arguments: {
           'index': {index}
         });
       },
@@ -413,12 +418,12 @@ class CardItem extends StatelessWidget {
                     children: [
                       Text(
                         name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
-                          fontSize: 16,
+                          fontSize: titleFontSize,
                           fontWeight: FontWeight.bold,
                           height: 1.2,
-                          shadows: [
+                          shadows: const [
                             Shadow(
                               color: Colors.black45,
                               offset: Offset(0, 1),
@@ -452,12 +457,18 @@ class CardItem extends StatelessWidget {
                               size: 14,
                             ),
                             const SizedBox(width: 6),
-                            const Text(
-                              'Read Now',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                            // Shrinks with an ellipsis on narrow tiles or
+                            // large system text instead of overflowing.
+                            const Flexible(
+                              child: Text(
+                                'Read Now',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
@@ -506,7 +517,8 @@ class _Ebook_viewState extends State<Ebook_view> {
         ),
         actions: [AppBarMore(iconColor: palette.accent)],
       ),
-      body: ApiFutureView<List<Map<String, dynamic>>>(
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: ApiFutureView<List<Map<String, dynamic>>>(
         load: () => fetchList('appEbook', category: widget.category),
         isEmpty: (data) => data.isEmpty,
         builder: (context, data) {
@@ -520,6 +532,7 @@ class _Ebook_viewState extends State<Ebook_view> {
           return CardListWidget(data: items, palette: palette);
         },
       ),
+      )),
     );
   }
 }
@@ -640,7 +653,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
         ),
         actions: [AppBarMore(iconColor: palette.accent)],
       ),
-      body: StreamBuilder<FileResponse>(
+      body: ContentSafeArea(child: StreamBuilder<FileResponse>(
         stream: _fileStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
@@ -660,89 +673,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           final progress = data is DownloadProgress ? data.progress : null;
           return _loading(palette, progress);
         },
-      ),
-    );
-  }
-}
-
-class MyAdBanner extends StatefulWidget {
-  final dynamic index;
-
-  const MyAdBanner({super.key, this.index});
-
-  @override
-  _MyAdBannerState createState() => _MyAdBannerState();
-}
-
-class _MyAdBannerState extends State<MyAdBanner> {
-  late BannerAd _bannerAd;
-  bool isAdLoaded = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    MobileAds.instance.initialize();
-
-    _bannerAd = BannerAd(
-      adUnitId: AdConfig.bannerAdUnitId,
-      size: AdSize.fullBanner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) {
-          setState(() {
-            isAdLoaded = true;
-          });
-        },
-        onAdFailedToLoad: (ad, error) {},
-      ),
-    );
-
-    _bannerAd.load();
-  }
-
-  @override
-  void dispose() {
-    _bannerAd.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = HomePalette.of(context);
-
-    return AlertDialog(
-      backgroundColor: palette.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
-      content: SizedBox(
-        height: _bannerAd.size.height.toDouble(),
-        width: _bannerAd.size.width.toDouble(),
-        child: AdWidget(
-          ad: _bannerAd,
-        ),
-      ),
-      actions: [
-        if (isAdLoaded)
-          TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: palette.accent,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            ),
-            onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.pushNamed(context, '/ebook-${widget.index}',
-                  arguments: {
-                    'index': {widget.index}
-                  });
-            },
-            child: const Text(
-              'Continue',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-      ],
+      )),
     );
   }
 }

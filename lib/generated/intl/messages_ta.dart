@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("போட்டி"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("நிகழ்வு திரை"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("எங்களைப் பற்றி"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("??????? ?????"),
     "address": MessageLookupByLibrary.simpleMessage("முகவரி"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon பேண்டஸி"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -49,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL வழிகாட்டி"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("???????"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "ஆசியான் சிற்பக் பூங்கா",
     ),
@@ -182,6 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "மலேசியாவின் நாணய அலகு இரண்டு வகையில் பிரிக்கப்பட்டுள்ளது. காகிதக் காசோலைகளை குறிக்க Ringgit Malaysia (RM) என்பதைக் குறிப்பிடுகிறோம். RM1, RM5, RM10, RM20, RM50 மற்றும் RM100 என நாணயங்களின் வகைகள் உள்ளன. நாணயக் காசுகள் சேன் (சில வரையறைகள்) என அழைக்கப்படுகின்றன. சேன் 5, 10, 20 மற்றும் 50 சேன் வகைகள் உள்ளன.",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("நாணயம்"),
+    "dark": MessageLookupByLibrary.simpleMessage("?????"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "மெர்டேக்கா சதுக்கம் (Dataran Merdeka) என்பது கோலாலம்பூரின் மிகவும் பிரபலமான சின்னமாகும்...",
     ),
@@ -261,6 +264,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "குவாலா லம்பூரில் இருந்து 45 நிமிடங்கள் தொலைவில் உள்ள ஜெண்டிங் மலைகள், குளிர்ந்த மலைக்காற்றால் சூழப்பட்டுள்ள ஒரு மலை நிலையமாகும், 100 மில்லியன் ஆண்டுகள் பழமையான மழைக்காடுகளால் சூழப்பட்டுள்ளது. நகரத்தின் அவசரத்திலிருந்து வெளியேற விரும்பினால், ஜெண்டிங் மலைகளில் மூன்று மற்றும் ஐந்து நட்சத்திர ஹோட்டல்கள், உணவகங்கள், வசதிகள், சிறந்த சேவை மற்றும் மலை காட்சியுடன் பிரமாண்ட அறைகள் உள்ளன.",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "????? ???????????, ?????????? ??????? ???????????????????? ??????????????? ?????????",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "KL சுற்றி செல்லும் வழிகள்",
@@ -457,6 +463,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, நகர மையம், 50000 கோலாலம்பூர்",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("???"),
     "lincKL": MessageLookupByLibrary.simpleMessage("தி லின்க் KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "காலை 10:00 மணி - இரவு 10:00 மணி (தினசரி)",
@@ -638,6 +645,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "இந்த மாதத்தில் நிகழ்வுகள் இல்லை",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("????????????"),
     "november": MessageLookupByLibrary.simpleMessage("நவம்பர்"),
     "october": MessageLookupByLibrary.simpleMessage("அக்டோபர்"),
     "operatingHours": MessageLookupByLibrary.simpleMessage("வேலை நேரம்"),
@@ -724,6 +732,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "வெளியேறவும் மீண்டும் பின்தொடர்பை அழுத்தவும்",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("முந்தையது"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage(
+      "??????? ????-??????",
+    ),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage(
       "புலாவு லங்காவி தீவு",
     ),
@@ -734,10 +745,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "மலேசியாவின் கிழக்கு கடற்கரையின் மிகப்பெரிய தீவுகளில் ஒன்று, புலாவு ரெடாங் தனது கண்ணாடி போன்று சுத்தமான நீருக்கும் வெண்மையான மணற்கரைக்காகவும் பிரபலமாக உள்ளது. இது மரைன் புனித பூங்காவை உருவாக்கும் ஒன்பது தீவுகளில் ஒன்று, சுற்றுலா பயணிகளுக்கு ஸ்னோர்கிளிங் மற்றும் டைவிங் வாய்ப்புகளை வழங்குகிறது. கடற்கரை மென்மையான வெண்மணலால் நிரம்பியிருக்கிறது. கடற்கரை அருகே சில மீட்டர்கள் தொலைவில் பவளப் பாறைகள் மற்றும் மீன்களை காணலாம்.",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage(
+      "???? ????????????",
+    ),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "ரேபிட் KL பஸ் பொதுவாக ரயில் நிலையங்களில் கண்டு பிடிக்கப்படுகிறது மற்றும் பயணிகளை நேரடியாக தங்களின் சொந்த இடங்களுக்கு எடுத்துச் செல்லும் போக்குவரத்து முறையாக செயல்படுகிறது. ஒவ்வொரு பயணத்திற்கும் RM5.00 வரை செலவு செய்யலாம், இது சரியான நாணயத்தில் செலுத்தப்படவோ அல்லது Touch n Go கார்டைப் பயன்படுத்தி செலுத்தப்படலாம். உதவி அழைப்பு: 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("ரேபிட் KL பஸ்"),
+    "readMore": MessageLookupByLibrary.simpleMessage("மேலும் படிக்க"),
     "recommendations": MessageLookupByLibrary.simpleMessage("பரிந்துரைகள்"),
     "restaurants": MessageLookupByLibrary.simpleMessage("உணவகங்கள்"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("தி ரிட்ஸ்-கார்ல்டன்"),
@@ -777,6 +792,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "பேட்டாலிங் வீதியில் நீங்கள் தூங்குவதை வரை விற்பனை செய்யுங்கள்",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "???????????? ????????? ??????? ???????? ????-???????? ??????",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("குறைவாகக் காட்டு"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("ஊர்வலம்"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "சின் ஸி ஸி யா கோவில்",
