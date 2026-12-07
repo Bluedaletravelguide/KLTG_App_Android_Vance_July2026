@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:kltheguide/theme/app_icons.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'constants/app_colors.dart';
+import 'theme/app_component_colors.dart';
+import 'theme/app_surface.dart';
 import 'generated/l10n.dart';
 import 'bookmarks_page.dart';
 import 'camera_scanner_page.dart';
@@ -13,14 +17,26 @@ import 'services/url_service.dart';
 import 'services/weather_service.dart';
 import 'travel_tools_page.dart';
 import 'trip_planner_page.dart';
-import 'widgets/quick_access_tile.dart';
+import 'widgets/home_banner_carousel.dart';
+import 'widgets/action_card.dart';
+import 'widgets/guidebook_chip.dart';
+import 'widgets/purchase_book_popup.dart' show kPurchaseRoute;
+import 'widgets/ad_overlap.dart';
+import 'widgets/app_banner_ad.dart';
+import 'widgets/travel_buddy_button.dart';
+import 'widgets/responsive_grid.dart';
 
 // Redesigned Home tab (magazine-style greeting + weather + highlight cards).
 // Kept alongside the classic `HomeScreen` in home_page.dart — see the
 // "Home Design" toggle in Settings, which lets users switch back instantly.
 class HomeScreenV2 extends StatefulWidget {
   final ValueChanged<int>? onNavigateToTab;
-  const HomeScreenV2({super.key, this.onNavigateToTab});
+
+  /// Owned by the main screen so its AppBar logo can scroll Home to the top
+  /// and show a divider once Home is scrolled.
+  final ScrollController? scrollController;
+
+  const HomeScreenV2({super.key, this.onNavigateToTab, this.scrollController});
 
   @override
   State<HomeScreenV2> createState() => _HomeScreenV2State();
@@ -97,12 +113,12 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
   }
 
   void _openHighlight(int index, List<String> titles) {
-    Navigator.pushNamed(context, '/highlights-$index',
+    pushNamedWithAd(context, '/highlights-$index',
         arguments: {'index': index, 'titles': titles});
   }
 
   void _openRecommendation(int index, List<String> titles) {
-    Navigator.pushNamed(context, '/rmd-$index',
+    pushNamedWithAd(context, '/rmd-$index',
         arguments: {'index': index, 'titles': titles});
   }
 
@@ -129,52 +145,67 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
         .map((k) => field(_recommendationsImages, k))
         .toList();
 
+    // Side gutter scales a little with screen width: tight on small phones,
+    // roomier on tablets, while content is capped so it never stretches
+    // edge-to-edge on very wide screens.
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final gutter = screenWidth < 360 ? 12.0 : 16.0;
+
     return Scaffold(
       backgroundColor: palette.background,
       body: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 130),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildGreetingHeader(palette),
-                const SizedBox(height: 24),
-                _buildQuickAccess(palette),
-                const SizedBox(height: 30),
-                _buildPrintGuideBanner(palette),
-                const SizedBox(height: 30),
-                _buildSectionTitle(S.of(context).klHighlights, palette),
-                const SizedBox(height: 14),
-                _buildHighlightsGrid(
-                    highlightImages, titlesHighlights, palette),
-                const SizedBox(height: 30),
-                _buildSectionTitle(S.of(context).recommendations, palette),
-                const SizedBox(height: 14),
-                _buildRecommendationsRow(rmdImages, titlesRmd, palette),
-                const SizedBox(height: 30),
-                _buildSectionTitle('Stay Connected', palette),
-                const SizedBox(height: 14),
-                _buildStayConnected(palette),
-              ],
+            controller: widget.scrollController,
+            // Bottom padding = button offset + button height + 16, so every
+            // item (incl. the banner) can scroll fully clear above it.
+            padding: EdgeInsets.fromLTRB(gutter, 8, gutter,
+                TravelBuddyButton.contentBottomPadding(context)),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 960),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildTopSection(palette),
+                    const SizedBox(height: 16),
+                    _buildQuickAccess(palette),
+                    // Inline banner: 12px below the cards, then the usual
+                    // 20px gap; takes no space until an ad loads.
+                    const AppBannerAd(padding: EdgeInsets.only(top: 12)),
+                    const SizedBox(height: 20),
+                    _buildSectionTitle(S.of(context).klHighlights, palette),
+                    const SizedBox(height: 10),
+                    _buildHighlightsGrid(
+                        highlightImages, titlesHighlights, palette),
+                    const SizedBox(height: 20),
+                    _buildSectionTitle(S.of(context).recommendations, palette),
+                    const SizedBox(height: 10),
+                    _buildRecommendationsGrid(rmdImages, titlesRmd, palette),
+                    const SizedBox(height: 20),
+                    _buildSectionTitle('Stay Connected', palette),
+                    const SizedBox(height: 10),
+                    _buildStayConnected(palette),
+                  ],
+                ),
+              ),
             ),
           ),
           Positioned(
-            right: 20,
-            bottom: kBottomNavigationBarHeight + 20,
-            child: FloatingActionButton(
-              heroTag: 'home-v2-chat-fab',
-              elevation: 3,
-              tooltip: 'KL Buddy',
-              backgroundColor: palette.accent,
-              foregroundColor: Colors.white,
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const TravelBuddyPage()),
-                );
-              },
-              child: const Icon(Icons.forum_rounded),
+            right: gutter,
+            bottom: TravelBuddyButton.bottomOffset,
+            // Hidden while it would cover the AdMob banner.
+            child: AdAvoidingFloating(
+              child: TravelBuddyButton(
+                palette: palette,
+                maxWidth: screenWidth - gutter * 2,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const TravelBuddyPage()),
+                  );
+                },
+              ),
             ),
           ),
         ],
@@ -182,35 +213,65 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
     );
   }
 
-  Widget _buildGreetingHeader(HomePalette palette) {
-    // Greeting gets the full row width to itself so it never has to fight
-    // the quick-action buttons for space and wrap awkwardly; the scan and
-    // weather chips sit on their own row underneath.
+  // Top of Home: search bar (full width), then the banner carousel 12px
+  // below it, then the camera + weather row. The logo lives in the AppBar.
+  Widget _buildTopSection(HomePalette palette) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 6),
-        Text(
-          'Discover Kuala Lumpur today',
-          style: TextStyle(
-            fontFamily: 'Raleway',
-            fontSize: 14,
-            color: palette.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 18),
         _buildSearchBar(palette),
-        const SizedBox(height: 14),
+        // Collapses to nothing (gap included) when there are no banners, so
+        // the camera + weather row moves up under the search bar.
+        const HomeBannerCarousel(padding: EdgeInsets.only(top: 12)),
+        const SizedBox(height: 10),
         Row(
           children: [
             _buildScanButton(palette),
             const SizedBox(width: 10),
-            _buildWeatherCard(palette),
+            Expanded(child: _buildWeatherAndGuidebook(palette)),
           ],
         ),
       ],
     );
   }
+
+  /// Weather chip, 8px gap, then the "Get the Guidebook" chip filling the
+  /// rest of the row at the weather chip's height. The weather chip keeps
+  /// its natural width (max 200) but gives way, ellipsizing its text, so the
+  /// guidebook chip always keeps a usable minimum width.
+  Widget _buildWeatherAndGuidebook(HomePalette palette) {
+    final compact = MediaQuery.sizeOf(context).width < 380;
+    return LayoutBuilder(builder: (context, constraints) {
+      const gap = 8.0;
+      final minGuidebook = compact ? 112.0 : 150.0;
+      final weatherMax =
+          (constraints.maxWidth - gap - minGuidebook).clamp(0.0, 200.0);
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Centered so the stretch doesn't change the weather chip.
+            Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: weatherMax),
+                child: _buildWeatherCard(palette),
+              ),
+            ),
+            const SizedBox(width: gap),
+            Expanded(
+              child: GuidebookChip(
+                compact: compact,
+                // Same destination as the physical-copy popup's "Buy Now".
+                onTap: () => Navigator.of(context).pushNamed(kPurchaseRoute),
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  static const double _searchBarHeight = 52;
 
   Widget _buildSearchBar(HomePalette palette) {
     // A tappable "fake" search bar, not a real text field — matches the
@@ -232,28 +293,29 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
             button: true,
             label: 'Search shops, stays, spas, medical tourism, and Beyond KL',
             child: Container(
-              height: 52,
+              height: _searchBarHeight,
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                color: palette.card,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
+              decoration: AppSurface.decoration(context,
+                  borderRadius: BorderRadius.circular(16)),
+              foregroundDecoration: AppSurface.outline(context,
+                  borderRadius: BorderRadius.circular(16)),
               child: Row(
                 children: [
                   Icon(Icons.search, color: palette.textSecondary, size: 22),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      'Search shops, stays, spas…',
-                      style: TextStyle(
-                          color: palette.textSecondary, fontSize: 14.5),
+                    // Never truncated: on very narrow widths or large font
+                    // settings the placeholder scales down instead.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Search shops, stays, spas…',
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                            color: palette.textSecondary, fontSize: 14.5),
+                      ),
                     ),
                   ),
                 ],
@@ -268,10 +330,8 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
   Widget _buildScanButton(HomePalette palette) {
     return Tooltip(
       message: 'Scan a landmark',
-      child: Material(
-        color: palette.card,
-        shape: const CircleBorder(),
-        elevation: 0,
+      child: AppSurfaceCard(
+        circle: true,
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: () {
@@ -280,18 +340,8 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
               MaterialPageRoute(builder: (_) => const CameraScannerPage()),
             );
           },
-          child: Container(
+          child: Padding(
             padding: const EdgeInsets.all(13),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
             child:
                 Icon(Icons.camera_alt_rounded, color: palette.accent, size: 21),
           ),
@@ -324,17 +374,10 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
           child: Container(
             constraints: const BoxConstraints(maxWidth: 200),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: palette.card,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
+            decoration: AppSurface.decoration(context,
+                borderRadius: BorderRadius.circular(20)),
+            foregroundDecoration: AppSurface.outline(context,
+                borderRadius: BorderRadius.circular(20)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -412,8 +455,11 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
         ],
       );
     }
-    return SizedBox(
-      height: 280,
+    // Height follows the available width so the mosaic keeps its shape on
+    // small phones and doesn't become a thin strip on tablets.
+    return LayoutBuilder(
+      builder: (context, constraints) => SizedBox(
+      height: (constraints.maxWidth * 0.68).clamp(200.0, 380.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -427,7 +473,7 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
               onTap: () => _openHighlight(0, titles),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             flex: 5,
             child: Column(
@@ -441,7 +487,7 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
                     onTap: () => _openHighlight(1, titles),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 Expanded(
                   child: _HighlightTile(
                     imageUrl: images[2],
@@ -456,108 +502,36 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
           ),
         ],
       ),
+    ),
     );
   }
 
-  Widget _buildRecommendationsRow(
+  // Recommendations as a static grid of cards (no horizontal slider), styled
+  // like the website: photo card with a white label pill + accent arrow
+  // anchored to the bottom. Uses the shared ResponsiveGrid breakpoints
+  // (2 / 3 / 4 columns), so it matches the category pages.
+  Widget _buildRecommendationsGrid(
       List<String> images, List<String> titles, HomePalette palette) {
-    return SizedBox(
-      height: 190,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: images.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
-        itemBuilder: (context, index) {
-          return SizedBox(
-            width: 200,
-            child: _HighlightTile(
-              imageUrl: images[index],
-              title: titles[index],
-              titleFontSize: 15,
-              palette: palette,
-              onTap: () => _openRecommendation(index, titles),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildPrintGuideBanner(HomePalette palette) {
-    void openGuide() {
-      Navigator.pushNamed(context, '/merchandise');
-    }
-
-    return Column(
-      children: [
-        Material(
-          color: Theme.of(context).colorScheme.primary,
-          borderRadius: const BorderRadius.all(Radius.circular(11)),
-          child: InkWell(
-            onTap: openGuide,
-            borderRadius: const BorderRadius.all(Radius.circular(11)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-              child: Row(
-                children: [
-                  const Icon(Icons.menu_book_outlined,
-                      color: Colors.white, size: 24),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Prefer the physical copy?',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          'Get the printed guide delivered to you.',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.95),
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+    const spacing = 10.0;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final tileWidth =
+            ResponsiveGrid.tileWidthFor(constraints.maxWidth, spacing: spacing);
+        return ResponsiveGrid(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          spacing: spacing,
+          // Slightly taller cards on narrow tiles so the photo still reads.
+          childAspectRatio: tileWidth < 200 ? 1.15 : 1.5,
+          itemCount: images.length,
+          itemBuilder: (context, index, _) => _RecommendationCard(
+            imageUrl: images[index],
+            title: titles.length > index ? titles[index] : '',
+            palette: palette,
+            onTap: () => _openRecommendation(index, titles),
           ),
-        ),
-        const SizedBox(height: 10),
-        Material(
-          color: palette.card,
-          borderRadius: BorderRadius.circular(11),
-          child: InkWell(
-            onTap: openGuide,
-            borderRadius: BorderRadius.circular(11),
-            child: SizedBox(
-              height: 42,
-              width: double.infinity,
-              child: Center(
-                child: Text(
-                  'Get your copy →',
-                  style: TextStyle(
-                    color: palette.textPrimary,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -565,7 +539,8 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
   // buried in the shared ⋮ menu — Home is always one tap away via the
   // bottom nav, so this costs nothing extra for the common case.
   Widget _buildQuickAccess(HomePalette palette) {
-    final actions = <(IconData, String, VoidCallback)>[
+    final colors = Theme.of(context).extension<AppComponentColors>()!;
+    final actions = <(IconData, String, VoidCallback, ActionCardColors)>[
       (
         Icons.card_travel,
         'My Trip',
@@ -573,80 +548,84 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
               context,
               MaterialPageRoute(builder: (_) => const TripPlannerPage()),
             ),
+        colors.myTrip,
       ),
       (
         Icons.bookmark_outline,
-        'Bookmarks',
+        'Saved',
         () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const BookmarkPage()),
             ),
+        colors.saved,
       ),
       (
         Icons.explore_outlined,
-        'Travel Tools',
+        'Tools',
         () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const TravelToolsPage()),
             ),
+        colors.tools,
       ),
       (
         Icons.notifications_none_rounded,
-        'Notifications',
+        'Alerts',
         () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const NotificationInboxPage()),
             ),
+        colors.alerts,
       ),
     ];
-    return Row(
-      children: [
-        for (int i = 0; i < actions.length; i++) ...[
-          if (i != 0) const SizedBox(width: 10),
-          Expanded(
-            child: QuickAccessTile(
-              icon: actions[i].$1,
-              label: actions[i].$2,
-              palette: palette,
-              onTap: actions[i].$3,
-            ),
-          ),
-        ],
-      ],
-    );
+    return _buildActionRow(actions);
   }
 
   Widget _buildStayConnected(HomePalette palette) {
-    final actions = <(IconData, String, VoidCallback)>[
+    final colors = Theme.of(context).extension<AppComponentColors>()!;
+    final actions = <(IconData, String, VoidCallback, ActionCardColors)>[
       (
-        MyFlutterApp.instagram_1,
-        'Follow us on Instagram',
+        FontAwesomeIcons.instagram,
+        'Instagram',
         () => _launchSocial('instagram_url'),
+        colors.instagram,
       ),
       (
-        MyFlutterApp.whatsapp,
-        'Message us on WhatsApp',
+        FontAwesomeIcons.whatsapp,
+        'WhatsApp',
         () => _launchSocial('whatsapp', transform: whatsappUri),
+        colors.whatsapp,
       ),
       (
         Icons.support_agent_rounded,
-        'Contact Support',
+        'Support',
         () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => ContactUsPage()),
             ),
+        colors.support,
       ),
     ];
+    return _buildActionRow(actions);
+  }
+
+  Widget _buildActionRow(
+    List<(IconData, String, VoidCallback, ActionCardColors)> actions,
+  ) {
     return Row(
       children: [
         for (int i = 0; i < actions.length; i++) ...[
           if (i != 0) const SizedBox(width: 10),
           Expanded(
-            child: QuickAccessTile(
+            child: ActionCard(
               icon: actions[i].$1,
               label: actions[i].$2,
-              palette: palette,
               onTap: actions[i].$3,
+              backgroundColor: actions[i].$4.background,
+              borderColor: actions[i].$4.border,
+              iconColor: actions[i].$4.icon,
+              iconCircleColor: actions[i].$4.iconCircle,
+              labelColor: actions[i].$4.label,
             ),
           ),
         ],
@@ -732,8 +711,8 @@ class _HighlightTile extends StatelessWidget {
                       color: palette.accent,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Text(
-                      'Read More',
+                    child: Text(
+                      S.of(context).readMore,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 11,
@@ -751,6 +730,107 @@ class _HighlightTile extends StatelessWidget {
   }
 }
 
+// Website-style recommendation card: full-bleed photo, rounded corners, and a
+// compact white label pill with an accent "open" icon at the bottom centre.
+class _RecommendationCard extends StatelessWidget {
+  final String imageUrl;
+  final String title;
+  final VoidCallback onTap;
+  final HomePalette palette;
+
+  const _RecommendationCard({
+    required this.imageUrl,
+    required this.title,
+    required this.onTap,
+    required this.palette,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: title,
+      child: Material(
+        color: palette.card,
+        borderRadius: BorderRadius.circular(12),
+        clipBehavior: Clip.antiAlias,
+        elevation: 1,
+        shadowColor: Colors.black26,
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CachedNetworkImage(
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                memCacheWidth: 600,
+                placeholder: (context, url) => Container(color: palette.card),
+                errorWidget: (context, url, error) => Container(
+                  color: palette.card,
+                  child: Icon(Icons.image_not_supported_outlined,
+                      color: palette.textSecondary),
+                ),
+              ),
+              Positioned(
+                left: 8,
+                right: 8,
+                bottom: 10,
+                child: Center(
+                  child: ExcludeSemantics(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 5),
+                            // Secondary small card style: white + soft
+                            // shadow (light), outlined surface (dark).
+                            decoration: AppSurface.decoration(context,
+                                borderRadius: const BorderRadius.horizontal(
+                                    left: Radius.circular(6))),
+                            foregroundDecoration: AppSurface.outline(context,
+                                borderRadius: const BorderRadius.horizontal(
+                                    left: Radius.circular(6))),
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: palette.textPrimary,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 5, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: palette.accent,
+                            borderRadius: const BorderRadius.horizontal(
+                                right: Radius.circular(6)),
+                          ),
+                          child: const Icon(Icons.open_in_new_rounded,
+                              color: Colors.white, size: 15),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// Entry point to the AI chat: KL The Guide logo + "Chat with Travel Buddy".
+// Shrinks its label (never overflows) on narrow screens.
 class _ForecastSheet extends StatefulWidget {
   final HomePalette palette;
 
@@ -875,19 +955,19 @@ enum AccentPreset {
       };
 
   Color get lightAccent => switch (this) {
-        AccentPreset.blue => const Color(0xFF3B6FE0),
-        AccentPreset.coral => const Color(0xFFE07856),
-        AccentPreset.green => const Color(0xFF3F9D63),
-        AccentPreset.purple => const Color(0xFF8B5FBF),
-        AccentPreset.teal => const Color(0xFF2E9C9C),
+        AccentPreset.blue => AppColors.brandAccent,
+        AccentPreset.coral => AppColors.accentCoralLight,
+        AccentPreset.green => AppColors.accentGreenLight,
+        AccentPreset.purple => AppColors.accentPurpleLight,
+        AccentPreset.teal => AppColors.accentTealLight,
       };
 
   Color get darkAccent => switch (this) {
-        AccentPreset.blue => const Color(0xFF6FA0F0),
-        AccentPreset.coral => const Color(0xFFE8836F),
-        AccentPreset.green => const Color(0xFF6BC28A),
-        AccentPreset.purple => const Color(0xFFAB85D9),
-        AccentPreset.teal => const Color(0xFF5DC2C2),
+        AccentPreset.blue => AppColors.brandAccentDarkMode,
+        AccentPreset.coral => AppColors.accentCoralDark,
+        AccentPreset.green => AppColors.accentGreenDark,
+        AccentPreset.purple => AppColors.accentPurpleDark,
+        AccentPreset.teal => AppColors.accentTealDark,
       };
 }
 
@@ -930,16 +1010,16 @@ class HomePalette {
 
     if (isDark) {
       return HomePalette(
-        background: const Color(0xFF1C1A17),
-        card: const Color(0xFF2A2622),
+        background: AppColors.pageBackgroundDark,
+        card: AppColors.surfaceDark,
         textPrimary: const Color(0xFFF5EFE6),
         textSecondary: const Color(0xFFBBB2A4),
         accent: accent,
       );
     }
     return HomePalette(
-      background: const Color(0xFFF8F3EA),
-      card: Colors.white,
+      background: AppColors.pageBackgroundLight,
+      card: AppColors.surfaceLight,
       textPrimary: const Color(0xFF2B2420),
       textSecondary: const Color(0xFF7A7168),
       accent: accent,

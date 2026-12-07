@@ -1,10 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
+import 'package:kltheguide/widgets/content_card.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'generated/l10n.dart';
 import 'services/api_service.dart';
+import 'package:kltheguide/widgets/content_end_marker.dart';
+import 'widgets/content_safe_area.dart';
 
 AppBar _subPageAppBar({
   required BuildContext context,
@@ -43,7 +47,8 @@ class GlancePage extends StatelessWidget {
         title: S.of(context).klAtAGlance,
         palette: palette,
       ),
-      body: SingleChildScrollView(
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -57,15 +62,18 @@ class GlancePage extends StatelessWidget {
                   imageUrl:
                       'https://new.kltheguide.com.my/assets/img/highlights/kl@aglance.jpg',
                   fit: BoxFit.cover,
-                  height: 250,
+                  height: (MediaQuery.sizeOf(context).width * 0.6)
+                      .clamp(180.0, 360.0),
                   width: double.infinity,
                   memCacheHeight: 750,
                   placeholder: (context, url) => Container(
-                    height: 250,
+                    height: (MediaQuery.sizeOf(context).width * 0.6)
+                        .clamp(180.0, 360.0),
                     color: palette.card,
                     child: Center(
                       child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(palette.accent),
+                        valueColor:
+                            AlwaysStoppedAnimation<Color>(palette.accent),
                       ),
                     ),
                   ),
@@ -111,12 +119,12 @@ class GlancePage extends StatelessWidget {
 
             // Content Section
             Padding(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: palette.card,
                       borderRadius: BorderRadius.circular(20),
@@ -140,7 +148,7 @@ class GlancePage extends StatelessWidget {
                             color: palette.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                         Text(
                           S.of(context).klDescription2,
                           textAlign: TextAlign.justify,
@@ -153,12 +161,14 @@ class GlancePage extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const ContentEndMarker(),
                 ],
               ),
             ),
           ],
         ),
       ),
+      )),
     );
   }
 }
@@ -171,7 +181,8 @@ const Map<String, dynamic> _transportImages = {
   'lrt': 'https://new.kltheguide.com.my/asset-backups/opt/LRT_Logo.jpg',
   'mrt': 'https://new.kltheguide.com.my/asset-backups/opt/MRT_Logo.jpg',
   'ktm': 'https://new.kltheguide.com.my/asset-backups/opt/KTM_Logo.jpg',
-  'monorail': 'https://new.kltheguide.com.my/asset-backups/opt/Monorai_Logo.jpg',
+  'monorail':
+      'https://new.kltheguide.com.my/asset-backups/opt/Monorai_Logo.jpg',
   'bus': 'https://new.kltheguide.com.my/asset-backups/opt/RapidKL_Logo.jpg',
 };
 
@@ -189,7 +200,9 @@ class GetAround extends StatelessWidget {
         title: S.of(context).gettingAroundKL,
         palette: palette,
       ),
-      body: MyList(context: context, images: _transportImages, palette: palette),
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: MyList(context: context, images: _transportImages, palette: palette),
+      )),
     );
   }
 }
@@ -239,126 +252,21 @@ class MyList extends StatelessWidget {
     return Container(
       color: palette.background,
       child: ListView.builder(
-        padding: const EdgeInsets.all(16.0),
-        itemCount: items.length,
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        // One extra slot for the "-END-" marker after the last entry.
+        itemCount: items.length + 1,
         itemBuilder: (context, index) {
+          if (index == items.length) return const ContentEndMarker();
           return Padding(
-            padding: const EdgeInsets.only(bottom: 20.0),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 15,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Card(
-                  color: palette.card,
-                  elevation: 0,
-                  margin: EdgeInsets.zero,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Image with badge
-                      Stack(
-                        children: [
-                          CachedNetworkImage(
-                            imageUrl: items[index].imageUrl,
-                            fit: BoxFit.cover,
-                            height: 200,
-                            width: double.infinity,
-                            memCacheHeight: 600,
-                            placeholder: (context, url) => Container(
-                              height: 200,
-                              color: palette.card,
-                              child: Center(
-                                child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    palette.accent,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            top: 16,
-                            left: 16,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: palette.accent,
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.2),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    Icons.directions_transit_rounded,
-                                    color: Colors.white,
-                                    size: 16,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    'Option ${index + 1}',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      // Content
-                      Padding(
-                        padding: const EdgeInsets.all(20.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              items[index].text,
-                              style: TextStyle(
-                                fontSize: 22.0,
-                                fontWeight: FontWeight.bold,
-                                color: palette.textPrimary,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                            const SizedBox(height: 12.0),
-                            Text(
-                              items[index].content,
-                              style: TextStyle(
-                                fontSize: 16.0,
-                                height: 1.5,
-                                color: palette.textSecondary,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            padding: const EdgeInsets.only(bottom: 12.0),
+            child: ContentCard(
+              index: index,
+              title: items[index].text,
+              imageUrl: items[index].imageUrl,
+              borderRadius: 20,
+              titleFontSize: 22,
+              descriptionFontSize: 16,
+              description: items[index].content,
             ),
           );
         },
@@ -407,7 +315,9 @@ class TravelTips extends StatelessWidget {
         title: S.of(context).travelTips,
         palette: palette,
       ),
-      body: MyList2(tips: _travelTips, palette: palette),
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: MyList2(tips: _travelTips, palette: palette),
+      )),
     );
   }
 }
@@ -446,103 +356,33 @@ class MyList2 extends StatelessWidget {
     return Container(
       color: palette.background,
       child: ListView.builder(
-        padding: const EdgeInsets.all(16.0),
-        itemCount: items.length,
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        // One extra slot for the "-END-" marker after the last entry.
+        itemCount: items.length + 1,
         itemBuilder: (context, index) {
+          if (index == items.length) return const ContentEndMarker();
+          final item = items[index];
+          void open() => UrlService.launchURL(item.goto);
           return Padding(
-            padding: const EdgeInsets.only(bottom: 20.0),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => UrlService.launchURL(items[index].goto),
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: items[index].color.withValues(alpha: 0.2),
-                        blurRadius: 15,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Card(
-                      color: palette.card,
-                      elevation: 0,
-                      margin: EdgeInsets.zero,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Icon banner — these 4 categories don't have real
-                          // per-topic photos to show (see the comment above
-                          // _travelTips), so a big colored icon stands in for
-                          // a photo instead of a misleadingly-shared one.
-                          Container(
-                            height: 120,
-                            width: double.infinity,
-                            color: items[index].color.withValues(alpha: 0.12),
-                            child: Center(
-                              child: Icon(
-                                items[index].icon,
-                                color: items[index].color,
-                                size: 56,
-                              ),
-                            ),
-                          ),
-
-                          // Content
-                          Padding(
-                            padding: const EdgeInsets.all(20.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  _getLocalizedTitle(index, context),
-                                  style: TextStyle(
-                                    fontSize: 22.0,
-                                    fontWeight: FontWeight.bold,
-                                    color: palette.textPrimary,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                                const SizedBox(height: 12.0),
-                                Text(
-                                  _getLocalizedContent(index, context),
-                                  style: TextStyle(
-                                    fontSize: 16.0,
-                                    height: 1.5,
-                                    color: palette.textSecondary,
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.open_in_new_rounded,
-                                      color: items[index].color,
-                                      size: 18,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Learn More',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: items[index].color,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+            padding: const EdgeInsets.only(bottom: 12.0),
+            child: ContentCard(
+              index: index,
+              title: _getLocalizedTitle(index, context),
+              description: _getLocalizedContent(index, context),
+              borderRadius: 20,
+              titleFontSize: 22,
+              descriptionFontSize: 16,
+              onTap: open,
+              onReadMore: open,
+              // Icon banner — these 4 categories don't have real per-topic
+              // photos (see the comment above _travelTips), so a big colored
+              // icon stands in for a photo instead of a misleadingly-shared one.
+              media: Container(
+                height: 96,
+                width: double.infinity,
+                color: item.color.withValues(alpha: 0.12),
+                child: Center(
+                  child: Icon(item.icon, color: item.color, size: 56),
                 ),
               ),
             ),

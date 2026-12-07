@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/currency_service.dart';
 import 'package:kltheguide/widgets/state_views.dart';
+import 'widgets/content_safe_area.dart';
 
 class CurrencyConverterPage extends StatefulWidget {
   const CurrencyConverterPage({super.key});
@@ -70,7 +71,7 @@ class _CurrencyConverterPageState extends State<CurrencyConverterPage> {
           ),
         ),
       ),
-      body: _loading
+      body: ContentSafeArea(child: _loading
           ? Center(child: CircularProgressIndicator(color: palette.accent))
           : _error
               ? ErrorStateView(
@@ -138,7 +139,7 @@ class _CurrencyConverterPageState extends State<CurrencyConverterPage> {
                       ),
                     ),
                   ],
-                ),
+                )),
     );
   }
 }

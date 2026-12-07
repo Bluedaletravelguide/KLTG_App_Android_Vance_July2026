@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
+import 'widgets/content_safe_area.dart';
 
 class _Phrase {
   final String english;
@@ -50,7 +51,7 @@ class PhrasebookPage extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView.builder(
+      body: ContentSafeArea(child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         itemCount: _phrases.length,
         itemBuilder: (context, index) {
@@ -86,7 +87,7 @@ class PhrasebookPage extends StatelessWidget {
             ),
           );
         },
-      ),
+      )),
     );
   }
 }

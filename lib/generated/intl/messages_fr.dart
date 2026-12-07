@@ -28,6 +28,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("Concours"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("Écran des événements"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("À propos de nous"),
+    "accentColor": MessageLookupByLibrary.simpleMessage(
+      "Couleur d?accentuation",
+    ),
     "address": MessageLookupByLibrary.simpleMessage("Adresse"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -49,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL Le Guide"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("Apparence"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "Jardin de sculptures de l ASEAN",
     ),
@@ -180,6 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "L\'unité monétaire de la Malaisie est divisée en deux. Le terme Ringgit Malaisien (RM) est utilisé pour désigner l\'argent en papier. Les coupures sont de RM1, RM5, RM10, RM20, RM50 et RM100. Quant aux pièces, elles sont appelées sen (centimes). Les dénominations sont 5 sen, 10 sen, 20 sen et 50 sen.",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("Monnaie"),
+    "dark": MessageLookupByLibrary.simpleMessage("Sombre"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "Dataran Merdeka, également connue sous le nom de Place de l Indépendance, est le monument le plus connu de KL...",
     ),
@@ -255,6 +260,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "À seulement 45 minutes de KL, Genting Highlands est une station de montagne rafraîchissante entourée par l\'air frais de la montagne et une magnifique forêt tropicale de 100 millions d\'années. Si vous souhaitez échapper à l\'agitation de la vie urbaine, Genting Highlands propose une multitude d\'hôtels trois et cinq étoiles avec restaurants, installations, service impeccable, et chambres luxueuses offrant des vues imprenables sur la montagne.",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "Recevoir des alertes pour les nouveaux coupons, ?v?nements et mises ? jour",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "Se déplacer dans KL",
@@ -463,6 +471,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, Centre-ville, 50000 Kuala Lumpur",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("Clair"),
     "lincKL": MessageLookupByLibrary.simpleMessage("The LINC KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "10h00 - 22h00 (Tous les jours)",
@@ -659,6 +668,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "Aucun événement ce mois-ci",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "november": MessageLookupByLibrary.simpleMessage("Novembre"),
     "october": MessageLookupByLibrary.simpleMessage("Octobre"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -749,6 +759,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Appuyez de nouveau pour quitter",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Précédent"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage(
+      "Fen?tres promotionnelles",
+    ),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage(
       "Île de Pulau Langkawi",
     ),
@@ -759,10 +772,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "L\'une des plus grandes îles de la côte est de la Malaisie, Pulau Redang est renommée pour ses eaux cristallines et ses plages de sable blanc. C\'est l\'une des neuf îles qui forment un parc marin sanctuaire, offrant aux touristes la possibilité de faire du snorkeling et de la plongée. La plage est composée d\'un sable blanc et doux. Vous pouvez voir des coraux et des poissons à quelques mètres de la plage.",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage(
+      "Notifications push",
+    ),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "Le Bus RapidKL est couramment vu à la plupart des stations de train et sert généralement de mode de transport en transit pour permettre aux passagers de rejoindre directement leur destination préférée. Chaque trajet en bus coûte jusqu\'à RM5.00 par trajet, payable en espèces exactes ou en utilisant la carte Touch n’ Go. Ligne d\'assistance : 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("Bus RapidKL"),
+    "readMore": MessageLookupByLibrary.simpleMessage("Lire la suite"),
     "recommendations": MessageLookupByLibrary.simpleMessage("Recommandations"),
     "restaurants": MessageLookupByLibrary.simpleMessage("Restaurants"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("Le Ritz-Carlton"),
@@ -802,6 +819,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "Faites du shopping jusqu à épuisement à Petaling Street",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "Afficher les publicit?s et les coupons au lancement",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("Afficher moins"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("Visites touristiques"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "Temple Sin Sze Si Ya",

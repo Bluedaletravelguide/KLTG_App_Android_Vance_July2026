@@ -1,5 +1,13 @@
 {
     "@@locale": "es",
+    "showLess": "Mostrar menos",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "Leer más",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "KL La Guía",
     "@appTitle": {
         "description": "El título de la aplicación"
@@ -15,6 +23,42 @@
     "language": "Idioma",
     "@language": {
         "description": "Etiqueta para el elemento de configuración de idioma"
+    },
+    "appearance": "Apariencia",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "Claro",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "Oscuro",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "Color de acento",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "Notificaciones",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "Ventanas promocionales",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "Mostrar anuncios y cupones al iniciar",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "Notificaciones push",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "Recibe alertas de nuevos cupones, eventos y actualizaciones",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "Inicio",
     "@home": {

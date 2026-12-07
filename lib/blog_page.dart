@@ -1,4 +1,7 @@
 import 'package:html/parser.dart' as html_parser;
+import 'package:kltheguide/widgets/ad_overlap.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +18,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 import 'package:kltheguide/bookmarks_page.dart';
 import 'package:kltheguide/widgets/state_views.dart';
+import 'package:kltheguide/widgets/content_end_marker.dart';
+import 'widgets/content_safe_area.dart';
 
 // Cached by post id so re-opening an article — even after leaving and
 // returning to the Blog tab — skips the DOM walk entirely instead of
@@ -116,14 +121,16 @@ class _BlogListScreenState extends State<BlogListScreen> {
       fetch: () async {
         const apiKey = String.fromEnvironment('BLOGGER_API_KEY');
         const blogId = '1732826187557117921';
-        final apiUrl = 'https://www.googleapis.com/blogger/v3/blogs/$blogId/posts?'
+        final apiUrl =
+            'https://www.googleapis.com/blogger/v3/blogs/$blogId/posts?'
             'key=$apiKey'
             '&maxResults=$maxResults'
             '${pageToken != null ? '&pageToken=$pageToken' : ''}'
             '&fetchImages=true';
 
-        final response =
-            await http.get(Uri.parse(apiUrl)).timeout(const Duration(seconds: 15));
+        final response = await http
+            .get(Uri.parse(apiUrl))
+            .timeout(const Duration(seconds: 15));
         if (response.statusCode != 200) {
           throw Exception(
             'Blogger API failed: ${response.statusCode} '
@@ -265,7 +272,7 @@ class _BlogListScreenState extends State<BlogListScreen> {
     // Sanitizing is a synchronous full-DOM walk — it's done inside
     // ArticlePage on a background isolate instead of here, so tapping an
     // article never blocks the tap/transition on that work.
-    Navigator.push(
+    pushWithAd(
       context,
       MaterialPageRoute(
         builder: (context) => ArticlePage(article: article),
@@ -308,297 +315,335 @@ class _BlogListScreenState extends State<BlogListScreen> {
 
     return Scaffold(
       backgroundColor: palette.background,
-      floatingActionButton: FloatingActionButton.small(
-        tooltip: 'Saved Blogs',
-        backgroundColor: palette.accent,
-        child: const Icon(Icons.bookmarks_outlined, color: Colors.white),
-        onPressed: () async {
-          // Open Saved (BookmarkPage)
-          await Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const BookmarkPage()),
-          );
-          // Refresh UI on return (updates bookmark icons/count, etc.)
-          if (mounted) setState(() {});
-        },
+      // Hidden while it would cover the AdMob banner.
+      floatingActionButton: AdAvoidingFloating(
+        child: FloatingActionButton.small(
+          tooltip: 'Saved Blogs',
+          backgroundColor: palette.accent,
+          child: const Icon(Icons.bookmarks_outlined, color: Colors.white),
+          onPressed: () async {
+            // Open Saved (BookmarkPage)
+            await Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const BookmarkPage()),
+            );
+            // Refresh UI on return (updates bookmark icons/count, etc.)
+            if (mounted) setState(() {});
+          },
+        ),
       ),
-      body: Column(
+      body: TopBannerAdLayout(
+        child: Column(
         children: [
           _buildNewHeader(palette),
           Expanded(
             child: blogPosts.isEmpty && hasError
                 ? ErrorStateView(
-                    message: 'Could not load articles.\nCheck your connection and try again.',
+                    message:
+                        'Could not load articles.\nCheck your connection and try again.',
                     onRetry: _fetchInitialBlogPosts,
                   )
                 : blogPosts.isEmpty && isLoading
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircularProgressIndicator(color: palette.accent),
-                        const SizedBox(height: 16),
-                        Text(
-                          'Loading articles...',
-                          style: TextStyle(
-                            color: palette.textSecondary,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : RefreshIndicator(
-                    onRefresh: _fetchInitialBlogPosts,
-                    color: palette.accent,
-                    child: ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(16),
-              itemCount: blogPosts.length + 1,
-              itemBuilder: (context, index) {
-                if (index == blogPosts.length) {
-                  if (isLoading) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 32),
-                      child: Center(
-                        child: CircularProgressIndicator(color: palette.accent),
-                      ),
-                    );
-                  } else if (loadMoreError) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Center(
-                        child: Material(
-                          color: palette.card,
-                          elevation: 2,
-                          borderRadius: BorderRadius.circular(30),
-                          child: InkWell(
-                            onTap: _fetchMoreBlogPosts,
-                            borderRadius: BorderRadius.circular(30),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: palette.card,
-                                borderRadius: BorderRadius.circular(30),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    "Couldn't load more — tap to retry",
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                      color: palette.accent,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Icon(
-                                    Icons.refresh,
-                                    color: palette.accent,
-                                  ),
-                                ],
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircularProgressIndicator(color: palette.accent),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Loading articles...',
+                              style: TextStyle(
+                                color: palette.textSecondary,
+                                fontSize: 16,
                               ),
                             ),
-                          ),
+                          ],
                         ),
-                      ),
-                    );
-                  } else if (nextPageToken != null) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Center(
-                        child: Material(
-                          color: palette.card,
-                          elevation: 2,
-                          borderRadius: BorderRadius.circular(30),
-                          child: InkWell(
-                            onTap: _fetchMoreBlogPosts,
-                            borderRadius: BorderRadius.circular(30),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: palette.card,
-                                borderRadius: BorderRadius.circular(30),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    'Load More',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: palette.accent,
-                                    ),
+                      )
+                    : RefreshIndicator(
+                        onRefresh: _fetchInitialBlogPosts,
+                        color: palette.accent,
+                        child: ListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          // Bottom = FAB margin (16) + small FAB height (40)
+                          // + 16, so content always scrolls clear above it.
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 72),
+                          itemCount: blogPosts.length + 1,
+                          itemBuilder: (context, index) {
+                            if (index == blogPosts.length) {
+                              if (isLoading) {
+                                return Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 32),
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                        color: palette.accent),
                                   ),
-                                  const SizedBox(width: 8),
-                                  Icon(
-                                    Icons.expand_circle_down_outlined,
-                                    color: palette.accent,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  } else {
-                    return const SizedBox.shrink();
-                  }
-                }
-
-                final post = blogPosts[index];
-                final imageUrl = post['images'][0]['url'];
-                final formattedPublishedDate = formatDate(post['published']);
-                final bookmarked = isBookmarked(post);
-
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: GestureDetector(
-                    onTap: () => _navigateToArticlePage(post),
-                    onLongPress: () => toggleBookmark(post, palette),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: palette.card,
-                        borderRadius: BorderRadius.circular(28),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(28),
-                                ),
-                                child: CachedNetworkImage(
-                                  imageUrl: imageUrl,
-                                  fit: BoxFit.cover,
-                                  height: 220,
-                                  width: double.infinity,
-                                  memCacheHeight: 660,
-                                  placeholder: (context, url) => Container(
-                                    height: 220,
-                                    color: palette.card,
-                                    child: Center(
-                                      child: CircularProgressIndicator(color: palette.accent),
-                                    ),
-                                  ),
-                                  errorWidget: (context, url, error) =>
-                                      Container(
-                                    height: 220,
-                                    color: palette.card,
-                                    child: const Icon(
-                                      Icons.broken_image_outlined,
-                                      size: 48,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                top: 12,
-                                right: 12,
-                                child: Material(
-                                  color: Colors.white.withValues(alpha: 0.95),
-                                  borderRadius: BorderRadius.circular(25),
-                                  elevation: 4,
-                                  child: InkWell(
-                                    onTap: () => toggleBookmark(post, palette),
-                                    borderRadius: BorderRadius.circular(25),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(10),
-                                      child: Icon(
-                                        bookmarked
-                                            ? Icons.bookmark
-                                            : Icons.bookmark_border,
-                                        color: bookmarked
-                                            ? palette.accent
-                                            : Colors.grey[600],
-                                        size: 22,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  post['title'],
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: palette.textPrimary,
-                                    height: 1.3,
-                                  ),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                const SizedBox(height: 12),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 6,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: palette.accent.withValues(alpha: 0.12),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.calendar_today_outlined,
-                                            size: 14,
-                                            color: palette.accent,
+                                );
+                              } else if (loadMoreError) {
+                                return Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 16),
+                                  child: Center(
+                                    child: Material(
+                                      color: palette.card,
+                                      elevation: 2,
+                                      borderRadius: BorderRadius.circular(30),
+                                      child: InkWell(
+                                        onTap: _fetchMoreBlogPosts,
+                                        borderRadius: BorderRadius.circular(30),
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 24,
+                                            vertical: 12,
                                           ),
-                                          const SizedBox(width: 6),
-                                          Text(
-                                            formattedPublishedDate,
-                                            style: TextStyle(
-                                              fontSize: 13,
-                                              color: palette.accent,
-                                              fontWeight: FontWeight.w500,
+                                          decoration: BoxDecoration(
+                                            color: palette.card,
+                                            borderRadius:
+                                                BorderRadius.circular(30),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                "Couldn't load more — tap to retry",
+                                                style: TextStyle(
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: palette.accent,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Icon(
+                                                Icons.refresh,
+                                                color: palette.accent,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              } else if (nextPageToken != null) {
+                                return Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 16),
+                                  child: Center(
+                                    child: Material(
+                                      color: palette.card,
+                                      elevation: 2,
+                                      borderRadius: BorderRadius.circular(30),
+                                      child: InkWell(
+                                        onTap: _fetchMoreBlogPosts,
+                                        borderRadius: BorderRadius.circular(30),
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 24,
+                                            vertical: 12,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: palette.card,
+                                            borderRadius:
+                                                BorderRadius.circular(30),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                'Load More',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: palette.accent,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Icon(
+                                                Icons
+                                                    .expand_circle_down_outlined,
+                                                color: palette.accent,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              } else {
+                                return const SizedBox.shrink();
+                              }
+                            }
+
+                            final post = blogPosts[index];
+                            final imageUrl = post['images'][0]['url'];
+                            final formattedPublishedDate =
+                                formatDate(post['published']);
+                            final bookmarked = isBookmarked(post);
+
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 20),
+                              child: GestureDetector(
+                                onTap: () => _navigateToArticlePage(post),
+                                onLongPress: () =>
+                                    toggleBookmark(post, palette),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: palette.card,
+                                    borderRadius: BorderRadius.circular(28),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black
+                                            .withValues(alpha: 0.06),
+                                        blurRadius: 12,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Stack(
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius:
+                                                const BorderRadius.vertical(
+                                              top: Radius.circular(28),
+                                            ),
+                                            child: CachedNetworkImage(
+                                              imageUrl: imageUrl,
+                                              fit: BoxFit.cover,
+                                              height: 220,
+                                              width: double.infinity,
+                                              memCacheHeight: 660,
+                                              placeholder: (context, url) =>
+                                                  Container(
+                                                height: 220,
+                                                color: palette.card,
+                                                child: Center(
+                                                  child:
+                                                      CircularProgressIndicator(
+                                                          color:
+                                                              palette.accent),
+                                                ),
+                                              ),
+                                              errorWidget:
+                                                  (context, url, error) =>
+                                                      Container(
+                                                height: 220,
+                                                color: palette.card,
+                                                child: const Icon(
+                                                  Icons.broken_image_outlined,
+                                                  size: 48,
+                                                  color: Colors.grey,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            top: 12,
+                                            right: 12,
+                                            child: Material(
+                                              color: Colors.white
+                                                  .withValues(alpha: 0.95),
+                                              borderRadius:
+                                                  BorderRadius.circular(25),
+                                              elevation: 4,
+                                              child: InkWell(
+                                                onTap: () => toggleBookmark(
+                                                    post, palette),
+                                                borderRadius:
+                                                    BorderRadius.circular(25),
+                                                child: Container(
+                                                  padding:
+                                                      const EdgeInsets.all(10),
+                                                  child: Icon(
+                                                    bookmarked
+                                                        ? Icons.bookmark
+                                                        : Icons.bookmark_border,
+                                                    color: bookmarked
+                                                        ? palette.accent
+                                                        : Colors.grey[600],
+                                                    size: 22,
+                                                  ),
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ],
                                       ),
-                                    ),
-                                  ],
+                                      Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              post['title'],
+                                              style: TextStyle(
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.bold,
+                                                color: palette.textPrimary,
+                                                height: 1.3,
+                                              ),
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            const SizedBox(height: 12),
+                                            Row(
+                                              children: [
+                                                Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 6,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: palette.accent
+                                                        .withValues(
+                                                            alpha: 0.12),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            20),
+                                                  ),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons
+                                                            .calendar_today_outlined,
+                                                        size: 14,
+                                                        color: palette.accent,
+                                                      ),
+                                                      const SizedBox(width: 6),
+                                                      Text(
+                                                        formattedPublishedDate,
+                                                        style: TextStyle(
+                                                          fontSize: 13,
+                                                          color: palette.accent,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
-                            ),
-                          ),
-                        ],
+                              ),
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ),
-                );
-              },
-            ),
-                  ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -724,14 +769,16 @@ class _ArticlePageState extends State<ArticlePage> {
     final palette = HomePalette.of(context);
     final article = widget.article;
     final images = article['images'];
-    final imageUrl =
-        (images is List && images.isNotEmpty) ? images[0]['url'] as String? : null;
+    final imageUrl = (images is List && images.isNotEmpty)
+        ? images[0]['url'] as String?
+        : null;
     final title = (article['title'] ?? '') as String;
     final author = _authorDisplayName(article);
 
     String? publishedDate;
     try {
-      publishedDate = DateFormat('d MMMM y').format(DateTime.parse(article['published']));
+      publishedDate =
+          DateFormat('d MMMM y').format(DateTime.parse(article['published']));
     } catch (_) {
       publishedDate = null;
     }
@@ -744,11 +791,12 @@ class _ArticlePageState extends State<ArticlePage> {
 
     final hasImage = imageUrl != null;
     final heroIconColor = hasImage ? Colors.white : palette.accent;
-    final heroChromeBg = hasImage ? Colors.black.withValues(alpha: 0.35) : palette.card;
+    final heroChromeBg =
+        hasImage ? Colors.black.withValues(alpha: 0.35) : palette.card;
 
     return Scaffold(
       backgroundColor: palette.background,
-      body: CustomScrollView(
+      body: ContentSafeArea(child: CustomScrollView(
         slivers: [
           SliverAppBar(
             pinned: true,
@@ -766,7 +814,8 @@ class _ArticlePageState extends State<ArticlePage> {
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: () => Navigator.of(context).maybePop(),
-                    child: Icon(Icons.arrow_back, color: heroIconColor, size: 20),
+                    child:
+                        Icon(Icons.arrow_back, color: heroIconColor, size: 20),
                   ),
                 ),
               ),
@@ -784,11 +833,13 @@ class _ArticlePageState extends State<ArticlePage> {
                         value: 'open_in_browser',
                         child: Row(
                           children: [
-                            Icon(Icons.open_in_browser, color: palette.accent, size: 20),
+                            Icon(Icons.open_in_browser,
+                                color: palette.accent, size: 20),
                             const SizedBox(width: 12),
                             Text(
                               'Open in Browser',
-                              style: TextStyle(fontSize: 15, color: palette.textPrimary),
+                              style: TextStyle(
+                                  fontSize: 15, color: palette.textPrimary),
                             ),
                           ],
                         ),
@@ -817,8 +868,10 @@ class _ArticlePageState extends State<ArticlePage> {
                           imageUrl: imageUrl,
                           fit: BoxFit.cover,
                           memCacheHeight: 1320,
-                          placeholder: (context, url) => Container(color: palette.card),
-                          errorWidget: (context, url, error) => Container(color: palette.card),
+                          placeholder: (context, url) =>
+                              Container(color: palette.card),
+                          errorWidget: (context, url, error) =>
+                              Container(color: palette.card),
                         ),
                         DecoratedBox(
                           decoration: BoxDecoration(
@@ -882,13 +935,15 @@ class _ArticlePageState extends State<ArticlePage> {
                     ),
                   ),
           ),
+          // Banner directly below the app bar, scrolling with the article.
+          const SliverToBoxAdapter(child: AppBannerAd()),
           SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (!hasImage)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -916,13 +971,14 @@ class _ArticlePageState extends State<ArticlePage> {
                         const SizedBox(height: 10),
                         Text(
                           byline,
-                          style: TextStyle(fontSize: 13, color: palette.textSecondary),
+                          style: TextStyle(
+                              fontSize: 13, color: palette.textSecondary),
                         ),
                       ],
                     ),
                   ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                   child: FutureBuilder<String>(
                     future: _sanitizedContent,
                     builder: (context, snapshot) {
@@ -930,13 +986,16 @@ class _ArticlePageState extends State<ArticlePage> {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 32),
                           child: Center(
-                            child: CircularProgressIndicator(color: palette.accent),
+                            child: CircularProgressIndicator(
+                                color: palette.accent),
                           ),
                         );
                       }
                       final content = snapshot.data!;
                       return Html(
-                        data: content.isNotEmpty ? content : '<p>No content available.</p>',
+                        data: content.isNotEmpty
+                            ? content
+                            : '<p>No content available.</p>',
                         style: {
                           "body": Style(
                             margin: Margins.zero,
@@ -981,8 +1040,11 @@ class _ArticlePageState extends State<ArticlePage> {
                           "strong": Style(fontWeight: FontWeight.w800),
                           "blockquote": Style(
                             margin: Margins.only(top: 8, bottom: 18),
-                            padding: HtmlPaddings.only(left: 16, top: 4, bottom: 4),
-                            border: Border(left: BorderSide(color: palette.accent, width: 3)),
+                            padding:
+                                HtmlPaddings.only(left: 16, top: 4, bottom: 4),
+                            border: Border(
+                                left: BorderSide(
+                                    color: palette.accent, width: 3)),
                             fontStyle: FontStyle.italic,
                             color: palette.textSecondary,
                           ),
@@ -1016,7 +1078,8 @@ class _ArticlePageState extends State<ArticlePage> {
                                     height: 180,
                                     color: palette.card,
                                   ),
-                                  errorWidget: (context, url, error) => const SizedBox.shrink(),
+                                  errorWidget: (context, url, error) =>
+                                      const SizedBox.shrink(),
                                 ),
                               ),
                             ),
@@ -1026,11 +1089,15 @@ class _ArticlePageState extends State<ArticlePage> {
                     },
                   ),
                 ),
+                // "-END-" after the last paragraph of the article.
+                const ContentEndMarker(
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, 20),
+                ),
               ],
             ),
           ),
         ],
-      ),
+      )),
       bottomNavigationBar: SafeArea(
         top: false,
         child: Container(
@@ -1054,7 +1121,8 @@ class _ArticlePageState extends State<ArticlePage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.ios_share_outlined, color: palette.textPrimary, size: 22),
+                        Icon(Icons.ios_share_outlined,
+                            color: palette.textPrimary, size: 22),
                         const SizedBox(height: 4),
                         Text(
                           'Share',
@@ -1080,7 +1148,9 @@ class _ArticlePageState extends State<ArticlePage> {
                       children: [
                         Icon(
                           _bookmarked ? Icons.bookmark : Icons.bookmark_border,
-                          color: _bookmarked ? palette.accent : palette.textPrimary,
+                          color: _bookmarked
+                              ? palette.accent
+                              : palette.textPrimary,
                           size: 22,
                         ),
                         const SizedBox(height: 4),
@@ -1089,7 +1159,9 @@ class _ArticlePageState extends State<ArticlePage> {
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
-                            color: _bookmarked ? palette.accent : palette.textPrimary,
+                            color: _bookmarked
+                                ? palette.accent
+                                : palette.textPrimary,
                           ),
                         ),
                       ],

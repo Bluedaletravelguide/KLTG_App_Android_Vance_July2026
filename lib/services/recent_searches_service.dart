@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// stays a quick-repeat list rather than a full history log.
 class RecentSearchesService {
   static const _key = 'recent_searches';
-  static const _maxEntries = 8;
+  static const _maxEntries = 5;
 
   static Future<List<String>> getRecent() async {
     final prefs = await SharedPreferences.getInstance();

@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import 'blog_page.dart'; // for ArticlePage
+import 'blog_page.dart';
+import 'widgets/content_safe_area.dart'; // for ArticlePage
 
 class BookmarkPage extends StatefulWidget {
   const BookmarkPage({super.key});
@@ -73,7 +75,8 @@ class _BookmarkPageState extends State<BookmarkPage> {
   }
 
   void _open(dynamic post) {
-    Navigator.of(context).push(
+    pushWithAd(
+      context,
       MaterialPageRoute(builder: (_) => ArticlePage(article: post)),
     );
   }
@@ -98,7 +101,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
           ),
         ),
       ),
-      body: _bookmarks.isEmpty
+      body: ContentSafeArea(child: _bookmarks.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32.0),
@@ -218,7 +221,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                   ),
                 );
               },
-            ),
+            )),
     );
   }
 }

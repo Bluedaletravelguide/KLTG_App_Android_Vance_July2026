@@ -7,14 +7,15 @@ import 'package:kltheguide/models/trip_day.dart';
 import 'package:kltheguide/models/trip_item.dart';
 import 'package:kltheguide/services/trip_planner_service.dart';
 import 'package:kltheguide/services/url_service.dart';
-import 'package:kltheguide/widgets/info_row.dart';
-import 'package:kltheguide/widgets/listing_image.dart';
+import 'package:kltheguide/widgets/content_card.dart';
 
 /// A single capability-complete listing card: image, title, optional
 /// description/address/hours, and one action button per non-empty contact
 /// method (maps/phone/website) — a listing with no website, say, simply
 /// has no website button instead of one that does nothing when tapped.
 class ListingCard extends StatelessWidget {
+  /// 0-based position in the list (alternating background + number badge).
+  final int index;
   final String title;
   final String imageUrl;
   final String? description;
@@ -31,6 +32,7 @@ class ListingCard extends StatelessWidget {
 
   const ListingCard({
     super.key,
+    this.index = 0,
     required this.title,
     required this.imageUrl,
     this.description,
@@ -46,11 +48,13 @@ class ListingCard extends StatelessWidget {
   factory ListingCard.fromItem(
     ListingItem item, {
     Key? key,
+    required int index,
     VoidCallback? onTap,
     String? category,
   }) {
     return ListingCard(
       key: key,
+      index: index,
       title: item.title,
       imageUrl: item.imageUrl,
       description: item.description,
@@ -148,7 +152,7 @@ class ListingCard extends StatelessWidget {
           label: S.of(context).phone,
           filled: !hasMaps,
           palette: palette,
-          onTap: () => UrlService.launchURL('tel:$phone'),
+          onTap: () => UrlService.callPhone(context, phone!),
         ),
       if (hasWebsite)
         _ActionButton(
@@ -168,117 +172,57 @@ class ListingCard extends StatelessWidget {
         ),
     ];
 
-    return Material(
-      color: palette.card,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
-              children: [
-                ListingImage(imageUrl: imageUrl, height: 200),
-                Positioned(
-                  top: 12,
-                  right: 12,
-                  child: Tooltip(
-                    message: 'Share this place',
-                    child: Material(
-                      color: Colors.black.withValues(alpha: 0.45),
-                      shape: const CircleBorder(),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: _share,
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(Icons.share_rounded, color: Colors.white, size: 18),
-                        ),
-                      ),
-                    ),
-                  ),
+    return ContentCard(
+      index: index,
+      title: title,
+      imageUrl: imageUrl,
+      borderRadius: 20,
+      contentPadding: const EdgeInsets.all(18),
+      description: description ?? '',
+      onTap: onTap,
+      imageOverlays: [
+        Positioned(
+          top: 12,
+          right: 12,
+          child: Tooltip(
+            message: 'Share this place',
+            child: Material(
+              color: Colors.black.withValues(alpha: 0.45),
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: _share,
+                child: const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(Icons.share_rounded, color: Colors.white, size: 18),
                 ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: palette.textPrimary,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                  if (description != null && description!.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: palette.accent.withValues(alpha: 0.06),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(Icons.info_outline, size: 20, color: palette.textSecondary),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              description!,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: palette.textSecondary,
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  if (address != null && address!.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    InfoRow(
-                      icon: Icons.location_on_outlined,
-                      iconColor: palette.accent,
-                      iconBackground: false,
-                      label: S.of(context).location,
-                      value: address!,
-                    ),
-                  ],
-                  if (hours != null && hours!.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    InfoRow(
-                      icon: Icons.access_time_outlined,
-                      iconColor: palette.accent,
-                      iconBackground: false,
-                      label: S.of(context).operatingHours,
-                      value: hours!,
-                    ),
-                  ],
-                  if (actions.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        for (int i = 0; i < actions.length; i++) ...[
-                          if (i != 0) const SizedBox(width: 10),
-                          Expanded(child: actions[i]),
-                        ],
-                      ],
-                    ),
-                  ],
-                ],
               ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
+      details: [
+        ContentDetail(
+          icon: Icons.location_on_outlined,
+          label: S.of(context).location,
+          value: address ?? '',
+        ),
+        ContentDetail(
+          icon: Icons.access_time_outlined,
+          label: S.of(context).operatingHours,
+          value: hours ?? '',
+        ),
+      ],
+      footer: actions.isEmpty
+          ? null
+          : Row(
+              children: [
+                for (int i = 0; i < actions.length; i++) ...[
+                  if (i != 0) const SizedBox(width: 10),
+                  Expanded(child: actions[i]),
+                ],
+              ],
+            ),
     );
   }
 }

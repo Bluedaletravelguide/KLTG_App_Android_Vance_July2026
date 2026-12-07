@@ -1,10 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
+import 'package:kltheguide/theme/app_surface.dart';
 
-// Shared square icon-over-label tile used by Home's Quick Access row and
-// Stay Connected row. Extracted so other grids (e.g. Travel Tools) can match
-// the same look instead of inventing their own per-tool colors/shapes.
+// Square icon-over-label tile in the theme accent color (Travel Tools grid).
+// Home's Quick Access / Stay Connected rows use the pastel ActionCard.
 class QuickAccessTile extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -19,10 +19,21 @@ class QuickAccessTile extends StatelessWidget {
     required this.palette,
   });
 
+  Widget _buildIconCircle(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: palette.accent.withValues(alpha: 0.15),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: palette.accent, size: 20),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: palette.card,
+    // Secondary small card: white + soft shadow (light), outlined (dark).
+    return AppSurfaceCard(
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -32,14 +43,7 @@ class QuickAccessTile extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: palette.accent.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, color: palette.accent, size: 20),
-              ),
+              _buildIconCircle(context),
               const SizedBox(height: 8),
               AutoSizeText(
                 label,

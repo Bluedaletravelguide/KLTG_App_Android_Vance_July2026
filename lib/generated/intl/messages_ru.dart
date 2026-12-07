@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("Конкурс"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("Экран мероприятий"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("О нас"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("????????? ????"),
     "address": MessageLookupByLibrary.simpleMessage("адрес"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -51,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL The Guide"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("??????? ???"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "Скульптурный сад АСЕАН",
     ),
@@ -178,6 +180,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Денежная единица Малайзии разделена на две части. Термин \'Ringgit Malaysia (RM)\' используется для обозначения бумажных денег. Номиналы: RM1, RM5, RM10, RM20, RM50 и RM100. Монеты называются сен (центовые). Номиналы монет: 5 сен, 10 сен, 20 сен и 50 сен.",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("Валюта"),
+    "dark": MessageLookupByLibrary.simpleMessage("??????"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "Датаран Мердека, также известная как площадь Мердека, является самой известной достопримечательностью KL...",
     ),
@@ -255,6 +258,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "Всего в 45 минутах от Куала-Лумпура находится Гентинг Хайлендс — прохладная горная станция, окружённая свежим горным воздухом и великолепным тропическим лесом возрастом 100 миллионов лет. Если вы хотите сбежать от суеты городской жизни, Гентинг Хайлендс предлагает множество отелей с тремя и пятью звездами, ресторанами, удобствами, безупречным сервисом и роскошными номерами с потрясающим видом на горы.",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "????????? ??????????? ? ????? ????????, ???????????? ? ???????????",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "Передвижение по KL",
@@ -461,6 +467,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, City Centre, 50000 Куала-Лумпур",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("???????"),
     "lincKL": MessageLookupByLibrary.simpleMessage("The LINC KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "10:00 - 22:00 (ежедневно)",
@@ -657,6 +664,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "В этом месяце нет мероприятий",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("???????????"),
     "november": MessageLookupByLibrary.simpleMessage("Ноябрь"),
     "october": MessageLookupByLibrary.simpleMessage("Октябрь"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -743,6 +751,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Нажмите еще раз, чтобы выйти",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Предыдущий"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage(
+      "????????? ??????????? ????",
+    ),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage(
       "Остров Пулау Лангкави",
     ),
@@ -753,10 +764,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "Один из крупнейших островов на восточном побережье Малайзии, Пулау Реданг славится кристально чистыми водами и белыми песчаными пляжами. Это один из девяти островов, образующих морской заповедник, предлагающий туристам возможность для снорклинга и дайвинга. Пляж покрыт мягким белым песком. Вы можете увидеть кораллы и рыб буквально в нескольких метрах от берега.",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage(
+      "Push-???????????",
+    ),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "Автобусы RapidKL часто можно увидеть на большинстве железнодорожных станций, и они обычно используются как транзитный транспорт для пассажиров, чтобы добраться до нужных мест. Каждая поездка может стоить до RM5.00, и оплата может быть произведена с помощью точной суммы или через карту Touch n’ Go при входе и выходе. Справочная служба: 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("Автобус RapidKL"),
+    "readMore": MessageLookupByLibrary.simpleMessage("Читать далее"),
     "recommendations": MessageLookupByLibrary.simpleMessage("Рекомендации"),
     "restaurants": MessageLookupByLibrary.simpleMessage("Рестораны"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("Ритц-Карлтон"),
@@ -800,6 +815,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "Шопинг до упаду на Пелинг-стрит",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "?????????? ????????? ?????????? ? ??????? ??? ???????",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("Показать меньше"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("Экскурсии"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "Храм Син Сзе Си Я",

@@ -27,6 +27,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("比赛"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("活动屏幕"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("关于我们"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("???"),
     "address": MessageLookupByLibrary.simpleMessage("地址"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("永旺幻想"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -48,6 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("吉隆坡指南"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("??"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage("东盟雕塑园"),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "东盟雕塑园, 苏丹苏莱曼大道, 占美清真寺, 50480 吉隆坡",
@@ -155,6 +157,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "马来西亚的货币单位分为两种。纸币使用马来西亚令吉（RM）表示，面额为RM1、RM5、RM10、RM20、RM50和RM100。而硬币则称为仙（sen），面额为5仙、10仙、20仙和50仙。",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("货币"),
+    "dark": MessageLookupByLibrary.simpleMessage("??"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "独立广场（Dataran Merdeka）又名默迪卡广场，是吉隆坡最著名的地标之一...",
     ),
@@ -213,6 +216,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "距离吉隆坡仅 45 分钟，云顶高原是一座凉爽的山地站，周围环绕着清新的山风和一片壮观的亿年热带雨林。如果您想逃离城市生活的喧嚣，云顶高原有众多的三星和五星级酒店，配有餐厅、设施、无可挑剔的服务和可以欣赏山景的豪华客房。",
     ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage("???????????????"),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage("吉隆坡交通"),
     "gleneagles": MessageLookupByLibrary.simpleMessage("吉隆坡鹰阁医院"),
     "gleneaglesHours": MessageLookupByLibrary.simpleMessage(
@@ -384,6 +388,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "吉隆坡市中心，50000吉隆坡，Hang Kasturi 路",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("??"),
     "lincKL": MessageLookupByLibrary.simpleMessage("LINC 吉隆坡"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage("每日：上午10点至晚上10点"),
     "lincKLLocation": MessageLookupByLibrary.simpleMessage("林南环路，吉隆坡59200"),
@@ -540,6 +545,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noEventsFound": MessageLookupByLibrary.simpleMessage("未找到活动"),
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage("本月没有活动"),
+    "notifications": MessageLookupByLibrary.simpleMessage("??"),
     "november": MessageLookupByLibrary.simpleMessage("十一月"),
     "october": MessageLookupByLibrary.simpleMessage("十月"),
     "open24Hours": MessageLookupByLibrary.simpleMessage("24小时营业（每日）"),
@@ -606,6 +612,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pods_website": MessageLookupByLibrary.simpleMessage(""),
     "pressBackAgainToExit": MessageLookupByLibrary.simpleMessage("再次按返回键以退出"),
     "previous": MessageLookupByLibrary.simpleMessage("上一页"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage("????"),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage("兰卡威岛"),
     "pulauLangkawiContent": MessageLookupByLibrary.simpleMessage(
       "兰卡威岛拥有马来西亚半岛上一些最好的海滩，岛上结合了山脉和红树林以及闪亮的海岸线。您可以进行一次联合国教科文组织认定的孕妇岛之旅，喂食老鹰，观看猴子为食物游泳。或者带上您的毛巾，在珍南海滩晒日光浴，然后在海滩酒吧享用饮品。另一个好处是该岛免税，尽情享受购物吧！",
@@ -614,10 +621,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "热浪岛是马来西亚东海岸最大的岛屿之一，以清澈的海水和白色的沙滩而闻名。它是九个岛屿之一，组成了一个海洋保护区，为游客提供了浮潜和潜水的机会。沙滩上满是柔软的白沙，您可以在离海岸仅几米的地方看到珊瑚和鱼。",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage("????"),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "RapidKL 巴士在大多数火车站附近常见，通常作为一种以公交车为基础的运输方式，乘客可以直接前往他们的目的地。每次乘坐巴士的费用最多为RM5.00，可以通过支付零钱或在进站和出站时轻触您的Touch n Go卡进行支付。服务热线：03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("RapidKL 巴士"),
+    "readMore": MessageLookupByLibrary.simpleMessage("阅读更多"),
     "recommendations": MessageLookupByLibrary.simpleMessage("推荐"),
     "restaurants": MessageLookupByLibrary.simpleMessage("餐馆"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("丽思卡尔顿酒店"),
@@ -649,6 +658,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "sevenWellsWaterfall": MessageLookupByLibrary.simpleMessage("七井瀑布，吉打"),
     "shopLikeLocals": MessageLookupByLibrary.simpleMessage("像当地人一样购物"),
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage("在茨厂街逛到脚软"),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage("?????????????"),
+    "showLess": MessageLookupByLibrary.simpleMessage("收起"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("观光"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage("仙四师爷庙"),
     "sinSzeSiYaTempleHours": MessageLookupByLibrary.simpleMessage(

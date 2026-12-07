@@ -54,6 +54,26 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
+  /// `Show Less`
+  String get showLess {
+    return Intl.message(
+      'Show Less',
+      name: 'showLess',
+      desc: 'Button label to collapse expanded content',
+      args: [],
+    );
+  }
+
+  /// `Read More`
+  String get readMore {
+    return Intl.message(
+      'Read More',
+      name: 'readMore',
+      desc: 'Button label to expand or open additional content',
+      args: [],
+    );
+  }
+
   /// `KL The Guide`
   String get appTitle {
     return Intl.message(
@@ -90,6 +110,86 @@ class S {
       'Language',
       name: 'language',
       desc: 'Label for the language setting entry',
+      args: [],
+    );
+  }
+
+  /// `Appearance`
+  String get appearance {
+    return Intl.message(
+      'Appearance',
+      name: 'appearance',
+      desc: 'Appearance',
+      args: [],
+    );
+  }
+
+  /// `Light`
+  String get light {
+    return Intl.message('Light', name: 'light', desc: 'Light', args: []);
+  }
+
+  /// `Dark`
+  String get dark {
+    return Intl.message('Dark', name: 'dark', desc: 'Dark', args: []);
+  }
+
+  /// `Accent Color`
+  String get accentColor {
+    return Intl.message(
+      'Accent Color',
+      name: 'accentColor',
+      desc: 'Accent Color',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get notifications {
+    return Intl.message(
+      'Notifications',
+      name: 'notifications',
+      desc: 'Notifications',
+      args: [],
+    );
+  }
+
+  /// `Promotional Popups`
+  String get promotionalPopups {
+    return Intl.message(
+      'Promotional Popups',
+      name: 'promotionalPopups',
+      desc: 'Promotional Popups',
+      args: [],
+    );
+  }
+
+  /// `Show ad and voucher popups on launch`
+  String get showAdsAndVoucher {
+    return Intl.message(
+      'Show ad and voucher popups on launch',
+      name: 'showAdsAndVoucher',
+      desc: 'Show ad and voucher popups on launch',
+      args: [],
+    );
+  }
+
+  /// `Push Notifications`
+  String get pushNotification {
+    return Intl.message(
+      'Push Notifications',
+      name: 'pushNotification',
+      desc: 'Push Notifications',
+      args: [],
+    );
+  }
+
+  /// `Get alerts for new vouchers, events, and updates`
+  String get getAlertForNew {
+    return Intl.message(
+      'Get alerts for new vouchers, events, and updates',
+      name: 'getAlertForNew',
+      desc: 'Get alerts for new vouchers, events, and updates',
       args: [],
     );
   }

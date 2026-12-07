@@ -3,6 +3,7 @@ import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/models/notification_record.dart';
 import 'package:kltheguide/services/notification_inbox_service.dart';
 import 'package:kltheguide/widgets/state_views.dart';
+import 'widgets/content_safe_area.dart';
 
 class NotificationInboxPage extends StatefulWidget {
   const NotificationInboxPage({super.key});
@@ -57,7 +58,7 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
           ),
         ],
       ),
-      body: ValueListenableBuilder<List<NotificationRecord>>(
+      body: ContentSafeArea(child: ValueListenableBuilder<List<NotificationRecord>>(
         valueListenable: NotificationInboxService.items,
         builder: (context, items, _) {
           if (items.isEmpty) {
@@ -122,7 +123,7 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
             },
           );
         },
-      ),
+      )),
     );
   }
 }

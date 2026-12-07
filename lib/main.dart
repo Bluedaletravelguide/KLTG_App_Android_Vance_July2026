@@ -1,18 +1,14 @@
 // ignore_for_file: constant_identifier_names
 import 'dart:io';
-import 'dart:math';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/theme/app_component_colors.dart';
 import 'package:kltheguide/app_routes.dart';
 import 'package:kltheguide/blog_page.dart';
 import 'package:kltheguide/ebook_page.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import 'package:kltheguide/models/image_data.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:kltheguide/voucher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -30,8 +26,15 @@ import 'package:kltheguide/services/locale_service.dart';
 import 'package:kltheguide/services/theme_service.dart';
 import 'package:kltheguide/services/accent_color_service.dart';
 import 'package:kltheguide/services/preferences_service.dart';
-import 'package:kltheguide/services/ad_config.dart';
 import 'package:kltheguide/settings_page.dart';
+import 'package:kltheguide/widgets/purchase_book_popup.dart';
+import 'package:kltheguide/constants/app_config.dart';
+import 'package:kltheguide/services/api_service.dart';
+import 'package:kltheguide/services/ad_coordinator.dart';
+import 'package:kltheguide/services/app_open_ad_manager.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
+import 'package:kltheguide/widgets/ad_overlap.dart';
+import 'package:kltheguide/widgets/kl_logo.dart';
 
 
 // From the OneSignal dashboard (Settings > Keys & IDs). This is a public
@@ -40,7 +43,9 @@ const String kOneSignalAppId = '2a0a2a6c-040b-49ae-967a-4ddf232ce7c8';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  MobileAds.instance.initialize();
+  // Starts the 60s no-interstitial window. The AdMob SDK itself is
+  // initialized after the consent check (see AdCoordinator.initialize below).
+  AdCoordinator.instance.markAppLaunch();
   CachedNetworkImage.logLevel = CacheManagerLogLevel.debug;
 
   OneSignal.initialize(kOneSignalAppId);
@@ -74,6 +79,14 @@ void main() async {
     initialAccentPreset: savedAccentPreset,
     showOnboarding: !hasSeenOnboarding,
   ));
+
+  // UMP consent (form only if the user's region needs it), then
+  // MobileAds.initialize(), then the admobrandomswitch remote switch. The ad
+  // managers and banners wait for it before loading anything. Runs after
+  // runApp so the consent form shows over the app, without delaying it.
+  InterstitialAdManager.instance.start();
+  AppOpenAdManager.instance.start();
+  AdCoordinator.instance.initialize();
 }
 
 class MyApp extends StatefulWidget {
@@ -123,6 +136,12 @@ class _MyAppState extends State<MyApp> {
   Locale? _locale;
   ThemeMode _themeMode = ThemeMode.system;
   AccentPreset _accentPreset = AccentPreset.blue;
+  // Physical-copy popup on every page the user opens (see
+  // purchase_book_popup.dart for when it's skipped).
+  final PurchaseBookPopupObserver _purchasePopupObserver =
+      PurchaseBookPopupObserver(
+    frequency: PurchasePopupFrequency.oncePerPageVisit,
+  );
 
   @override
   void initState() {
@@ -130,6 +149,13 @@ class _MyAppState extends State<MyApp> {
     _locale = widget.initialLocale;
     _themeMode = widget.initialThemeMode ?? ThemeMode.system;
     _accentPreset = widget.initialAccentPreset ?? AccentPreset.blue;
+  }
+
+  @override
+  void dispose() {
+    InterstitialAdManager.instance.dispose();
+    AppOpenAdManager.instance.dispose();
+    super.dispose();
   }
 
   void changeLocale(Locale locale) {
@@ -175,6 +201,17 @@ class _MyAppState extends State<MyApp> {
             ? const OnboardingPage()
             : const MyHomePage(title: 'Home'),
         routes: appRoutes,
+        // Re-checks that floating buttons never cover an AdMob banner
+        // whenever anything scrolls or resizes (see ad_overlap.dart).
+        builder: (context, child) =>
+            AdOverlapScope(child: child ?? const SizedBox.shrink()),
+        // App-wide "Purchase the Book" popup (see purchase_book_popup.dart).
+        // AdCoordinator's observer tracks dialogs / the purchase flow so ads
+        // never cover them.
+        navigatorObservers: [
+          _purchasePopupObserver,
+          AdCoordinator.instance.routeObserver,
+        ],
       ),
     );
   }
@@ -192,36 +229,58 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
   int currentPageIndex = 0;
 
+  /// Bumped on every tab switch, so a pending physical-copy popup for a tab
+  /// the user has already left is dropped.
+  int _tabVisit = 0;
+
+  /// Home tab's scroll position: the AppBar logo scrolls it back to the top,
+  /// and the AppBar shows a divider once it's scrolled.
+  final ScrollController _homeScrollController = ScrollController();
+  bool _homeScrolled = false;
+
+  void _onHomeScroll() {
+    final scrolled = _homeScrollController.hasClients &&
+        _homeScrollController.offset > 0;
+    if (scrolled != _homeScrolled) setState(() => _homeScrolled = scrolled);
+  }
+
+  void _scrollHomeToTop() {
+    if (!_homeScrollController.hasClients) return;
+    _homeScrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
   final String desiredVersion = '1.5.0';
 
-  late BannerAd _bannerAd;
   DateTime? currentBackPressTime;
-  bool isDialogShown = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-
-    _bannerAd = BannerAd(
-      adUnitId: AdConfig.bannerAdUnitId,
-      size: AdSize.mediumRectangle,
-      request: const AdRequest(),
-      listener: const BannerAdListener(),
-    );
-
-    _bannerAd.load();
+    _homeScrollController.addListener(_onHomeScroll);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkVersionAndShowDialog();
-      if (!isDialogShown) {
-        fetchDataFromApi();
-      }
+      _showLaunchPopups();
     });
+  }
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkAndShowVoucherPopup();
-    });
+  // Launch popups, one at a time: the physical-copy popup (only while
+  // AppConfig.enableBookPopup is on), then — only if new vouchers were
+  // added — the voucher popup, so they never stack. With the book popup
+  // off, the voucher popup shows directly.
+  Future<void> _showLaunchPopups() async {
+    if (AppConfig.enableBookPopup) {
+      await PurchaseBookDialog.showForVisit(
+        context,
+        stillVisible: () => mounted,
+      );
+    }
+    if (mounted) await _checkAndShowVoucherPopup();
   }
 
   Future<void> _checkAndShowVoucherPopup() async {
@@ -358,26 +417,8 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
     }
   }
 
-  Map<String, dynamic>? _adsSettingsCache;
-
-  Future<Map<String, dynamic>> _fetchAdsSettings() async {
-    if (_adsSettingsCache != null) return _adsSettingsCache!;
-    final response = await http
-        .post(
-          Uri.parse('https://www.kltheguide.com.my/admin/functions.php'),
-          body: {'appAdsSettings': 'appAdsSettings'},
-        )
-        .timeout(const Duration(seconds: 15));
-
-    if (response.statusCode != 200) {
-      throw Exception('Failed to fetch app ads settings');
-    }
-    _adsSettingsCache = json.decode(response.body);
-    return _adsSettingsCache!;
-  }
-
   Future<Map<String, String>> _fetchDesiredVersionAndBuild() async {
-    final jsonData = await _fetchAdsSettings();
+    final jsonData = await fetchAdsSettings();
     return {
       'version': jsonData['desiredVersion'],
       'buildNumber': jsonData['desiredBuildNumber'],
@@ -404,6 +445,7 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _homeScrollController.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -507,242 +549,60 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
     return true;
   }
 
-  Future<List<ImageData>> fetchImageUrls() async {
-    try {
-      final response = await http
-          .post(
-            Uri.parse('https://www.kltheguide.com.my/admin/functions.php'),
-            body: {'appAdsURL': 'appAdsURL'},
-          )
-          .timeout(const Duration(seconds: 15));
-
-      if (response.statusCode == 200) {
-        final List<dynamic> jsonData = json.decode(response.body);
-        final List<ImageData> imageUrls = jsonData.map((item) {
-          return ImageData(
-            imageUrl: item['imageURL'] as String,
-            actionUrl: item['URL'] as String,
-          );
-        }).toList();
-
-        return imageUrls;
-      } else {
-        throw Exception('Failed to load image URLs from the API');
-      }
-    } catch (e) {
-      print('Error fetching image URLs: $e');
-      return [];
-    }
-  }
-
-  Future<void> fetchDataFromApi() async {
-    try {
-      if (!await PreferencesService.getShowPromoPopups()) return;
-
-      final jsonData = await _fetchAdsSettings();
-      var admobrandomswitch = jsonData['admobrandomswitch'];
-      print(isDialogShown);
-      int? switch2 = int.parse(admobrandomswitch);
-
-      int delayInSeconds = 30;
-
-      final Random random = Random();
-
-      if (switch2 == 1) {
-        if (random.nextInt(5) == 1) {
-          if (isDialogShown) {
-            _showWelcomeDialog(delayInSeconds);
-          } else {
-            _showWelcomeDialog(0);
-            isDialogShown = true;
-          }
-        } else {
-          final List<ImageData> imageDatas = await fetchImageUrls();
-          if (imageDatas.isNotEmpty) {
-            final randomImageData =
-                imageDatas[random.nextInt(imageDatas.length)];
-            if (isDialogShown) {
-              _showRandomPopup(delayInSeconds, randomImageData);
-            } else {
-              _showRandomPopup(0, randomImageData);
-              isDialogShown = true;
-            }
-          }
-        }
-      } else {
-        final List<ImageData> imageDatas = await fetchImageUrls();
-        if (imageDatas.isNotEmpty) {
-          final randomImageData =
-              imageDatas[random.nextInt(imageDatas.length)];
-          if (isDialogShown) {
-            _showRandomPopup(delayInSeconds, randomImageData);
-          } else {
-            _showRandomPopup(0, randomImageData);
-            isDialogShown = true;
-          }
-        }
-      }
-    } catch (e) {
-      print('Error fetching data from API: $e');
-    }
-  }
-
-  void _showRandomPopup(int delayInSeconds, ImageData imageData) async {
-    Future.delayed(Duration(seconds: delayInSeconds), () async {
-      if (imageData.imageUrl.isNotEmpty) {
-        final randomImageUrl = imageData.imageUrl;
-
-        showDialog(
-          barrierDismissible: false,
-          context: context,
-          builder: (BuildContext context) {
-            return FutureBuilder<void>(
-              future: Future.delayed(Duration(seconds: 0), () {}),
-              builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: CircularProgressIndicator());
-                } else {
-                  return PopScope(
-                    canPop: false,
-                    child: AlertDialog(
-                      shadowColor: Colors.transparent,
-                      buttonPadding: EdgeInsets.zero,
-                      contentPadding: EdgeInsets.zero,
-                      actionsPadding: EdgeInsets.zero,
-                      insetPadding: EdgeInsets.zero,
-                      actionsAlignment: MainAxisAlignment.center,
-                      backgroundColor: Colors.transparent,
-                      content: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: GestureDetector(
-                          child: Image.network(
-                            randomImageUrl,
-                            cacheHeight: 800, // Optimize network image
-                          ),
-                          onTap: () {
-                            if (imageData.actionUrl.isNotEmpty) {
-                              print(Uri.decodeFull(imageData.actionUrl));
-                              UrlService.launchURL(
-                                  Uri.decodeFull(imageData.actionUrl));
-                            }
-                          },
-                        ),
-                      ),
-                      actions: <Widget>[
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black26,
-                                blurRadius: 8,
-                                offset: Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: IconButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                              fetchDataFromApi();
-                            },
-                            icon: Icon(
-                              Icons.close,
-                              size: 24,
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-              },
-            );
-          },
-        );
-      }
-    });
-  }
-
-  void _showWelcomeDialog(int delaySec) {
-    Future.delayed(Duration(seconds: delaySec), () {
-      showDialog(
-        barrierDismissible: false,
-        context: context,
-        builder: (BuildContext context) {
-          return WillPopScope(
-            onWillPop: () async {
-              return false;
-            },
-            child: AlertDialog(
-              buttonPadding: EdgeInsets.zero,
-              contentPadding: EdgeInsets.zero,
-              actionsPadding: EdgeInsets.zero,
-              insetPadding: EdgeInsets.zero,
-              actionsAlignment: MainAxisAlignment.center,
-              backgroundColor: Colors.transparent,
-              content: Container(
-                height: 250,
-                width: 300,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: Colors.white,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: AdWidget(
-                    ad: _bannerAd,
-                  ),
-                ),
-              ),
-              actions: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 8,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      fetchDataFromApi();
-                    },
-                    icon: Icon(
-                      Icons.close,
-                      size: 24,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      );
-    });
+  BoxDecoration? _navTopBorder(BuildContext context) {
+    final color =
+        Theme.of(context).extension<AppComponentColors>()!.navTopBorder;
+    if (color == null) return null;
+    return BoxDecoration(border: Border(top: BorderSide(color: color)));
   }
 
   @override
   Widget build(BuildContext context) {
-    // The classic blue "KL THE GUIDE" bar has been retired for good — every
-    // tab now gets the minimal cream/coral bar (icons only, no title), since
-    // each tab's own body renders its own title in the new design.
+    // One minimal bar for every tab: the KL The Guide logo on the left,
+    // settings and more on the right. Each tab's body renders its own title.
     final homePalette = HomePalette.of(context);
+
+    // Responsive AppBar logo: 44 in landscape, 56 on narrow phones (<360),
+    // 64 otherwise. The bar is the logo + 16 (KlLogo's 8px top/bottom
+    // padding), so the logo is never shrunk or clipped.
+    final size = MediaQuery.of(context).size;
+    final isLandscape = size.width > size.height;
+    final logoHeight = isLandscape
+        ? 44.0
+        : (size.width < 360 ? 56.0 : 64.0);
+    final barHeight = logoHeight + 16;
 
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Scaffold(
         appBar: AppBar(
+          // Same colour as the page; no shadow. On Home, a subtle 1px
+          // divider appears once the page is scrolled.
           backgroundColor: homePalette.background,
           iconTheme: IconThemeData(color: homePalette.accent),
           elevation: 0,
+          shape: currentPageIndex == 0 && _homeScrolled
+              ? Border(
+                  bottom: BorderSide(
+                    color: Theme.of(context)
+                        .extension<AppComponentColors>()!
+                        .appBarDivider,
+                  ),
+                )
+              : null,
+          // Logo on the left on every tab. On Home, tapping it scrolls Home
+          // to the top; on the other tabs it is just the logo.
+          // Bar sized to the logo (aspect ratio kept); AppBar centers the
+          // logo vertically with the action icons.
+          toolbarHeight: barHeight,
+          titleSpacing: 12,
+          title: currentPageIndex == 0
+              ? KlLogo(
+                  height: logoHeight,
+                  onTap: _scrollHomeToTop,
+                  tapHint: 'Scroll to top',
+                )
+              : KlLogo(height: logoHeight),
           actions: <Widget>[
             IconButton(
               icon: const Icon(Icons.settings_outlined),
@@ -755,68 +615,68 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
             AppBarMore(iconColor: homePalette.accent),
           ],
         ),
+        // Colors come from AppTheme.navigationBarTheme. The optional 1px top
+        // border (dark mode only) comes from AppComponentColors and is a
+        // foreground decoration so it doesn't change the bar's height.
         bottomNavigationBar: Container(
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
-                blurRadius: 8,
-                offset: const Offset(0, -2),
-              ),
-            ],
-          ),
+          foregroundDecoration: _navTopBorder(context),
           child: NavigationBar(
             onDestinationSelected: (int index) {
-              setState(() {
-                currentPageIndex = index;
+              if (index == currentPageIndex) return; // re-tap, not a visit
+              // Natural break: interstitial first if one is due (it is
+              // skipped instantly if not), then switch tabs.
+              InterstitialAdManager.instance.showThen(context, () {
+                if (!mounted) return;
+                setState(() {
+                  currentPageIndex = index;
+                  // Home is rebuilt at the top when you come back to it.
+                  _homeScrolled = false;
+                });
+                if (!AppConfig.enableBookPopup) return;
+                // Physical-copy popup on every tab visit (option 1).
+                final visit = ++_tabVisit;
+                PurchaseBookDialog.showForVisit(
+                  context,
+                  stillVisible: () =>
+                      mounted &&
+                      visit == _tabVisit &&
+                      currentPageIndex == index,
+                );
               });
             },
             selectedIndex: currentPageIndex,
-            backgroundColor: homePalette.card,
-            indicatorColor: homePalette.accent.withValues(alpha: 0.15),
-            labelTextStyle: WidgetStateProperty.resolveWith(
-              (states) => TextStyle(
-                fontSize: 12,
-                fontWeight: states.contains(WidgetState.selected)
-                    ? FontWeight.w700
-                    : FontWeight.w500,
-                color: states.contains(WidgetState.selected)
-                    ? homePalette.textPrimary
-                    : homePalette.textSecondary,
-              ),
-            ),
             destinations: <Widget>[
               NavigationDestination(
-                selectedIcon: Icon(Icons.home, color: homePalette.accent),
-                icon: Icon(Icons.home_outlined, color: homePalette.textSecondary),
+                selectedIcon: Icon(Icons.home),
+                icon: Icon(Icons.home_outlined),
                 label: S.of(context).home,
               ),
               NavigationDestination(
-                selectedIcon: Icon(Icons.article, color: homePalette.accent),
-                icon: Icon(Icons.article_outlined, color: homePalette.textSecondary),
+                selectedIcon: Icon(Icons.article),
+                icon: Icon(Icons.article_outlined),
                 label: S.of(context).blog,
               ),
               NavigationDestination(
-                selectedIcon: Icon(Icons.map, color: homePalette.accent),
-                icon: Icon(Icons.map_outlined, color: homePalette.textSecondary),
+                selectedIcon: Icon(Icons.map),
+                icon: Icon(Icons.map_outlined),
                 // If you want i18n later, add a `maps` key to your ARB files; for now, literal is fine:
                 label: 'Maps',
               ),
               NavigationDestination(
-                selectedIcon: Icon(Icons.menu_book, color: homePalette.accent),
-                icon: Icon(Icons.menu_book_outlined, color: homePalette.textSecondary),
+                selectedIcon: Icon(Icons.menu_book),
+                icon: Icon(Icons.menu_book_outlined),
                 label: S.of(context).ebook,
               ),
               NavigationDestination(
-                selectedIcon: Icon(Icons.discount, color: homePalette.accent),
-                icon: Icon(Icons.discount_outlined, color: homePalette.textSecondary),
+                selectedIcon: Icon(Icons.discount),
+                icon: Icon(Icons.discount_outlined),
                 label: S.of(context).Contest,
               ),
             ],
           ),
         ),
         body: [
-          const HomeScreenV2(),
+          HomeScreenV2(scrollController: _homeScrollController),
           const BlogListScreen(),
           const MapsPage(),
           Ebook(),

@@ -6,7 +6,7 @@
        <key>NSCameraUsageDescription</key>
        <string>We use the camera to show landmarks in AR.</string>
        <key>NSLocationWhenInUseUsageDescription</key>
-       <string>We use your location to find nearby landmarks.</string>
+       <string>KL The Guide uses your location to show places near you.</string>
        <key>NSMicrophoneUsageDescription</key>
        <string>We use the microphone when recording video in AR camera mode.</string>
        <key>NSMotionUsageDescription</key>

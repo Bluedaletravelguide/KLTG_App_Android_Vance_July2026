@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/models/listing_item.dart';
@@ -6,6 +7,8 @@ import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
 import 'generated/l10n.dart';
+import 'package:kltheguide/widgets/content_end_marker.dart';
+import 'widgets/content_safe_area.dart';
 
 class MedicalT extends StatefulWidget {
   const MedicalT({super.key});
@@ -106,7 +109,8 @@ class _MedicalTState extends State<MedicalT> {
           ),
           actions: [AppBarMore(iconColor: palette.accent)],
         ),
-        body: Container(
+        body: ContentSafeArea(child: TopBannerAdLayout(
+        child: Container(
           color: palette.background,
           child: TabBarView(
             children: [
@@ -118,6 +122,7 @@ class _MedicalTState extends State<MedicalT> {
             ],
           ),
         ),
+      )),
       ),
     );
   }
@@ -145,12 +150,16 @@ class _MedicalTab extends StatelessWidget {
             .toList();
         return ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-          itemCount: items.length,
-          itemBuilder: (context, index) => Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: ListingCard.fromItem(items[index], category: 'Medical Tourism'),
-          ),
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          // One extra slot for the "-END-" marker after the last entry.
+          itemCount: items.length + 1,
+          itemBuilder: (context, index) => index == items.length
+              ? const ContentEndMarker()
+              : Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: ListingCard.fromItem(items[index],
+                      index: index, category: 'Medical Tourism'),
+                ),
         );
       },
     );

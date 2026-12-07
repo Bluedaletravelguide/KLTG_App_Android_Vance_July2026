@@ -4,6 +4,7 @@ import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/services/book_basket_service.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
+import 'widgets/content_safe_area.dart';
 
 class ShopItem {
   final int id;
@@ -276,7 +277,7 @@ class BookShop extends StatelessWidget {
           AppBarMore(iconColor: palette.accent),
         ],
       ),
-      body: ListView(
+      body: ContentSafeArea(child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           for (final category in _categories)
@@ -287,7 +288,7 @@ class BookShop extends StatelessWidget {
               onAdd: (item) => _addToBasket(context, category, item),
             ),
         ],
-      ),
+      )),
     );
   }
 }
@@ -433,7 +434,7 @@ class _CategorySectionState extends State<_CategorySection> {
         }
 
         return Padding(
-          padding: const EdgeInsets.only(bottom: 24),
+          padding: const EdgeInsets.only(bottom: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [_header(), body],

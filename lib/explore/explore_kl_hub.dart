@@ -1,10 +1,14 @@
 // ignore_for_file: camel_case_types
 
 import 'package:flutter/material.dart';
+import 'package:kltheguide/widgets/app_banner_ad.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import '../generated/l10n.dart';
+import 'package:kltheguide/widgets/responsive_grid.dart';
+import '../widgets/content_safe_area.dart';
 
 class ExploreKL extends StatelessWidget {
   const ExploreKL({super.key});
@@ -66,24 +70,28 @@ class ExploreKL extends StatelessWidget {
         ),
         actions: [AppBarMore(iconColor: palette.accent)],
       ),
-      body: Container(
+      body: ContentSafeArea(child: TopBannerAdLayout(
+        child: Container(
         color: palette.background,
-        child: GridView.builder(
+        // 2 / 3 / 4 columns by available width; re-lays out live on
+        // fold/unfold and rotation.
+        child: ResponsiveGrid(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 0.85,
-          ),
+          spacing: 12,
+          childAspectRatio: 0.85,
           itemCount: dataList.length,
-          itemBuilder: (context, index) {
+          itemBuilder: (context, index, tileWidth) {
             final item = dataList[index];
             return _ExploreKLGridTile(
-                name: item["name"], image: item["image"], index: index, palette: palette);
+                name: item["name"],
+                image: item["image"],
+                index: index,
+                palette: palette,
+                titleFontSize: ResponsiveGrid.scaledFontSize(tileWidth, 15));
           },
         ),
       ),
+      )),
     );
   }
 }
@@ -93,12 +101,14 @@ class _ExploreKLGridTile extends StatelessWidget {
   final String image;
   final int index;
   final HomePalette palette;
+  final double titleFontSize;
 
   const _ExploreKLGridTile({
     required this.name,
     required this.image,
     required this.index,
     required this.palette,
+    this.titleFontSize = 15,
   });
 
   @override
@@ -109,7 +119,7 @@ class _ExploreKLGridTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          Navigator.pushNamed(context, '/explorekl-$index',
+          pushNamedWithAd(context, '/explorekl-$index',
               arguments: {'index': index});
         },
         child: Stack(
@@ -136,7 +146,10 @@ class _ExploreKLGridTile extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withValues(alpha: 0.75)],
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.75)
+                  ],
                   stops: const [0.4, 1.0],
                 ),
               ),
@@ -149,14 +162,17 @@ class _ExploreKLGridTile extends StatelessWidget {
                 name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Raleway',
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: titleFontSize,
                   fontWeight: FontWeight.w800,
                   height: 1.2,
-                  shadows: [
-                    Shadow(offset: Offset(0, 1), blurRadius: 3.0, color: Colors.black45),
+                  shadows: const [
+                    Shadow(
+                        offset: Offset(0, 1),
+                        blurRadius: 3.0,
+                        color: Colors.black45),
                   ],
                 ),
               ),

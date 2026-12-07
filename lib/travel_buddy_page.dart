@@ -18,7 +18,7 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
   final _msgs = <_Msg>[
     _Msg(
       text:
-          "Hi there! 👋 I'm KL Buddy, your friendly travel guide! Ask me about KL's amazing food, exciting sights, or help you plan your perfect day!",
+          "Hi there! 👋 I'm Travel Buddy, your friendly travel guide! Ask me about KL's amazing food, exciting sights, or help you plan your perfect day!",
       fromBot: true,
       quickReplies: ['Top attractions', 'Best food', 'Getting around'],
     ),
@@ -165,41 +165,13 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
         title: Row(
           children: [
             // Mascot Avatar
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: palette.card,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.all(4),
-              child: ClipOval(
-                child: Image.asset(
-                  'assets/images/KLbuddy.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Icon(
-                      Icons.person,
-                      color: palette.accent,
-                      size: 24,
-                    );
-                  },
-                ),
-              ),
-            ),
+            _buildBotAvatar(height: 40),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "KL Buddy",
+                  "Travel Buddy",
                   style: TextStyle(
                     fontFamily: 'Raleway',
                     fontWeight: FontWeight.w800,
@@ -257,6 +229,35 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
     );
   }
 
+  // Bot avatar: the KL The Guide logo (2:1) in a white rounded badge, so it
+  // reads clearly in both light and dark mode.
+  Widget _buildBotAvatar({required double height, EdgeInsetsGeometry? margin}) {
+    final palette = _palette;
+    return Container(
+      height: height,
+      width: height * 1.6,
+      margin: margin,
+      padding: EdgeInsets.symmetric(horizontal: height * 0.12, vertical: height * 0.1),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(height / 2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Image.asset(
+        'assets/images/KLbuddy.png',
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) =>
+            Icon(Icons.smart_toy, color: palette.accent, size: height * 0.55),
+      ),
+    );
+  }
+
   Widget _buildMessageBubble(_Msg msg) {
     final palette = _palette;
     final align = msg.fromBot ? Alignment.centerLeft : Alignment.centerRight;
@@ -269,36 +270,7 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
         children: [
           // Bot avatar (left side)
           if (msg.fromBot) ...[
-            Container(
-              width: 32,
-              height: 32,
-              margin: const EdgeInsets.only(right: 8, top: 4),
-              decoration: BoxDecoration(
-                color: palette.card,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.all(4),
-              child: ClipOval(
-                child: Image.asset(
-                  'assets/images/KLbuddy.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Icon(
-                      Icons.smart_toy,
-                      color: palette.accent,
-                      size: 18,
-                    );
-                  },
-                ),
-              ),
-            ),
+            _buildBotAvatar(height: 32, margin: const EdgeInsets.only(right: 8, top: 4)),
           ],
 
           // Message bubble
@@ -375,36 +347,7 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 32,
-            height: 32,
-            margin: const EdgeInsets.only(right: 8, top: 4),
-            decoration: BoxDecoration(
-              color: palette.card,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            padding: const EdgeInsets.all(4),
-            child: ClipOval(
-              child: Image.asset(
-                'assets/images/KLbuddy.png',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Icon(
-                    Icons.smart_toy,
-                    color: palette.accent,
-                    size: 18,
-                  );
-                },
-              ),
-            ),
-          ),
+          _buildBotAvatar(height: 32, margin: const EdgeInsets.only(right: 8, top: 4)),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 4),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),

@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("Kontes"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("Acara"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("Tentang Kami"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("Warna Aksen"),
     "address": MessageLookupByLibrary.simpleMessage("Alamat"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -49,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("KL The Guide"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("Tampilan"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "Taman Patung ASEAN",
     ),
@@ -176,6 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Satuan mata uang di Malaysia terbagi menjadi dua. Istilah Ringgit Malaysia (RM) digunakan untuk merujuk pada uang kertas. Pecahannya adalah RM1, RM5, RM10, RM20, RM50, dan RM100. Sementara koin disebut sen (sen). Pecahannya adalah 5 sen, 10 sen, 20 sen, dan 50 sen.",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("Mata Uang"),
+    "dark": MessageLookupByLibrary.simpleMessage("Gelap"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "Dataran Merdeka, juga dikenal sebagai Merdeka Square, adalah landmark paling terkenal di KL...",
     ),
@@ -251,6 +254,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "Hanya 45 menit dari KL, Genting Highlands adalah stasiun bukit yang sejuk yang dikelilingi oleh udara pegunungan yang segar dan hutan hujan yang menakjubkan berusia 100 juta tahun. Jika Anda ingin melarikan diri dari hiruk-pikuk kehidupan kota, Genting Highlands memiliki berbagai properti hotel berbintang tiga dan lima dengan restoran, fasilitas, layanan yang sempurna, dan kamar mewah dengan pemandangan gunung yang menakjubkan.",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "Dapatkan pemberitahuan tentang voucher, acara, dan pembaruan baru",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "Bergerak di Sekitar KL",
@@ -455,6 +461,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, Pusat Kota, 50000 Kuala Lumpur",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("Terang"),
     "lincKL": MessageLookupByLibrary.simpleMessage("The LINC KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "10:00 AM - 10:00 PM (Setiap Hari)",
@@ -649,6 +656,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "Tidak ada acara bulan ini",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifikasi"),
     "november": MessageLookupByLibrary.simpleMessage("November"),
     "october": MessageLookupByLibrary.simpleMessage("Oktober"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -733,6 +741,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tekan kembali lagi untuk keluar",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Sebelumnya"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage("Pop-up Promosi"),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage("Pulau Langkawi"),
     "pulauLangkawiContent": MessageLookupByLibrary.simpleMessage(
       "Pulau Langkawi adalah rumah bagi beberapa pantai terbaik di Semenanjung Malaysia. Pulau ini menggabungkan pegunungan dan hutan bakau dengan garis pantai yang berkilauan. Lakukan perjalanan sehari ke Pulau Dayang Bunting yang terdaftar di UNESCO, beri makan elang, dan lihat monyet berenang mencari makanan. Atau, bawa handuk Anda dan berjemur di Pantai Cenang sebelum menikmati minuman di bar tepi pantai. Keuntungan lain adalah pulau ini bebas pajak, jangan ragu untuk berbelanja!",
@@ -741,10 +750,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "Salah satu pulau terbesar di pantai timur Malaysia, Pulau Redang terkenal dengan airnya yang jernih dan pantai berpasir putih. Pulau ini adalah salah satu dari sembilan pulau yang membentuk taman perlindungan laut yang menawarkan wisatawan kesempatan untuk snorkeling dan menyelam. Pantai ini penuh dengan pasir putih lembut. Anda bisa melihat karang dan ikan hanya beberapa meter dari pantai.",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage("Notifikasi Push"),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "Bus RapidKL sering terlihat di sebagian besar stasiun kereta dan biasanya berfungsi sebagai moda transportasi transit langsung bagi penumpang untuk mencapai tujuan mereka. Setiap perjalanan di bus dapat menelan biaya hingga RM5.00 per perjalanan yang dapat dibayar menggunakan uang tunai atau dengan mengetuk kartu Touch n Go saat masuk dan keluar. Hotline: 03-7885 2585",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("Bus RapidKL"),
+    "readMore": MessageLookupByLibrary.simpleMessage("Baca Selengkapnya"),
     "recommendations": MessageLookupByLibrary.simpleMessage("Rekomendasi"),
     "restaurants": MessageLookupByLibrary.simpleMessage("Restoran"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("The Ritz-Carlton"),
@@ -784,6 +795,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "Belanja Sampai Lelah di Petaling Street",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "Tampilkan pop-up iklan dan voucher saat aplikasi dibuka",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("Tampilkan Lebih Sedikit"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("Wisata"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "Kuil Sin Sze Si Ya",

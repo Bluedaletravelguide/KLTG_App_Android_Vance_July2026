@@ -3,6 +3,7 @@ import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
 import 'package:kltheguide/main.dart';
+import 'widgets/content_safe_area.dart';
 
 class LanguageSelectionPage extends StatelessWidget {
   const LanguageSelectionPage({super.key});
@@ -28,7 +29,7 @@ class LanguageSelectionPage extends StatelessWidget {
           ),
         ),
       ),
-      body: Padding(
+      body: ContentSafeArea(child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         child: Container(
           decoration: BoxDecoration(
@@ -99,7 +100,7 @@ class LanguageSelectionPage extends StatelessWidget {
             },
           ),
         ),
-      ),
+      )),
     );
   }
 }

@@ -1,11 +1,15 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
 import 'package:kltheguide/language_selection_page.dart';
 import 'package:kltheguide/main.dart';
+import 'package:kltheguide/services/consent_manager.dart';
+import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/services/preferences_service.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'widgets/content_safe_area.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -19,10 +23,28 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _pushNotificationsEnabled = true;
   bool _loadedPrefs = false;
 
+  final _themeLabelGroup = AutoSizeGroup();
+
   @override
   void initState() {
     super.initState();
     _loadPrefs();
+  }
+
+  /// Google UMP privacy options form (ad consent). Only some regions
+  /// require it; elsewhere there's nothing to change.
+  Future<void> _openPrivacySettings() async {
+    final shown = await ConsentManager.showPrivacyOptionsForm();
+    if (!mounted) return;
+    if (shown) {
+      await AdCoordinator.instance.onConsentChanged();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No privacy choices are needed for your region.'),
+        ),
+      );
+    }
   }
 
   Future<void> _loadPrefs() async {
@@ -114,9 +136,62 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  Widget _themeOption({
+    required ThemeMode mode,
+    required IconData icon,
+    required String label,
+    required ThemeMode current,
+    required HomePalette palette,
+  }) {
+    final selected = mode == current;
+    final fg = selected ? Colors.white : palette.textPrimary;
+    return Expanded(
+      child: Material(
+        color: selected ? palette.accent : palette.background,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => MyApp.setThemeMode(context, mode),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: selected
+                    ? Colors.transparent
+                    : palette.accent.withValues(alpha: 0.3),
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: fg, size: 20),
+                const SizedBox(height: 6),
+                AutoSizeText(
+                  label,
+                  group: _themeLabelGroup,
+                  maxLines: 1,
+                  minFontSize: 8,
+                  wrapWords: false,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final currentLanguage = languageForCode(Localizations.localeOf(context).languageCode);
+    final currentLanguage =
+        languageForCode(Localizations.localeOf(context).languageCode);
     final currentThemeMode = MyApp.themeModeOf(context);
     final currentAccentPreset = MyApp.accentColorOf(context);
     final palette = HomePalette.of(context);
@@ -137,7 +212,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
       ),
-      body: ListView(
+      body: ContentSafeArea(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
           _sectionLabel('GENERAL', palette),
@@ -158,12 +233,13 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               trailing: Icon(Icons.chevron_right, color: palette.textSecondary),
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const LanguageSelectionPage()),
+                MaterialPageRoute(
+                    builder: (_) => const LanguageSelectionPage()),
               ),
             ),
           ),
           const SizedBox(height: 24),
-          _sectionLabel('APPEARANCE', palette),
+          _sectionLabel(S.current.appearance, palette),
           _sectionCard(
             palette,
             child: Padding(
@@ -176,7 +252,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       Icon(Icons.dark_mode_outlined, color: palette.accent),
                       const SizedBox(width: 12),
                       Text(
-                        'Appearance',
+                        S.current.appearance,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -186,39 +262,36 @@ class _SettingsPageState extends State<SettingsPage> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  SegmentedButton<ThemeMode>(
-                    style: SegmentedButton.styleFrom(
-                      backgroundColor: palette.background,
-                      foregroundColor: palette.textPrimary,
-                      selectedBackgroundColor: palette.accent,
-                      selectedForegroundColor: Colors.white,
-                      side: BorderSide(color: palette.accent.withValues(alpha: 0.3)),
-                    ),
-                    segments: const [
-                      ButtonSegment(
-                        value: ThemeMode.light,
-                        label: Text('Light'),
-                        icon: Icon(Icons.light_mode_outlined),
+                  Row(
+                    children: [
+                      _themeOption(
+                        mode: ThemeMode.light,
+                        icon: Icons.light_mode_outlined,
+                        label: S.current.light,
+                        current: currentThemeMode,
+                        palette: palette,
                       ),
-                      ButtonSegment(
-                        value: ThemeMode.dark,
-                        label: Text('Dark'),
-                        icon: Icon(Icons.dark_mode_outlined),
+                      const SizedBox(width: 8),
+                      _themeOption(
+                        mode: ThemeMode.dark,
+                        icon: Icons.dark_mode_outlined,
+                        label: S.current.dark,
+                        current: currentThemeMode,
+                        palette: palette,
                       ),
-                      ButtonSegment(
-                        value: ThemeMode.system,
-                        label: Text('System'),
-                        icon: Icon(Icons.settings_suggest_outlined),
+                      const SizedBox(width: 8),
+                      _themeOption(
+                        mode: ThemeMode.system,
+                        icon: Icons.settings_suggest_outlined,
+                        label: 'System',
+                        current: currentThemeMode,
+                        palette: palette,
                       ),
                     ],
-                    selected: {currentThemeMode},
-                    onSelectionChanged: (selection) {
-                      MyApp.setThemeMode(context, selection.first);
-                    },
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    'Accent Color',
+                    S.current.accentColor,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -244,20 +317,21 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const SizedBox(height: 24),
-          _sectionLabel('NOTIFICATIONS', palette),
+          _sectionLabel(S.current.notifications, palette),
           _sectionCard(
             palette,
             child: SwitchListTile(
-              secondary: Icon(Icons.notifications_outlined, color: palette.accent),
+              secondary:
+                  Icon(Icons.notifications_outlined, color: palette.accent),
               title: Text(
-                'Promotional Popups',
+                S.current.promotionalPopups,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: palette.textPrimary,
                 ),
               ),
               subtitle: Text(
-                'Show ad and voucher popups on launch',
+                S.current.showAdsAndVoucher,
                 style: TextStyle(color: palette.textSecondary),
               ),
               activeThumbColor: palette.accent,
@@ -276,14 +350,14 @@ class _SettingsPageState extends State<SettingsPage> {
             child: SwitchListTile(
               secondary: Icon(Icons.campaign_outlined, color: palette.accent),
               title: Text(
-                'Push Notifications',
+                S.current.pushNotification,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: palette.textPrimary,
                 ),
               ),
               subtitle: Text(
-                'Get alerts for new vouchers, events, and updates',
+                S.current.getAlertForNew,
                 style: TextStyle(color: palette.textSecondary),
               ),
               activeThumbColor: palette.accent,
@@ -302,8 +376,29 @@ class _SettingsPageState extends State<SettingsPage> {
                     },
             ),
           ),
+          const SizedBox(height: 24),
+          _sectionLabel('PRIVACY', palette),
+          _sectionCard(
+            palette,
+            child: ListTile(
+              leading: Icon(Icons.privacy_tip_outlined, color: palette.accent),
+              title: Text(
+                'Privacy settings',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: palette.textPrimary,
+                ),
+              ),
+              subtitle: Text(
+                'Manage how ads use your data',
+                style: TextStyle(color: palette.textSecondary),
+              ),
+              trailing: Icon(Icons.chevron_right, color: palette.textSecondary),
+              onTap: _openPrivacySettings,
+            ),
+          ),
         ],
-      ),
+      )),
     );
   }
 }

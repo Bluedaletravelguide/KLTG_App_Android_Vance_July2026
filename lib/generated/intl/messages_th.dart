@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Contest": MessageLookupByLibrary.simpleMessage("การแข่งขัน"),
     "EventScreen": MessageLookupByLibrary.simpleMessage("กิจกรรม"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("เกี่ยวกับเรา"),
+    "accentColor": MessageLookupByLibrary.simpleMessage("??????"),
     "address": MessageLookupByLibrary.simpleMessage("ที่อยู่"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("เอออน แฟนตาซี"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -51,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ansa_website": MessageLookupByLibrary.simpleMessage(""),
     "appTitle": MessageLookupByLibrary.simpleMessage("คู่มือกรุงเทพ"),
     "appVersion": m0,
+    "appearance": MessageLookupByLibrary.simpleMessage("??????????????"),
     "aseanSculptureGarden": MessageLookupByLibrary.simpleMessage(
       "สวนประติมากรรมอาเซียน",
     ),
@@ -180,6 +182,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "สกุลเงินของมาเลเซียแบ่งออกเป็นสองประเภท ได้แก่ ริงกิตมาเลเซีย (RM) ใช้เรียกธนบัตร และเซน (sen) ใช้เรียกเหรียญ...",
     ),
     "currencyTitle": MessageLookupByLibrary.simpleMessage("สกุลเงิน"),
+    "dark": MessageLookupByLibrary.simpleMessage("???"),
     "dataranMerdekaDescription": MessageLookupByLibrary.simpleMessage(
       "ดาตารันเมอร์เดกา หรือที่รู้จักกันในชื่อเมอร์เดกาสแควร์...",
     ),
@@ -255,6 +258,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gentingHighlandsContent": MessageLookupByLibrary.simpleMessage(
       "ห่างจากกัวลาลัมเปอร์เพียง 45 นาที เก็นติ้งไฮแลนด์สเป็นสถานีภูเขาที่เย็นสบาย ล้อมรอบด้วยอากาศภูเขาสดชื่นและป่าฝนอันงดงามอายุกว่า 100 ล้านปี หากคุณต้องการหลีกหนีจากความวุ่นวายของชีวิตในเมือง เก็นติ้งไฮแลนด์สมีโรงแรมระดับสามถึงห้าดาวมากมายพร้อมร้านอาหาร สิ่งอำนวยความสะดวก บริการที่ยอดเยี่ยม และห้องพักสุดหรูที่มีวิวภูเขาที่งดงาม",
+    ),
+    "getAlertForNew": MessageLookupByLibrary.simpleMessage(
+      "????????????????????????????? ??????? ?????????????",
     ),
     "gettingAroundKL": MessageLookupByLibrary.simpleMessage(
       "การเดินทางในกรุงเทพ",
@@ -467,6 +473,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "leoBackpackersLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Hang Kasturi, ใจกลางเมือง, 50000 กัวลาลัมเปอร์",
     ),
+    "light": MessageLookupByLibrary.simpleMessage("?????"),
     "lincKL": MessageLookupByLibrary.simpleMessage("The LINC KL"),
     "lincKLHours": MessageLookupByLibrary.simpleMessage(
       "10:00 น. - 22:00 น. (ทุกวัน)",
@@ -661,6 +668,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noEventsThisMonth": MessageLookupByLibrary.simpleMessage(
       "ไม่มีกิจกรรมในเดือนนี้",
     ),
+    "notifications": MessageLookupByLibrary.simpleMessage("????????????"),
     "november": MessageLookupByLibrary.simpleMessage("พฤศจิกายน"),
     "october": MessageLookupByLibrary.simpleMessage("ตุลาคม"),
     "open24Hours": MessageLookupByLibrary.simpleMessage(
@@ -749,6 +757,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "กดกลับอีกครั้งเพื่อออก",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("ก่อนหน้า"),
+    "promotionalPopups": MessageLookupByLibrary.simpleMessage(
+      "???????????????",
+    ),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage("เกาะลังกาวี"),
     "pulauLangkawiContent": MessageLookupByLibrary.simpleMessage(
       "เกาะลังกาวีเป็นที่ตั้งของชายหาดที่สวยที่สุดในมาเลเซีย โดยรวมพื้นที่ภูเขาและป่าชายเลนกับชายฝั่งที่ส่องประกาย เดินทางไปเที่ยวเกาะปูเลา ดายัง บุนติงที่จดทะเบียนกับยูเนสโก ให้อาหารนกอินทรี และดูฝูงลิงที่ว่ายน้ำเพื่อหาอาหาร หรือพกผ้าเช็ดตัวของคุณไปที่ปันไต เซนัง และอาบแดดก่อนจะแวะบาร์ริมชายหาด ข้อดีอีกอย่างคือเกาะนี้ปลอดภาษี ไม่ต้องลังเลที่จะช้อปปิ้งอย่างเต็มที่!",
@@ -757,10 +768,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "pulauRedangContent": MessageLookupByLibrary.simpleMessage(
       "หนึ่งในเกาะที่ใหญ่ที่สุดของชายฝั่งตะวันออกของมาเลเซีย ปูเลา เรดังมีชื่อเสียงเรื่องน้ำทะเลใสและชายหาดทรายขาว หนึ่งในเก้าเกาะที่รวมกันเป็นอุทยานเขตอนุรักษ์ทางทะเล ที่นี่เปิดโอกาสให้นักท่องเที่ยวได้ดำน้ำตื้นและดำน้ำลึก ชายหาดเต็มไปด้วยทรายขาวนุ่ม คุณสามารถเห็นปะการังและปลาห่างจากชายหาดเพียงไม่กี่เมตร",
     ),
+    "pushNotification": MessageLookupByLibrary.simpleMessage(
+      "??????????????????",
+    ),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "รถบัส RapidKL เป็นบริการรถบัสที่สามารถพบได้ตามสถานีรถไฟหลักส่วนใหญ่ และใช้ในการเชื่อมต่อผู้โดยสารไปยังจุดหมายปลายทาง...",
     ),
     "rapidKLBusTitle": MessageLookupByLibrary.simpleMessage("รถบัส RapidKL"),
+    "readMore": MessageLookupByLibrary.simpleMessage("อ่านเพิ่มเติม"),
     "recommendations": MessageLookupByLibrary.simpleMessage("คำแนะนำ"),
     "restaurants": MessageLookupByLibrary.simpleMessage("ร้านอาหาร"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage(
@@ -804,6 +819,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopUntilDrop": MessageLookupByLibrary.simpleMessage(
       "ช้อปปิ้งที่ถนนเปอตาลิงจนกว่าจะหมดแรง",
     ),
+    "showAdsAndVoucher": MessageLookupByLibrary.simpleMessage(
+      "????????????????????????????????????",
+    ),
+    "showLess": MessageLookupByLibrary.simpleMessage("แสดงน้อยลง"),
     "sightseeing": MessageLookupByLibrary.simpleMessage("สถานที่ท่องเที่ยว"),
     "sinSzeSiYaTemple": MessageLookupByLibrary.simpleMessage(
       "วัดซินซื่อซี่ย่า",

@@ -1,5 +1,13 @@
 {
     "@@locale": "fil",
+    "showLess": "Ipakita ang Mas Kaunti",
+    "@showLess": {
+      "description": "Button label to collapse expanded content"
+    },
+    "readMore": "Magbasa Pa",
+    "@readMore": {
+      "description": "Button label to expand or open additional content"
+    },
     "appTitle": "KL Ang Gabay",
     "@appTitle": {
       "description": "Ang pamagat ng aplikasyon"
@@ -15,6 +23,42 @@
     "language": "Wika",
     "@language": {
       "description": "Label para sa entry ng setting ng wika"
+    },
+    "appearance": "Hitsura",
+    "@appearance": {
+      "description": "Appearance"
+    },
+    "light": "Maliwanag",
+    "@light": {
+      "description": "Light"
+    },
+    "dark": "Madilim",
+    "@dark": {
+      "description": "Dark"
+    },
+    "accentColor": "Kulay ng accent",
+    "@accentColor": {
+      "description": "Accent Color"
+    },
+    "notifications": "Mga Notification",
+    "@notifications": {
+      "description": "Notifications"
+    },
+    "promotionalPopups": "Mga Promotional Popup",
+    "@promotionalPopups": {
+      "description": "Promotional Popups"
+    },
+    "showAdsAndVoucher": "Ipakita ang mga ad at voucher popup sa pagbukas ng app",
+    "@showAdsAndVoucher": {
+      "description": "Show ad and voucher popups on launch"
+    },
+    "pushNotification": "Mga Push Notification",
+    "@pushNotification": {
+      "description": "Push Notifications"
+    },
+    "getAlertForNew": "Tumanggap ng mga alerto para sa mga bagong voucher, event, at update",
+    "@getAlertForNew": {
+      "description": "Get alerts for new vouchers, events, and updates"
     },
     "home": "Bahay",
     "@home": {

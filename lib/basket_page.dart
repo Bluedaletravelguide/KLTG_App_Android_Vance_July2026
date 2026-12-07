@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/basket_checkout_page.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/book_basket_service.dart';
+import 'widgets/content_safe_area.dart';
 
 class BasketPage extends StatefulWidget {
   const BasketPage({super.key});
@@ -51,7 +52,7 @@ class _BasketPageState extends State<BasketPage> {
           ),
         ),
       ),
-      body: AnimatedBuilder(
+      body: ContentSafeArea(child: AnimatedBuilder(
         animation: _basket,
         builder: (context, _) {
           if (!_basket.isLoaded) {
@@ -120,7 +121,7 @@ class _BasketPageState extends State<BasketPage> {
             ],
           );
         },
-      ),
+      )),
     );
   }
 }
