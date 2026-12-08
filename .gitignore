@@ -47,3 +47,9 @@ app.*.map.json
 # Exceptions to above rules.
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 
+# FVM Version Cache
+.fvm/
+
+*.jks
+*.keystore
+android/key.properties
