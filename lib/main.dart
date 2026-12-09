@@ -2,6 +2,7 @@
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/widgets/skyline_background.dart';
 import 'package:kltheguide/theme/app_component_colors.dart';
 import 'package:kltheguide/app_routes.dart';
 import 'package:kltheguide/blog_page.dart';
@@ -35,6 +36,9 @@ import 'package:kltheguide/services/app_open_ad_manager.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/widgets/ad_overlap.dart';
 import 'package:kltheguide/widgets/kl_logo.dart';
+import 'package:kltheguide/data/data_providers.dart';
+import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:provider/provider.dart';
 
 
 // From the OneSignal dashboard (Settings > Keys & IDs). This is a public
@@ -73,11 +77,23 @@ void main() async {
   final savedAccentPreset = await AccentColorService.loadSavedAccentPreset();
   final hasSeenOnboarding = await OnboardingService.hasSeenOnboarding();
 
-  runApp(MyApp(
-    initialLocale: savedLocale,
-    initialThemeMode: savedThemeMode,
-    initialAccentPreset: savedAccentPreset,
-    showOnboarding: !hasSeenOnboarding,
+  runApp(MultiProvider(
+    // ApiClient and repositories for the MVVM data layer (lazy: nothing is
+    // created until a view model reads it), then app-wide view models.
+    providers: [
+      ...buildDataProviders(),
+      // Not lazy: created at launch so the saved-session check runs once.
+      ChangeNotifierProvider<AuthViewModel>(
+        create: (context) => AuthViewModel(context.read())..checkSession(),
+        lazy: false,
+      ),
+    ],
+    child: MyApp(
+      initialLocale: savedLocale,
+      initialThemeMode: savedThemeMode,
+      initialAccentPreset: savedAccentPreset,
+      showOnboarding: !hasSeenOnboarding,
+    ),
   ));
 
   // UMP consent (form only if the user's region needs it), then
@@ -197,6 +213,7 @@ class _MyAppState extends State<MyApp> {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
+        // home: const Scaffold(body: SkylineBackground()),
         home: widget.showOnboarding
             ? const OnboardingPage()
             : const MyHomePage(title: 'Home'),
