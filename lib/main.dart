@@ -37,6 +37,7 @@ import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/widgets/ad_overlap.dart';
 import 'package:kltheguide/widgets/kl_logo.dart';
 import 'package:kltheguide/data/data_providers.dart';
+import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
 
@@ -78,8 +79,15 @@ void main() async {
 
   runApp(MultiProvider(
     // ApiClient and repositories for the MVVM data layer (lazy: nothing is
-    // created until a view model reads it). No ViewModels registered yet.
-    providers: buildDataProviders(),
+    // created until a view model reads it), then app-wide view models.
+    providers: [
+      ...buildDataProviders(),
+      // Not lazy: created at launch so the saved-session check runs once.
+      ChangeNotifierProvider<AuthViewModel>(
+        create: (context) => AuthViewModel(context.read())..checkSession(),
+        lazy: false,
+      ),
+    ],
     child: MyApp(
       initialLocale: savedLocale,
       initialThemeMode: savedThemeMode,

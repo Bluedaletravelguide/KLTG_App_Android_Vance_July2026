@@ -1,5 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/features/auth/auth_debug_page.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
@@ -397,6 +399,27 @@ class _SettingsPageState extends State<SettingsPage> {
               onTap: _openPrivacySettings,
             ),
           ),
+          if (kDebugMode) ...[
+            const SizedBox(height: 24),
+            _sectionLabel('DEBUG', palette),
+            _sectionCard(
+              palette,
+              child: ListTile(
+                leading: Icon(Icons.bug_report_outlined, color: palette.accent),
+                title: Text(
+                  'Auth Debug',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: palette.textPrimary,
+                  ),
+                ),
+                trailing: Icon(Icons.chevron_right, color: palette.textSecondary),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const AuthDebugPage()),
+                ),
+              ),
+            ),
+          ],
         ],
       )),
     );

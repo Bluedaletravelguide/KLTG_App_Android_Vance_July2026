@@ -22,6 +22,12 @@ class ApiResponse {
 /// example `{'appShop': 'true'}`. [getJson] covers the third-party JSON APIs
 /// (weather, currency rates, Blogger).
 ///
+/// Auth: when [authToken] is set, every backend request ([post], [postRaw],
+/// [postMultipart]) carries it as an `Authorization: Bearer` header and as a
+/// `token` POST field (some hosts strip the header). [getJson] never sends
+/// it, as it calls third-party APIs. A 401 answer to a request that carried
+/// the token is announced on [unauthorized].
+///
 /// No method throws: every failure (no connection, timeout, non-2xx status,
 /// malformed JSON) comes back as a `Result.error` holding an [ApiException].
 ///
@@ -48,6 +54,19 @@ class ApiClient {
   final Uri baseUri;
   final Duration defaultTimeout;
 
+  final StreamController<void> _unauthorized =
+      StreamController<void>.broadcast();
+
+  /// The signed-in member's token, attached to backend requests while set.
+  /// Kept in step with secure storage by `AuthRepository`.
+  String? authToken;
+
+  bool get hasAuthToken => authToken != null && authToken!.isNotEmpty;
+
+  /// Fires when a request that carried [authToken] was answered with
+  /// HTTP 401, meaning the session has expired or was revoked.
+  Stream<void> get unauthorized => _unauthorized.stream;
+
   /// POSTs form [fields] to the backend and decodes the JSON response.
   /// A non-2xx status is an error.
   Future<Result<Object?>> post(
@@ -64,13 +83,31 @@ class ApiClient {
   /// POSTs form [fields] and returns the raw response whatever its status,
   /// for callers that read the body of a non-2xx response or that do not
   /// expect JSON back.
+  ///
+  /// [listFields] are sent as repeated `name[]=value` pairs, the form PHP
+  /// reads as an array. Pass `sendToken: false` for calls that must not
+  /// carry the current token (sign-in and registration).
   Future<Result<ApiResponse>> postRaw(
     Map<String, String> fields, {
+    Map<String, List<String>> listFields = const {},
+    bool sendToken = true,
     Duration? timeout,
   }) {
+    final withToken = sendToken && hasAuthToken;
+    final allFields = withToken ? {...fields, 'token': authToken!} : fields;
+    final headers = _headers(withToken);
+    final Object body;
+    if (listFields.isEmpty) {
+      body = allFields;
+    } else {
+      headers['Content-Type'] =
+          'application/x-www-form-urlencoded; charset=utf-8';
+      body = _encodeForm(allFields, listFields);
+    }
     return _guard(
-      () => _http.post(baseUri, headers: defaultHeaders, body: fields),
+      () => _http.post(baseUri, headers: headers, body: body),
       timeout,
+      tokenSent: withToken,
     );
   }
 
@@ -81,13 +118,16 @@ class ApiClient {
     List<http.MultipartFile> files = const [],
     Duration timeout = const Duration(seconds: 60),
   }) {
+    final withToken = hasAuthToken;
     final request = http.MultipartRequest('POST', baseUri)
-      ..headers.addAll(defaultHeaders)
+      ..headers.addAll(_headers(withToken))
       ..fields.addAll(fields)
       ..files.addAll(files);
+    if (withToken) request.fields['token'] = authToken!;
     return _guard(
       () async => http.Response.fromStream(await _http.send(request)),
       timeout,
+      tokenSent: withToken,
     );
   }
 
@@ -120,7 +160,27 @@ class ApiClient {
   }
 
   /// Closes the underlying HTTP client. Called when the provider is disposed.
-  void close() => _http.close();
+  void close() {
+    _http.close();
+    _unauthorized.close();
+  }
+
+  Map<String, String> _headers(bool withToken) => {
+        ...defaultHeaders,
+        if (withToken) 'Authorization': 'Bearer $authToken',
+      };
+
+  static String _encodeForm(
+    Map<String, String> fields,
+    Map<String, List<String>> listFields,
+  ) {
+    String enc(String v) => Uri.encodeQueryComponent(v);
+    return [
+      for (final e in fields.entries) '${enc(e.key)}=${enc(e.value)}',
+      for (final e in listFields.entries)
+        for (final v in e.value) '${enc('${e.key}[]')}=${enc(v)}',
+    ].join('&');
+  }
 
   Result<Object?> _decodeChecked(ApiResponse response) {
     if (!response.isSuccess) {
@@ -135,10 +195,14 @@ class ApiClient {
 
   Future<Result<ApiResponse>> _guard(
     Future<http.Response> Function() send,
-    Duration? timeout,
-  ) async {
+    Duration? timeout, {
+    bool tokenSent = false,
+  }) async {
     try {
       final res = await send().timeout(timeout ?? defaultTimeout);
+      if (tokenSent && res.statusCode == 401 && !_unauthorized.isClosed) {
+        _unauthorized.add(null);
+      }
       return Result.ok(ApiResponse(res.statusCode, res.body));
     } on TimeoutException catch (e) {
       return Result.error(

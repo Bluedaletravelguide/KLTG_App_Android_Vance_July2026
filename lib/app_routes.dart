@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/beyondkl.dart';
 import 'package:kltheguide/ebook_page.dart';
 import 'package:kltheguide/explorekl.dart';
+import 'package:kltheguide/features/auth/auth_debug_page.dart';
 import 'package:kltheguide/highlights.dart';
 import 'package:kltheguide/medicaltourism.dart';
 import 'package:kltheguide/bookShop.dart';
@@ -63,4 +65,6 @@ final Map<String, WidgetBuilder> appRoutes = {
       const Ebook_view(category: 'kztg', name: 'Kazakhstan The Guide'),
   '/ebook-14': (context) =>
       const Ebook_view(category: 'OtherBooks', name: 'Other Books'),
+  // TEMPORARY auth test page, debug builds only. Remove with the page.
+  if (kDebugMode) '/auth-debug': (context) => const AuthDebugPage(),
 };

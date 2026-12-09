@@ -1,4 +1,5 @@
 import 'package:kltheguide/data/repositories/app_settings_repository.dart';
+import 'package:kltheguide/data/repositories/auth_repository.dart';
 import 'package:kltheguide/data/repositories/blog_repository.dart';
 import 'package:kltheguide/data/repositories/content_repository.dart';
 import 'package:kltheguide/data/repositories/currency_repository.dart';
@@ -9,6 +10,7 @@ import 'package:kltheguide/data/repositories/voucher_repository.dart';
 import 'package:kltheguide/data/repositories/weather_repository.dart';
 import 'package:kltheguide/data/services/api_client.dart';
 import 'package:kltheguide/data/services/response_cache.dart';
+import 'package:kltheguide/data/services/token_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
@@ -25,6 +27,14 @@ List<SingleChildWidget> buildDataProviders() => [
       Provider<ResponseCache>(
         create: (_) => ResponseCache(),
         dispose: (_, cache) => cache.dispose(),
+      ),
+      Provider<TokenStorage>(create: (_) => TokenStorage()),
+      Provider<AuthRepository>(
+        create: (context) => AuthRepository(
+          apiClient: context.read(),
+          tokenStorage: context.read(),
+        ),
+        dispose: (_, repository) => repository.dispose(),
       ),
       Provider<PlaceRepository>(
         create: (context) => PlaceRepository(

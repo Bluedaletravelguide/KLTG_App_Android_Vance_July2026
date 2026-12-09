@@ -15,3 +15,11 @@ JsonMap jsonObject(Object? decoded, String what) {
   if (decoded is Map) return decoded.cast<String, dynamic>();
   throw FormatException('$what returned an unexpected shape');
 }
+
+/// Reads a JSON boolean the PHP backend may send as `true`, `1` or `"1"`.
+bool jsonBool(Object? value) => switch (value) {
+      bool b => b,
+      num n => n != 0,
+      String s => s == '1' || s.toLowerCase() == 'true',
+      _ => false,
+    };

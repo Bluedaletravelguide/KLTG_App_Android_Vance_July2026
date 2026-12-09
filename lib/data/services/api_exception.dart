@@ -39,6 +39,9 @@ class ApiException implements Exception {
   bool get isConnectivityProblem =>
       kind == ApiErrorKind.network || kind == ApiErrorKind.timeout;
 
+  /// True when the server rejected the request's auth token (HTTP 401).
+  bool get isUnauthorized => statusCode == 401;
+
   @override
   String toString() {
     final status = statusCode != null ? ' (HTTP $statusCode)' : '';
