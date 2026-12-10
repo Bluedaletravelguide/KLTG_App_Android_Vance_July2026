@@ -42,6 +42,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:kltheguide/features/shell/shell_page.dart';
 import 'package:provider/provider.dart';
 
 
@@ -231,9 +232,11 @@ class _MyAppState extends State<MyApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         // home: const Scaffold(body: SkylineBackground()),
+        // After onboarding: the 5-tab app shell. (MyHomePage below is the
+        // old main screen, kept until cleanup.)
         home: widget.showOnboarding
             ? const OnboardingPage()
-            : const MyHomePage(title: 'Home'),
+            : const ShellPage(),
         routes: appRoutes,
         // Re-checks that floating buttons never cover an AdMob banner
         // whenever anything scrolls or resizes (see ad_overlap.dart).
