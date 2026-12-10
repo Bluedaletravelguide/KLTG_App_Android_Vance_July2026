@@ -33,6 +33,13 @@ class AdCoordinator {
   /// Registered in `MaterialApp.navigatorObservers`.
   final AdRouteObserver routeObserver = AdRouteObserver();
 
+  final Completer<void> _consentGathered = Completer<void>();
+
+  /// Completes once the launch UMP flow (form included, if shown) is over,
+  /// without waiting for the ads SDK or the remote switch. Analytics reads
+  /// the consent choice at this point.
+  Future<void> get consentGathered => _consentGathered.future;
+
   DateTime _launchTime = DateTime.now();
   DateTime? _lastFullScreenAdAt;
   bool _initStarted = false;
@@ -55,6 +62,7 @@ class AdCoordinator {
     _initStarted = true;
 
     await ConsentManager.gatherConsent();
+    if (!_consentGathered.isCompleted) _consentGathered.complete();
     _canRequestAds = await ConsentManager.canRequestAds();
     if (_canRequestAds) await _initSdk();
 

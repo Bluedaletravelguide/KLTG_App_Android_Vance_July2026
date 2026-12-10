@@ -3,11 +3,13 @@ import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/models/home_banner.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/theme/app_component_colors.dart';
+import 'package:provider/provider.dart';
 
 /// Auto-sliding banner carousel at the top of the Home tab.
 ///
@@ -30,6 +32,7 @@ class HomeBannerCarousel extends StatefulWidget {
 
 class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
   static const Duration _autoPlayInterval = Duration(seconds: 5);
+
   /// Banner artwork is 1200×600.
   static const double _aspectRatio = 2 / 1;
   static const double _radius = 16;
@@ -88,6 +91,16 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
     if (!_loadedImages.contains(banner.image)) return;
     if (_impressionsSent.add(_key(banner))) {
       postHomeBannerStat(banner, clicked: false);
+      _analytics?.logBannerImpression(banner.name);
+    }
+  }
+
+  /// Null where no provider is above this widget (e.g. widget tests).
+  AnalyticsService? get _analytics {
+    try {
+      return context.read<AnalyticsService>();
+    } on ProviderNotFoundException {
+      return null;
     }
   }
 
@@ -111,6 +124,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
     final url = banner.url;
     if (url == null) return;
     postHomeBannerStat(banner, clicked: true);
+    _analytics?.logBannerClick(banner.name);
     UrlService.launchURL(url).catchError((_) {});
   }
 
@@ -188,8 +202,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
             fit: BoxFit.cover,
             width: double.infinity,
             height: double.infinity,
-            placeholder: (_, __) =>
-                ColoredBox(color: colors.bannerPlaceholder),
+            placeholder: (_, __) => ColoredBox(color: colors.bannerPlaceholder),
             imageBuilder: (_, image) {
               _onImageLoaded(banner);
               return Image(

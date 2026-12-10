@@ -69,5 +69,8 @@
        <false/>
        <key>UIStatusBarHidden</key>
        <false/>
+       <!-- Firebase Analytics stays off until the UMP consent check turns it on. -->
+       <key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+       <false/>
     </dict>
 </plist>

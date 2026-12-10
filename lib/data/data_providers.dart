@@ -3,11 +3,13 @@ import 'package:kltheguide/data/repositories/auth_repository.dart';
 import 'package:kltheguide/data/repositories/blog_repository.dart';
 import 'package:kltheguide/data/repositories/content_repository.dart';
 import 'package:kltheguide/data/repositories/currency_repository.dart';
+import 'package:kltheguide/data/repositories/home_repository.dart';
 import 'package:kltheguide/data/repositories/order_repository.dart';
 import 'package:kltheguide/data/repositories/place_repository.dart';
 import 'package:kltheguide/data/repositories/travel_buddy_repository.dart';
 import 'package:kltheguide/data/repositories/voucher_repository.dart';
 import 'package:kltheguide/data/repositories/weather_repository.dart';
+import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/data/services/api_client.dart';
 import 'package:kltheguide/data/services/response_cache.dart';
 import 'package:kltheguide/data/services/token_storage.dart';
@@ -19,7 +21,14 @@ import 'package:provider/single_child_widget.dart';
 /// nothing is created until a view model first reads it.
 ///
 /// View models get them with `context.read<PlaceRepository>()`.
-List<SingleChildWidget> buildDataProviders() => [
+///
+/// [analytics] is created in `main()` (it is needed there for the
+/// navigator observer and the consent check) and shared as-is.
+List<SingleChildWidget> buildDataProviders({
+  required AnalyticsService analytics,
+}) =>
+    [
+      Provider<AnalyticsService>.value(value: analytics),
       Provider<ApiClient>(
         create: (_) => ApiClient(),
         dispose: (_, client) => client.close(),
@@ -43,7 +52,10 @@ List<SingleChildWidget> buildDataProviders() => [
         ),
       ),
       Provider<ContentRepository>(
-        create: (context) => ContentRepository(apiClient: context.read()),
+        create: (context) => ContentRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+        ),
       ),
       Provider<VoucherRepository>(
         create: (context) => VoucherRepository(apiClient: context.read()),
@@ -71,5 +83,12 @@ List<SingleChildWidget> buildDataProviders() => [
       ),
       Provider<CurrencyRepository>(
         create: (context) => CurrencyRepository(apiClient: context.read()),
+      ),
+      Provider<HomeRepository>(
+        create: (context) => HomeRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+          content: context.read(),
+        ),
       ),
     ];
