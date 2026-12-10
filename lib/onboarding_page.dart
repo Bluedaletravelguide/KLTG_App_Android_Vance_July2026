@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import 'package:kltheguide/main.dart';
+import 'package:kltheguide/features/shell/shell_page.dart';
 import 'package:kltheguide/services/onboarding_service.dart';
 
 class _OnboardingSlide {
@@ -68,7 +68,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     await OnboardingService.markSeen();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const MyHomePage(title: 'Home')),
+      MaterialPageRoute(builder: (_) => const ShellPage()),
     );
   }
 

@@ -30,7 +30,11 @@ class AnalyticsService {
 
   /// For `MaterialApp.navigatorObservers`: logs a `screen_view` for every
   /// named route.
-  late final FirebaseAnalyticsObserver observer =
+  late final FirebaseAnalyticsObserver observer = createObserver();
+
+  /// A new observer for a nested [Navigator] (e.g. each bottom-nav tab): an
+  /// observer can only be attached to one navigator.
+  FirebaseAnalyticsObserver createObserver() =>
       FirebaseAnalyticsObserver(analytics: _analytics);
 
   // Custom event names.
@@ -98,6 +102,13 @@ class AnalyticsService {
   /// Not called yet: ready for the check-in feature.
   Future<void> logCheckIn({required String placeId}) =>
       _log(eventCheckIn, {paramPlaceId: placeId});
+
+  // ------------------------------------------------------------- Screens
+
+  /// A screen view the navigator observers can't see, e.g. switching back
+  /// to a bottom-nav tab that was already open.
+  Future<void> logScreenView(String screenName) =>
+      _guard(() => _analytics.logScreenView(screenName: _clip(screenName)));
 
   // ------------------------------------------------------------- Banners
 

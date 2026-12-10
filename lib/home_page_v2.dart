@@ -36,7 +36,16 @@ class HomeScreenV2 extends StatefulWidget {
   /// and show a divider once Home is scrolled.
   final ScrollController? scrollController;
 
-  const HomeScreenV2({super.key, this.onNavigateToTab, this.scrollController});
+  /// False inside the app shell, which shows its own Travel Buddy button
+  /// on every tab.
+  final bool showTravelBuddyButton;
+
+  const HomeScreenV2({
+    super.key,
+    this.onNavigateToTab,
+    this.scrollController,
+    this.showTravelBuddyButton = true,
+  });
 
   @override
   State<HomeScreenV2> createState() => _HomeScreenV2State();
@@ -191,6 +200,7 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
               ),
             ),
           ),
+          if (widget.showTravelBuddyButton)
           Positioned(
             right: gutter,
             bottom: TravelBuddyButton.bottomOffset,
