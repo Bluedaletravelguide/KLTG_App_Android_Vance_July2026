@@ -1,5 +1,5 @@
 <?php
-include 'vendor/autoload.php';
+include __DIR__ . '/vendor/autoload.php';
 
 use Dotenv\Dotenv;
 use PHPMailer\PHPMailer\SMTP;
@@ -44,9 +44,9 @@ function envv_any(array $keys, $d = null)
 // DB_USER/DB_PASSWORD/DB_DATABASE belong to a different server, so they must
 // never be mixed in. Read the *2 keys first, then the unsuffixed ones.
 $db_host = envv_any(['DB_HOST'], 'localhost');
-$db_user = envv_any(['DB_USER2', 'DB_USER'], 'kltheguidecom_user');
-$db_pass = envv_any(['DB_PASSWORD2', 'DB_PASS', 'DB_PASSWORD'], 've5L$u6LDRey');
-$db_name = envv_any(['DB_DATABASE2', 'DB_NAME', 'DB_DATABASE'], 'kltheguidecom_bluedale2_kltg');
+$db_user = envv_any(['DB_USER2', 'DB_USER'], '');
+$db_pass = envv_any(['DB_PASSWORD2', 'DB_PASS', 'DB_PASSWORD'], '');
+$db_name = envv_any(['DB_DATABASE2', 'DB_NAME', 'DB_DATABASE'], '');
 
 
 // Fallback: detect environment if no env vars
@@ -64,7 +64,7 @@ if (!$db_host || !$db_user || !$db_name) {
         $db_name = 'kltheguide';  // change if your local DB name differs
     } else {
         // PRODUCTION SETTINGS
-        // âš ï¸ REPLACE THESE WITH YOUR ACTUAL PRODUCTION CREDENTIALS âš ï¸
+        // âš ï¸ REPLACE THESE WITH YOUR ACTUAL PRODUCTION CREDENTIALS âš ï¸
         $db_host = 'localhost';
         $db_user = 'YOUR_PRODUCTION_DB_USER';      // â† CHANGE THIS
         $db_pass = 'YOUR_PRODUCTION_DB_PASSWORD';  // â† CHANGE THIS
@@ -158,17 +158,17 @@ function smtp_can_connect(string $host, int $port, int $timeout = 8)
     return true;
 }
 
-function send_email_html(string $to, string $subject, string $html, ?string $fromName = null): bool
+function send_email_html(string $to, string $subject, string $html, ?string $fromName = null, array $headers = []): bool
 {
     error_log("send_email_html to=$to subject=$subject fromName=" . ($fromName ?: 'default'));
     $mail = new PHPMailer(true);
     try {
         // Prioritas pakai akun website (it@bluedale.com.my)
-        
+
         //$host = 'mail.bluedale.com.my' ?? 'mail.bluedale.com.my';
         //$user = 'marketing@bluedale.com.my' ?? 'marketing@bluedale.com.my';
         //$pass = 'BluedaleMarketing#001' ?? 'BluedaleMarketing#001';
-        
+
         $host = $_ENV['MAIL_HOST4'] ?? 'mail.bluedale.com.my';
         $user = $_ENV['MAIL_USER4'] ?? 'marketing@bluedale.com.my';
         $pass = $_ENV['MAIL_PASS4'] ?? 'BluedaleMarketing#001';
@@ -193,7 +193,8 @@ function send_email_html(string $to, string $subject, string $html, ?string $fro
         $mail->setFrom($fromEmail, $fromName);
         $mail->Sender = $fromEmail;
         $mail->addReplyTo($fromEmail, $fromName);
-        $mail->addCC('it@bluedale.com.my', 'KLTG New Subscriber Notification');
+        $mail->addCC('annie@bluedale.com.my', 'KLTG New Subscriber Notification');
+        $mail->addCC('lyndon@bluedale.com.my', 'KLTG New Subscriber Notification');
 
         // Debug optional
         if ((getenv('MAIL_DEBUG') ?: '0') === '1') {
@@ -210,6 +211,9 @@ function send_email_html(string $to, string $subject, string $html, ?string $fro
         $mail->Body    = $html;
         $mail->AltBody = trim(strip_tags($html));
         $mail->addAddress($to);
+        foreach ($headers as $hName => $hValue) {
+            $mail->addCustomHeader($hName, $hValue);
+        }
 
         $ok = $mail->send();
         error_log("PHPMailer accepted: " . ($ok ? 'true' : 'false') . "; msg-id=" . $mail->getLastMessageID());
@@ -461,10 +465,12 @@ function uploadpdf($formname, $folder, $category)
 // === INSERT HERE (near your other helpers) ===
 function app_base_url(): string
 {
-    // Adjust if you already have a base URL helper.
+    // APP_URL in .env wins (required for cron/CLI, where there is no HTTP_HOST).
+    $env = envv('APP_URL');
+    if ($env) return rtrim($env, '/');
+    if (empty($_SERVER['HTTP_HOST'])) return 'https://www.kltheguide.com.my';
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'] ?? 'example.com';
-    return $scheme . '://' . $host;
+    return $scheme . '://' . $_SERVER['HTTP_HOST'];
 }
 
 function brand_name(): string
@@ -481,6 +487,260 @@ function require_admin()
         exit;
     }
     // If you have roles/levels, check here. For now, any logged-in user is "admin".
+}
+
+// True when an admin is logged in (for the global POST handlers below, which must not be public).
+function kltg_is_admin(): bool
+{
+    return !empty($_SESSION['username']);
+}
+
+// Resolve a campaign file path (e.g. "email/newsletter.php") and return its real path only
+// when it lives inside admin/email/. Anything else (../.env, absolute paths, ...) returns null.
+function kltg_email_file(?string $path): ?string
+{
+    if ($path === null || $path === '') return null;
+    $base = realpath(__DIR__ . '/email');
+    $real = realpath(__DIR__ . '/' . ltrim($path, "/\\"));
+    if ($base === false || $real === false || !is_file($real)) return null;
+    $base = rtrim($base, "/\\") . DIRECTORY_SEPARATOR;
+    return (strncmp($real, $base, strlen($base)) === 0) ? $real : null;
+}
+
+
+// ============================================================
+// NEWSLETTER SIGN-UP: ANTI-BOT CHECKS
+//
+// Since 21 Nov 2026 a script on rented cloud servers has been posting straight to
+// sub_handler.php?action=subscribe (email + consent only, no country). Every real
+// form now prints sub_antibot_fields(): a hidden honeypot field plus a signed
+// timestamp. A direct POST without them, a filled honeypot, a form sent faster than
+// a human could, or too many sign-ups from one IP is refused.
+// ============================================================
+
+const SUB_ANTIBOT_ENFORCE = true;   // false = only log what would be blocked
+const SUB_MIN_SECONDS     = 3;      // a person needs at least this long to fill the form
+const SUB_MAX_TOKEN_AGE   = 86400;  // form token is valid for 24 hours
+const SUB_RATE_LIMIT      = 5;      // sign-ups allowed per IP ...
+const SUB_RATE_WINDOW     = 3600;   // ... per this many seconds
+
+// Private folder outside the website root (home dir on cPanel), for the log and rate-limit files.
+function sub_private_dir(): string
+{
+    return dirname(__DIR__, 2);
+}
+
+function sub_form_secret(): string
+{
+    global $db_pass;
+    $s = envv('SUB_FORM_SECRET');
+    return $s ?: hash('sha256', 'kltg-sub|' . __DIR__ . '|' . (string)$db_pass);
+}
+
+// Hidden fields to print inside every newsletter sign-up form.
+function sub_antibot_fields(): string
+{
+    $ts  = (string)time();
+    $sig = hash_hmac('sha256', $ts, sub_form_secret());
+    return '<input type="hidden" name="sub_ts" value="' . $ts . '">'
+         . '<input type="hidden" name="sub_sig" value="' . $sig . '">'
+         . '<div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">'
+         . '<label>Leave this empty<input type="text" name="sub_website" value="" tabindex="-1" autocomplete="off"></label>'
+         . '</div>';
+}
+
+// Returns '' when the request looks human, otherwise a short reason code.
+function sub_antibot_check(array $post): string
+{
+    if (trim((string)($post['sub_website'] ?? '')) !== '') return 'honeypot';
+    $ts  = (string)($post['sub_ts'] ?? '');
+    $sig = (string)($post['sub_sig'] ?? '');
+    if ($ts === '' || $sig === '' || !ctype_digit($ts)) return 'no_token';
+    if (!hash_equals(hash_hmac('sha256', $ts, sub_form_secret()), $sig)) return 'bad_token';
+    $age = time() - (int)$ts;
+    if ($age < SUB_MIN_SECONDS) return 'too_fast';
+    if ($age > SUB_MAX_TOKEN_AGE) return 'expired';
+    return '';
+}
+
+// Allows SUB_RATE_LIMIT sign-up attempts per IP per SUB_RATE_WINDOW. Fails open if the folder is not writable.
+function sub_rate_limit_ok(string $ip): bool
+{
+    $dir = sub_private_dir() . '/kltg_sub_ratelimit';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) return true;
+    $file = $dir . '/' . md5($ip) . '.json';
+    $now  = time();
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return true;
+    flock($fh, LOCK_EX);
+    $hits = json_decode((string)stream_get_contents($fh), true);
+    $hits = array_values(array_filter(is_array($hits) ? $hits : [], function ($t) use ($now) {
+        return is_int($t) && $t > $now - SUB_RATE_WINDOW;
+    }));
+    $ok = count($hits) < SUB_RATE_LIMIT;
+    if ($ok) $hits[] = $now;
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, json_encode($hits));
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    return $ok;
+}
+
+// One line per sign-up attempt (accepted or refused), kept outside the website root.
+function sub_debug_log(string $result, string $email, string $country): void
+{
+    $line = sprintf(
+        "%s\t%s\t%s\t%s\t%s\t%s\n",
+        date('Y-m-d H:i:s'),
+        $_SERVER['REMOTE_ADDR'] ?? '-',
+        $result,
+        $email,
+        $country,
+        substr(str_replace(["\t", "\n"], ' ', $_SERVER['HTTP_USER_AGENT'] ?? '-'), 0, 200)
+    );
+    @file_put_contents(sub_private_dir() . '/kltg_subscribe_debug.log', $line, FILE_APPEND | LOCK_EX);
+}
+
+// ============================================================
+// MONTHLY FOLLOW-UP EMAILS (see db_migration_email_followups.sql)
+//
+// Each subscriber with consent=1 gets one email per month on their signup
+// day-of-month. Content follows the "Month N" templates (1..12); after the
+// highest published month it loops back to Month 1.
+// ============================================================
+
+const FOLLOWUP_MAX_SLOTS = 12;          // Month 1..12 in the template editor
+const FOLLOWUP_MISSING_GRACE_DAYS = 7;  // hold a subscriber this long when their month's template is missing
+const FOLLOWUP_MAX_ATTEMPTS = 3;        // SMTP retries (one per cron run) before giving up on that month
+
+// True once db_migration_email_followups.sql has been run (code stays safe before that).
+function followup_ready(mysqli $db): bool
+{
+    static $ready = null;
+    if ($ready === null) {
+        $res = mysqli_query($db, "SHOW COLUMNS FROM emailsub LIKE 'followup_next'");
+        $ready = ($res && mysqli_num_rows($res) > 0);
+    }
+    return $ready;
+}
+
+// anchor + N months, clamped to the end of short months.
+// Always computed from the original anchor, so 31 Jan -> 28/29 Feb -> 31 Mar.
+function followup_add_months(string $anchor, int $months): string
+{
+    $y = (int)substr($anchor, 0, 4);
+    $m = (int)substr($anchor, 5, 2) + $months;
+    $d = (int)substr($anchor, 8, 2);
+    $y += intdiv($m - 1, 12);
+    $m = (($m - 1) % 12) + 1;
+    $last = (int)date('t', mktime(0, 0, 0, $m, 1, $y));
+    return sprintf('%04d-%02d-%02d', $y, $m, min($d, $last));
+}
+
+// First month index whose due date is after $today (used to skip missed months, never to send them in bulk).
+function followup_next_idx_after(string $anchor, int $idx, string $today): int
+{
+    while (followup_add_months($anchor, $idx) <= $today) {
+        $idx++;
+    }
+    return $idx;
+}
+
+function followup_new_token(): string
+{
+    return bin2hex(random_bytes(32));
+}
+
+function followup_unsub_url(string $token): string
+{
+    return app_base_url() . '/unsubscribe.php?t=' . rawurlencode($token);
+}
+
+// RFC 8058 one-click unsubscribe headers (Gmail / Yahoo bulk-sender requirement).
+function followup_unsub_headers(string $url): array
+{
+    return [
+        'List-Unsubscribe'      => '<' . $url . '>',
+        'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
+    ];
+}
+
+// Returns the subscriber's unsubscribe token, creating one if missing.
+function followup_ensure_token(mysqli $db, int $emailsubId): ?string
+{
+    if (!followup_ready($db)) return null;
+    $stmt = mysqli_prepare($db, "SELECT unsub_token FROM emailsub WHERE emailsub_id = ?");
+    mysqli_stmt_bind_param($stmt, 'i', $emailsubId);
+    mysqli_stmt_execute($stmt);
+    $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    mysqli_stmt_close($stmt);
+    if (!$row) return null;
+    if (!empty($row['unsub_token'])) return $row['unsub_token'];
+
+    $token = followup_new_token();
+    $stmt = mysqli_prepare($db, "UPDATE emailsub SET unsub_token = ? WHERE emailsub_id = ? AND unsub_token IS NULL");
+    mysqli_stmt_bind_param($stmt, 'si', $token, $emailsubId);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    return $token;
+}
+
+// (Re)start the monthly schedule for a subscriber from $anchorDate (Y-m-d).
+function followup_start(mysqli $db, int $emailsubId, string $anchorDate): void
+{
+    if (!followup_ready($db)) return;
+    $next = followup_add_months($anchorDate, 1);
+    $stmt = mysqli_prepare($db, "
+        UPDATE emailsub
+           SET emailsub_status = 'active', unsubscribed_at = NULL,
+               followup_anchor = ?, followup_month_idx = 1, followup_step = 0, followup_next = ?
+         WHERE emailsub_id = ?");
+    mysqli_stmt_bind_param($stmt, 'ssi', $anchorDate, $next, $emailsubId);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+}
+
+// Length of the loop = highest published Month N template (0 = feature idle, nothing is sent).
+function followup_cycle_length(mysqli $db): int
+{
+    $max = FOLLOWUP_MAX_SLOTS;
+    $res = mysqli_query($db, "
+        SELECT MAX(followup_step) AS n FROM email_templates
+         WHERE template_type = 'followup' AND draft = 0 AND followup_step BETWEEN 1 AND $max");
+    $row = $res ? mysqli_fetch_assoc($res) : null;
+    return (int)($row['n'] ?? 0);
+}
+
+// Month slot (1..cycle) for a subscriber who has already had $stepsDone follow-ups.
+function followup_slot_for(int $stepsDone, int $cycle): int
+{
+    return $cycle > 0 ? ($stepsDone % $cycle) + 1 : 0;
+}
+
+// Published template for a month slot, or null when missing/draft.
+function followup_template_for_slot(mysqli $db, int $slot): ?array
+{
+    $stmt = mysqli_prepare($db, "
+        SELECT * FROM email_templates
+         WHERE template_type = 'followup' AND followup_step = ? AND draft = 0
+         LIMIT 1");
+    mysqli_stmt_bind_param($stmt, 'i', $slot);
+    mysqli_stmt_execute($stmt);
+    $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    mysqli_stmt_close($stmt);
+    return $row ?: null;
+}
+
+// Make sure a follow-up always carries an unsubscribe link, even if the template forgot it.
+function followup_footer_with_unsub(?string $footerHtml, string $bodyHtml): string
+{
+    $footer = (string)$footerHtml;
+    if (strpos($bodyHtml . $footer, '{{unsubscribe_url}}') === false) {
+        $footer .= '<p style="margin-top:12px">Don\'t want these monthly emails? '
+                 . '<a href="{{unsubscribe_url}}">Unsubscribe</a>.</p>';
+    }
+    return $footer;
 }
 
 
@@ -566,7 +826,7 @@ function render_email_html(
 <!doctype html>
 <html>
 <head>
-  
+
   <meta name="viewport" content="width=device-width">
   <title>' . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . '</title>
   <style>
@@ -783,7 +1043,7 @@ if (isset($_POST['reg_user'])) {
     }
 
 
-    // first check the database to make sure 
+    // first check the database to make sure
     // a user does not already exist with the same username and/or email
     $user_check_query = "SELECT * FROM users WHERE username='$username' OR email='$email' LIMIT 1";
     $result = mysqli_query($db, $user_check_query);
@@ -803,7 +1063,7 @@ if (isset($_POST['reg_user'])) {
     if (count($errors) == 0) {
         $password = md5($password_1); //encrypt the password before saving in the database
 
-        $query = "INSERT INTO users (username, email, password) 
+        $query = "INSERT INTO users (username, email, password)
   			  VALUES('$username', '$email', '$password')";
         mysqli_query($db, $query);
         $_SESSION['username'] = $username;
@@ -858,66 +1118,12 @@ if (isset($_POST['login_user'])) {
 
 
 
-//email subscribe
-if (isset($_POST['subscribe'])) {
-
-    $email = $_POST['emailsubscribe'];
-    $country = $_POST['country'];
-    $monthly_updates = $_POST['monthly_updates'];
-
-    // sanitize and validate email
-    $email = filter_var($email, FILTER_SANITIZE_EMAIL);
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo "<script>
-            alert('Invalid email address!');
-            window.location.href = 'index.php';
-        </script>";
-        exit;
-    }
-
-    $domain = substr(strrchr($email, "@"), 1);
-
-    if (!checkdnsrr($domain, "MX")) {
-        echo "<script>
-            alert('Invalid email domain!');
-            window.location.href = 'index.php';
-        </script>";
-        exit;
-    }
-
-    // Remove native language in parentheses
-    $country = preg_replace('/\s*\(.*?\)/', '', $country);
-    $country = trim($country);
-
-    $user_check_query = "SELECT * FROM emailsub WHERE emailsub_email='$email' LIMIT 1";
-    $result = mysqli_query($db, $user_check_query);
-    $user = mysqli_fetch_assoc($result);
-
-    if ($user) {
-    } else {
-        $query = "INSERT INTO emailsub (emailsub_name, emailsub_email, emailsub_country, emailsub_consent) 
-                  VALUES('', '$email', '$country', '$monthly_updates')";
-        mysqli_query($db, $query);
-
-        $query2 = "SELECT * FROM welcomeemail";
-        $result2 = mysqli_query($db, $query2);
-        while ($row2 = mysqli_fetch_assoc($result2)) {
-            $title = $row2['title'];
-            $content = $row2['content'];
-        }
-
-        send_email_html($email, $title, $html, 'KL The Guide');
-
-
-        echo "<script>
-            alert('Subscription successful!');
-        </script>";
-    }
-}
+// Old public sign-up handler (isset($_POST['subscribe'])) removed on 30 Nov 2026:
+// it ran on every page that includes this file, with no bot protection.
+// All sign-ups now go through sub_handler.php?action=subscribe.
 
 //email send
-if (isset($_POST['sendmail'])) {
+if (isset($_POST['sendmail']) && kltg_is_admin()) {
 
     $emailcontent = $_POST['emailcontent'];
     $emailtitle = $_POST['emailtitle'];
@@ -932,11 +1138,11 @@ if (isset($_POST['sendmail'])) {
         sendmail3($row['emailsub_email'], $emailcontent, $emailtitle);
     }
 }
-if (isset($_POST['sendinternal'])) {
+if (isset($_POST['sendinternal']) && kltg_is_admin() && kltg_email_file($_POST['file'] ?? '')) {
 
 
 
-    $file = $_POST['file'];
+    $file = kltg_email_file($_POST['file'] ?? '');
     ob_start();
     require_once $file;
 
@@ -959,9 +1165,10 @@ if (isset($_POST['sendinternal'])) {
         } else {
             $emailtitle = $_POST['emailtitle'];
         }
-        $query4 = "INSERT INTO mailqueue (sendstatus, sendto, sendtitle,sendbody) 
-        VALUES('0' , '$sendto' , '$emailtitle', '$output')";
-        $result4 = mysqli_query($db, $query4);
+        $stmt4 = mysqli_prepare($db, "INSERT INTO mailqueue (sendstatus, sendto, sendtitle, sendbody) VALUES ('0', ?, ?, ?)");
+        mysqli_stmt_bind_param($stmt4, 'sss', $sendto, $emailtitle, $output);
+        $result4 = mysqli_stmt_execute($stmt4);
+        mysqli_stmt_close($stmt4);
         if (!empty($result4)) {
             // echo "ok";
         } else {
@@ -972,7 +1179,7 @@ if (isset($_POST['sendinternal'])) {
 }
 
 
-if (isset($_POST['queuemail'])) {
+if (isset($_POST['queuemail']) && kltg_is_admin() && kltg_email_file($_POST['file'] ?? '')) {
 
 
 
@@ -986,9 +1193,10 @@ if (isset($_POST['queuemail'])) {
 
     $emailcontent = $_POST['emailcontent'];
 
-    $query4 = "INSERT INTO emailcampaign (name, file,title) 
-    VALUES('$emailcontent' , '$file','$emailtitle')";
-    $result4 = mysqli_query($db, $query4);
+    $stmt4 = mysqli_prepare($db, "INSERT INTO emailcampaign (name, file, title) VALUES (?, ?, ?)");
+    mysqli_stmt_bind_param($stmt4, 'sss', $emailcontent, $file, $emailtitle);
+    $result4 = mysqli_stmt_execute($stmt4);
+    mysqli_stmt_close($stmt4);
     if (!empty($result4)) {
         // echo "ok";
 
@@ -1009,9 +1217,10 @@ if (isset($_POST['queuemail'])) {
         } else {
             $emailtitle = $_POST['emailtitle'];
         }
-        $query4 = "INSERT INTO mailqueue (sendstatus, sendto, sendtitle,sendbody) 
-        VALUES('0' , '$sendto' , '$emailtitle', '$file')";
-        $result4 = mysqli_query($db, $query4);
+        $stmt4 = mysqli_prepare($db, "INSERT INTO mailqueue (sendstatus, sendto, sendtitle, sendbody) VALUES ('0', ?, ?, ?)");
+        mysqli_stmt_bind_param($stmt4, 'sss', $sendto, $emailtitle, $file);
+        $result4 = mysqli_stmt_execute($stmt4);
+        mysqli_stmt_close($stmt4);
         if (!empty($result4)) {
             // echo "ok";
         } else {
@@ -1111,7 +1320,7 @@ if (isset($_POST['sub'])) {
     var_dump(json_decode($_POST["sub"], true));
 
 
-    $query = "INSERT INTO pushsub (endpoint, p256dh, auth) 
+    $query = "INSERT INTO pushsub (endpoint, p256dh, auth)
     VALUES('$endpoint', '$p256dh', '$auth')";
     mysqli_query($db, $query);
 }
@@ -1161,10 +1370,10 @@ if (isset($_POST['fetch_events'])) {
 
     // Fetch events for the current month and year or January of the next year
     $query = "
-        SELECT event_title, event_content, event_location, event_image, event_day, event_month, event_year 
-        FROM event 
-        WHERE 
-            (event_year = $currentYear AND event_month >= $currentMonth) 
+        SELECT event_title, event_content, event_location, event_image, event_day, event_month, event_year
+        FROM event
+        WHERE
+            (event_year = $currentYear AND event_month >= $currentMonth)
             OR (event_year = $currentYear + 1 AND event_month = 1)
     ";
 
@@ -1195,8 +1404,8 @@ if (isset($_POST['fetch_vouchers'])) {
     $myArray = array();
 
     // Select all vouchers from the voucher table
-    $query = "SELECT voucher, voucher_title, voucher_image, voucher_expiry_date 
-              FROM voucher 
+    $query = "SELECT voucher, voucher_title, voucher_image, voucher_expiry_date
+              FROM voucher
               ORDER BY voucher_expiry_date ASC";
 
     $result = mysqli_query($db, $query);
@@ -1463,7 +1672,7 @@ if (isset($_POST['appShop'])) {
 
 if (isset($_POST['appSpa'])) {
     $myArray = array();
-    $query = "SELECT spa_title as title,spa_location as location , spa_image as image , spa_content as content , spa_locationurl as locationurl , spa_hours as hours , spa_hours as hours  FROM spa ORDER BY spa_order DESC";
+    $query = "SELECT spa_title as title,spa_location as location , spa_image as image , spa_content as content , spa_locationurl as locationurl , spa_hours as hours , spa_phone as phone  FROM spa ORDER BY spa_order DESC";
     $result = mysqli_query($db, $query);
     $counter = 0;
 
@@ -1475,8 +1684,8 @@ if (isset($_POST['appSpa'])) {
             'image' => 'https://www.kltheguide.com.my/' . 'assets/img/spa/' . urldecode($row['image']),
             'location' => urldecode($row['location']),
             'locationurl' => urldecode($row['locationurl']),
-            'hours' => urldecode($row['hours']),
-            'phone' => urldecode($row['phone']),
+            'hours' => (string)$row['hours'], // stored as plain text
+            'phone' => (string)$row['phone'], // stored as plain text (urldecode would turn "+603" into " 603")
         ];
     }
     echo json_encode($myArray);
@@ -1762,7 +1971,7 @@ if (isset($_POST['appEbook'])) {
     $category = mysqli_real_escape_string($db, $_POST['category'] ?? '');
 
     $query = "
-        SELECT ebook_name, ebook_filename, ebook_image, stock_quantity
+        SELECT ebook_id, ebook_name, ebook_filename, ebook_image, stock_quantity
         FROM ebook
         WHERE ebook_category='$category'
         ORDER BY ebook_name DESC
@@ -1772,6 +1981,7 @@ if (isset($_POST['appEbook'])) {
 
     while ($row = mysqli_fetch_assoc($result)) {
         $myArray[] = [
+            'ebook_id' => (int) $row['ebook_id'],
             'title' => urldecode($row['ebook_name']),
             'content' => $row['ebook_filename']
                 ? 'https://www.kltheguide.com.my/assets/pdf/ebook/' .
@@ -1848,6 +2058,7 @@ if (isset($_POST['appBookOrder'])) {
              LIMIT 1
              FOR UPDATE"
         );
+
         $row = $result ? mysqli_fetch_assoc($result) : null;
 
         if (!$row) {
@@ -1964,7 +2175,7 @@ if (isset($_POST['appBookOrder'])) {
 
         $mail->addAddress(
             $_ENV['BOOK_ORDER_EMAIL'] ??
-            'marliantimufpiarlis@gmail.com'
+            'enquiry@bluedale.com.my'
         );
 
         if (filter_var(
@@ -2115,20 +2326,24 @@ if (isset($_POST["testqueue"])) {
         // echo "send";
 
         $filename = $row4['sendbody'];
+        $response = '0';
 
         if (($datenow >= $dateworkstart) & ($datenow <= $dateworkend)) {
         } else {
-            $html = is_file($filename) ? file_get_contents($filename) : $filename;
+            $safeFile = kltg_email_file($filename);
+            $html = $safeFile ? file_get_contents($safeFile) : $filename;
             $response = send_email_html($row4['sendto'], $row4['sendtitle'], $html, 'KL The Guide') ? '1' : '0';
 
             if ($counter == 0) {
-                sendmail('annie@bluedale.com.my', $filename, $row4['sendtitle']);
+                sendmail('annie@bluedale.com.my', $safeFile ?: $filename, $row4['sendtitle']);
             }
         }
 
-        $query = "UPDATE mailqueue SET sendstatus='$response' , send_time='$date'  WHERE  id=$id";
-
-        $update = mysqli_query($db, $query);
+        $stmtq = mysqli_prepare($db, "UPDATE mailqueue SET sendstatus = ?, send_time = ? WHERE id = ?");
+        $idInt = (int)$id;
+        mysqli_stmt_bind_param($stmtq, 'ssi', $response, $date, $idInt);
+        $update = mysqli_stmt_execute($stmtq);
+        mysqli_stmt_close($stmtq);
 
 
         $counter++;
@@ -2237,6 +2452,14 @@ if (isset($_POST["banner"]) && $_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Banner not found');
     }
     mysqli_stmt_close($stmt);
+
+
+    $ins = mysqli_prepare($db, "INSERT INTO banner_reach (banner_name, banner_filename, clicks) VALUES (?, ?, ?)");
+    mysqli_stmt_bind_param($ins, "ssi", $name, $filename, $clicks);
+    if (!mysqli_stmt_execute($ins)) {
+        error_log("banner_reach insert failed: " . mysqli_stmt_error($ins));
+    }
+    mysqli_stmt_close($ins);
 
     // Only increment if clicks = 1
     if ($clicks == 1) {

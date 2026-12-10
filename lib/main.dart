@@ -37,6 +37,10 @@ import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/widgets/ad_overlap.dart';
 import 'package:kltheguide/widgets/kl_logo.dart';
 import 'package:kltheguide/data/data_providers.dart';
+import 'package:kltheguide/data/services/analytics_service.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -51,6 +55,11 @@ void main() async {
   // initialized after the consent check (see AdCoordinator.initialize below).
   AdCoordinator.instance.markAppLaunch();
   CachedNetworkImage.logLevel = CacheManagerLogLevel.debug;
+
+  // Firebase (Analytics only for now). Collection is off until UMP consent
+  // is known: see AnalyticsService.applyConsent below.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final analytics = AnalyticsService(FirebaseAnalytics.instance);
 
   OneSignal.initialize(kOneSignalAppId);
   if (await PreferencesService.getPushNotificationsEnabled()) {
@@ -81,10 +90,11 @@ void main() async {
     // ApiClient and repositories for the MVVM data layer (lazy: nothing is
     // created until a view model reads it), then app-wide view models.
     providers: [
-      ...buildDataProviders(),
+      ...buildDataProviders(analytics: analytics),
       // Not lazy: created at launch so the saved-session check runs once.
       ChangeNotifierProvider<AuthViewModel>(
-        create: (context) => AuthViewModel(context.read())..checkSession(),
+        create: (context) =>
+            AuthViewModel(context.read(), analytics: analytics)..checkSession(),
         lazy: false,
       ),
     ],
@@ -93,6 +103,7 @@ void main() async {
       initialThemeMode: savedThemeMode,
       initialAccentPreset: savedAccentPreset,
       showOnboarding: !hasSeenOnboarding,
+      analyticsObserver: analytics.observer,
     ),
   ));
 
@@ -103,6 +114,8 @@ void main() async {
   InterstitialAdManager.instance.start();
   AppOpenAdManager.instance.start();
   AdCoordinator.instance.initialize();
+  // Analytics follows the same UMP choice as ads.
+  AdCoordinator.instance.consentGathered.then((_) => analytics.applyConsent());
 }
 
 class MyApp extends StatefulWidget {
@@ -112,12 +125,16 @@ class MyApp extends StatefulWidget {
     this.initialThemeMode,
     this.initialAccentPreset,
     this.showOnboarding = false,
+    this.analyticsObserver,
   });
 
   final Locale? initialLocale;
   final ThemeMode? initialThemeMode;
   final AccentPreset? initialAccentPreset;
   final bool showOnboarding;
+
+  /// Logs a `screen_view` for every named route.
+  final NavigatorObserver? analyticsObserver;
 
   static void setLocale(BuildContext context, Locale newLocale) {
     _MyAppState? state = context.findAncestorStateOfType<_MyAppState>();
@@ -228,6 +245,7 @@ class _MyAppState extends State<MyApp> {
         navigatorObservers: [
           _purchasePopupObserver,
           AdCoordinator.instance.routeObserver,
+          if (widget.analyticsObserver != null) widget.analyticsObserver!,
         ],
       ),
     );

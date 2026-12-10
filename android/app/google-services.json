@@ -3,7 +3,7 @@
     "project_number": "735221333649",
     "firebase_url": "https://kltg-e77d9.firebaseio.com",
     "project_id": "kltg-e77d9",
-    "storage_bucket": "kltg-e77d9.appspot.com"
+    "storage_bucket": "kltg-e77d9.firebasestorage.app"
   },
   "client": [
     {
@@ -13,12 +13,7 @@
           "package_name": "my.com.kltheguide"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "735221333649-orr4uq4dd3rnorut8dasv9r503fqqmvb.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
           "current_key": "AIzaSyD0EGtsrrNVsAk2hAhML1OPRDZCqof3uOE"
@@ -26,14 +21,10 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "735221333649-orr4uq4dd3rnorut8dasv9r503fqqmvb.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
-      }
+      },
+      "admob_app_id": "ca-app-pub-7002644831588730~3248809866"
     }
   ],
   "configuration_version": "1"

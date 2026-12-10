@@ -5,6 +5,7 @@ import 'package:kltheguide/core/result.dart';
 import 'package:kltheguide/data/models/auth_session.dart';
 import 'package:kltheguide/data/models/member.dart';
 import 'package:kltheguide/data/repositories/auth_repository.dart';
+import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/data/services/api_exception.dart';
 
 enum AuthStatus {
@@ -21,12 +22,18 @@ enum AuthStatus {
 
 /// The app-wide sign-in state. Registered once at the root of the app;
 /// [checkSession] runs at launch.
+///
+/// With an [AnalyticsService], every successful sign-in sets the analytics
+/// user id (and logs `login` / `sign_up` when the user just did it); signing
+/// out or an expired session clears it.
 class AuthViewModel extends ChangeNotifier {
-  AuthViewModel(this._repository) {
+  AuthViewModel(this._repository, {AnalyticsService? analytics})
+      : _analytics = analytics {
     _expiredSub = _repository.sessionExpired.listen((_) => _becomeGuest());
   }
 
   final AuthRepository _repository;
+  final AnalyticsService? _analytics;
   late final StreamSubscription<void> _expiredSub;
   bool _disposed = false;
 
@@ -77,21 +84,42 @@ class AuthViewModel extends ChangeNotifier {
     required String password,
     required String displayName,
   }) =>
-      _run(() => _repository.register(
-            email: email,
-            password: password,
-            displayName: displayName,
-          ));
+      _run(
+        () => _repository.register(
+          email: email,
+          password: password,
+          displayName: displayName,
+        ),
+        onSuccess: () {
+          _analytics?.logSignUp(AuthMethod.email);
+          // The server stores every app registration with signup_source
+          // 'app'; used when it doesn't send the field back.
+          if (_member?.signupSource.isEmpty ?? true) {
+            _analytics?.setSignupSource('app');
+          }
+        },
+      );
 
-  Future<void> login({required String email, required String password}) =>
-      _run(() => _repository.login(email: email, password: password));
+  Future<void> login({required String email, required String password}) => _run(
+        () => _repository.login(email: email, password: password),
+        onSuccess: () => _analytics?.logLogin(AuthMethod.email),
+      );
 
-  Future<void> loginWithGoogle() => _run(_repository.loginWithGoogle);
+  /// Logged as `login`: the server doesn't say whether this created the
+  /// account.
+  Future<void> loginWithGoogle() => _run(
+        _repository.loginWithGoogle,
+        onSuccess: () => _analytics?.logLogin(AuthMethod.google),
+      );
 
   /// Whether to show a Sign in with Apple button (iOS only for now).
   bool get canLoginWithApple => AuthRepository.supportsAppleSignIn;
 
-  Future<void> loginWithApple() => _run(_repository.loginWithApple);
+  /// Logged as `login`, like [loginWithGoogle].
+  Future<void> loginWithApple() => _run(
+        _repository.loginWithApple,
+        onSuccess: () => _analytics?.logLogin(AuthMethod.apple),
+      );
 
   Future<void> updateProfile({
     required String displayName,
@@ -157,6 +185,7 @@ class AuthViewModel extends ChangeNotifier {
         _member = value.member;
         _status = AuthStatus.authenticated;
         _showProfilePrompt = value.showProfile;
+        _identify(value.member);
         onSuccess?.call();
       case Error(:final error):
         _errorMessage = messageFor(error);
@@ -166,7 +195,19 @@ class AuthViewModel extends ChangeNotifier {
     _notify();
   }
 
+  /// Links analytics to the member (also on the launch session check, so
+  /// a returning member keeps their user id).
+  void _identify(Member member) {
+    final analytics = _analytics;
+    if (analytics == null) return;
+    analytics.setUserId(member.id);
+    if (member.signupSource.isNotEmpty) {
+      analytics.setSignupSource(member.signupSource);
+    }
+  }
+
   void _becomeGuest({bool notify = true}) {
+    _analytics?.clearUser();
     _status = AuthStatus.guest;
     _member = null;
     _showProfilePrompt = false;
