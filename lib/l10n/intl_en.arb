@@ -2165,10 +2165,33 @@
   "@september": {
     "description": "title for september"
   },
-  "career_opportunity": "Career Opportunity"
-  
-  
-  
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "Good morning",
+  "@greetingMorning": {
+    "description": "Home header greeting part (greetingMorning)"
+  },
+  "greetingAfternoon": "Good afternoon",
+  "@greetingAfternoon": {
+    "description": "Home header greeting part (greetingAfternoon)"
+  },
+  "greetingEvening": "Good evening",
+  "@greetingEvening": {
+    "description": "Home header greeting part (greetingEvening)"
+  },
+  "greetingNight": "Good night",
+  "@greetingNight": {
+    "description": "Home header greeting part (greetingNight)"
+  },
+  "greetingGuestName": "traveller",
+  "@greetingGuestName": {
+    "description": "Home header greeting part (greetingGuestName)"
+  },
+  "greetingWithName": "{greeting}, {name}",
+  "@greetingWithName": {
+    "description": "Home header greeting, e.g. Good morning, Aisyah",
+    "placeholders": {
+      "greeting": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  }
 }
-  

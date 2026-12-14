@@ -2135,7 +2135,11 @@
   "@jugraHillContent": {
     "description": "Deskripsi untuk Bukit Jugra"
   },
-  "career_opportunity": "Career Opportunity"
-
-  }
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "Selamat pagi",
+  "greetingAfternoon": "Selamat siang",
+  "greetingEvening": "Selamat sore",
+  "greetingNight": "Selamat malam",
+  "greetingGuestName": "wisatawan",
+  "greetingWithName": "{greeting}, {name}"
+}

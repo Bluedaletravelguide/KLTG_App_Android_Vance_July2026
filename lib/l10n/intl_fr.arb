@@ -1928,7 +1928,11 @@
   "@jugraHillContent": {
     "description": "Description pour la Colline de Jugra"
   },
-  "career_opportunity": "Career Opportunity"
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "Bonjour",
+  "greetingAfternoon": "Bon après-midi",
+  "greetingEvening": "Bonsoir",
+  "greetingNight": "Bonsoir",
+  "greetingGuestName": "voyageur",
+  "greetingWithName": "{greeting}, {name}"
 }
-

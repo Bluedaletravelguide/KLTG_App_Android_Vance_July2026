@@ -1834,6 +1834,11 @@
   "@jugraHillContent": {
     "description": "Deskripsyon para sa Burol ng Jugra"
   },
-  "career_opportunity": "Career Opportunity"
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "Magandang umaga",
+  "greetingAfternoon": "Magandang hapon",
+  "greetingEvening": "Magandang gabi",
+  "greetingNight": "Magandang gabi",
+  "greetingGuestName": "manlalakbay",
+  "greetingWithName": "{greeting}, {name}"
 }

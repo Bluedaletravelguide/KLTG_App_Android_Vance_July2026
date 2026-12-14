@@ -1888,6 +1888,11 @@
   "@jugraHillContent": {
     "description": "คำอธิบายสำหรับเขาจูกรา"
   },
-  "career_opportunity": "Career Opportunity"
-
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "สวัสดีตอนเช้า",
+  "greetingAfternoon": "สวัสดีตอนบ่าย",
+  "greetingEvening": "สวัสดีตอนเย็น",
+  "greetingNight": "สวัสดีตอนค่ำ",
+  "greetingGuestName": "นักเดินทาง",
+  "greetingWithName": "{greeting} {name}"
 }

@@ -1836,7 +1836,11 @@
   "@jugraHillContent": {
     "description": "Descripción para la Colina de Jugra"
   },
-  "career_opportunity": "Career Opportunity"
-  
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "Buenos días",
+  "greetingAfternoon": "Buenas tardes",
+  "greetingEvening": "Buenas tardes",
+  "greetingNight": "Buenas noches",
+  "greetingGuestName": "viajero",
+  "greetingWithName": "{greeting}, {name}"
 }

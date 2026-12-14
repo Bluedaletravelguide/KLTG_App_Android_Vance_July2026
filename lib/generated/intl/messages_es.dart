@@ -23,6 +23,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "Versión de la app: ${version}+${buildNumber}";
 
+  static String m1(greeting, name) => "${greeting}, ${name}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "Contest": MessageLookupByLibrary.simpleMessage("Concurso"),
@@ -280,6 +282,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "grandCampbellHotelLocation": MessageLookupByLibrary.simpleMessage(
       "Planta Baja, Complejo Campbell, 98, Jalan Dang Wangi, 50100 Kuala Lumpur",
     ),
+    "greetingAfternoon": MessageLookupByLibrary.simpleMessage("Buenas tardes"),
+    "greetingEvening": MessageLookupByLibrary.simpleMessage("Buenas tardes"),
+    "greetingGuestName": MessageLookupByLibrary.simpleMessage("viajero"),
+    "greetingMorning": MessageLookupByLibrary.simpleMessage("Buenos días"),
+    "greetingNight": MessageLookupByLibrary.simpleMessage("Buenas noches"),
+    "greetingWithName": m1,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("Templo Guan Di"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "8:30 am - 5:30 pm (Días laborables) / Cerrado los fines de semana",

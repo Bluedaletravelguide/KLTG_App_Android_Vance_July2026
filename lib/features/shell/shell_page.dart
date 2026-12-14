@@ -4,6 +4,7 @@ import 'package:kltheguide/constants/app_config.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/ebook_page.dart';
 import 'package:kltheguide/explorekl.dart';
+import 'package:kltheguide/features/home/home_page.dart';
 import 'package:kltheguide/features/passport/passport_page.dart';
 import 'package:kltheguide/features/shell/launch_checks.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
@@ -12,10 +13,9 @@ import 'package:kltheguide/features/shell/widgets/shell_bottom_bar.dart';
 import 'package:kltheguide/features/shell/widgets/shell_top_bar.dart';
 import 'package:kltheguide/features/shell/widgets/tab_navigator.dart';
 import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
-import 'package:kltheguide/home_page_v2.dart';
+import 'package:kltheguide/features/shell/widgets/travel_buddy_sheet.dart';
 import 'package:kltheguide/maps_page.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
-import 'package:kltheguide/travel_buddy_page.dart';
 import 'package:kltheguide/widgets/ad_overlap.dart';
 import 'package:kltheguide/widgets/purchase_book_popup.dart';
 import 'package:provider/provider.dart';
@@ -73,9 +73,13 @@ class _ShellViewState extends State<_ShellView> {
 
   ShellViewModel get _vm => context.read<ShellViewModel>();
 
+  /// Kept to remove the listener in [dispose] (context is gone by then).
+  late final ShellViewModel _shellVm;
+
   @override
   void initState() {
     super.initState();
+    _shellVm = _vm..addListener(_openPendingExploreCategory);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) LaunchChecks.run(context, stillVisible: () => mounted);
     });
@@ -83,6 +87,7 @@ class _ShellViewState extends State<_ShellView> {
 
   @override
   void dispose() {
+    _shellVm.removeListener(_openPendingExploreCategory);
     _homeScroll.dispose();
     for (final tracker in _trackers.values) {
       tracker.dispose();
@@ -117,6 +122,24 @@ class _ShellViewState extends State<_ShellView> {
     } else if (tab == ShellTab.home) {
       _scrollHomeToTop();
     }
+  }
+
+  /// Shows the category asked for by [ShellViewModel.openExplore] in the
+  /// Explore tab: its page on top of Explore's root, or the root itself for
+  /// Explore KL. Waits a frame, as the Explore navigator is built on the
+  /// tab's first visit.
+  void _openPendingExploreCategory() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final navigator = _navigatorOf(ShellTab.explore);
+      if (navigator == null) return;
+      final category = _vm.takePendingExploreCategory();
+      if (category == null) return;
+      navigator.popUntil((route) => route.isFirst);
+      final route = category.pageRoute;
+      if (route != null) navigator.pushNamed(route);
+      AdOverlapRegistry.instance.markDirty();
+    });
   }
 
   void _maybeShowBookPopup(ShellTab tab) {
@@ -161,11 +184,11 @@ class _ShellViewState extends State<_ShellView> {
   Widget _buildRoot(BuildContext context, ShellTab tab) {
     switch (tab) {
       case ShellTab.home:
+        // The new Home has its own header (bell + avatar): no top bar.
         return Scaffold(
-          appBar: ShellTopBar.sized(context, onLogoTap: _scrollHomeToTop),
-          body: HomeScreenV2(
-            scrollController: _homeScroll,
-            showTravelBuddyButton: false,
+          body: SafeArea(
+            bottom: false,
+            child: HomePage(scrollController: _homeScroll),
           ),
         );
       case ShellTab.explore:
@@ -188,14 +211,7 @@ class _ShellViewState extends State<_ShellView> {
     }
   }
 
-  void _openTravelBuddy() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: '/travel-buddy'),
-        builder: (_) => const TravelBuddyPage(),
-      ),
-    );
-  }
+  void _openTravelBuddy() => TravelBuddySheet.show(context);
 
   // --------------------------------------------------------------- Build
 

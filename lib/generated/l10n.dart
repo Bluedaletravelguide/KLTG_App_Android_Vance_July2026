@@ -4659,6 +4659,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Good morning`
+  String get greetingMorning {
+    return Intl.message(
+      'Good morning',
+      name: 'greetingMorning',
+      desc: 'Home header greeting part (greetingMorning)',
+      args: [],
+    );
+  }
+
+  /// `Good afternoon`
+  String get greetingAfternoon {
+    return Intl.message(
+      'Good afternoon',
+      name: 'greetingAfternoon',
+      desc: 'Home header greeting part (greetingAfternoon)',
+      args: [],
+    );
+  }
+
+  /// `Good evening`
+  String get greetingEvening {
+    return Intl.message(
+      'Good evening',
+      name: 'greetingEvening',
+      desc: 'Home header greeting part (greetingEvening)',
+      args: [],
+    );
+  }
+
+  /// `Good night`
+  String get greetingNight {
+    return Intl.message(
+      'Good night',
+      name: 'greetingNight',
+      desc: 'Home header greeting part (greetingNight)',
+      args: [],
+    );
+  }
+
+  /// `traveller`
+  String get greetingGuestName {
+    return Intl.message(
+      'traveller',
+      name: 'greetingGuestName',
+      desc: 'Home header greeting part (greetingGuestName)',
+      args: [],
+    );
+  }
+
+  /// `{greeting}, {name}`
+  String greetingWithName(String greeting, String name) {
+    return Intl.message(
+      '$greeting, $name',
+      name: 'greetingWithName',
+      desc: 'Home header greeting, e.g. Good morning, Aisyah',
+      args: [greeting, name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -1834,7 +1834,11 @@
   "@jugraHillContent": {
     "description": "Описание для Холма Джугра"
   },
-  "career_opportunity": "Career Opportunity"
-
-  }
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "Доброе утро",
+  "greetingAfternoon": "Добрый день",
+  "greetingEvening": "Добрый вечер",
+  "greetingNight": "Доброй ночи",
+  "greetingGuestName": "путешественник",
+  "greetingWithName": "{greeting}, {name}"
+}

@@ -2090,6 +2090,11 @@
   "@jugraHillContent": {
     "description": "जुगरा हिल का विवरण"
   },
-  "career_opportunity": "Career Opportunity"
-
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "सुप्रभात",
+  "greetingAfternoon": "शुभ दोपहर",
+  "greetingEvening": "शुभ संध्या",
+  "greetingNight": "शुभ रात्रि",
+  "greetingGuestName": "यात्री",
+  "greetingWithName": "{greeting}, {name}"
 }

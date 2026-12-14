@@ -1,12 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/member.dart';
-import 'package:kltheguide/features/auth/auth_debug_page.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:kltheguide/features/auth/sign_in_prompt.dart';
 import 'package:kltheguide/features/profile/profile_page.dart';
 import 'package:provider/provider.dart';
 
@@ -39,7 +38,7 @@ class ProfileAvatarButton extends StatelessWidget {
         child: InkWell(
           onTap: () => auth.isAuthenticated
               ? _openProfile(context)
-              : _openSignIn(context),
+              : showSignInPrompt(context),
           child: Container(
             width: size,
             height: size,
@@ -87,24 +86,5 @@ class ProfileAvatarButton extends StatelessWidget {
         builder: (_) => const ProfilePage(),
       ),
     );
-  }
-
-  /// TEMPORARY until the real sign-in screen exists: the auth debug page in
-  /// debug builds; release builds only get a message.
-  void _openSignIn(BuildContext context) {
-    if (kDebugMode) {
-      Navigator.of(context, rootNavigator: true).push(
-        MaterialPageRoute(
-          settings: const RouteSettings(name: '/auth-debug'),
-          builder: (_) => const AuthDebugPage(),
-        ),
-      );
-      return;
-    }
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(content: Text('Sign-in is coming soon.')),
-      );
   }
 }

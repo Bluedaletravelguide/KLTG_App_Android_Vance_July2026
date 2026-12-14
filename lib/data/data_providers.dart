@@ -3,6 +3,8 @@ import 'package:kltheguide/data/repositories/auth_repository.dart';
 import 'package:kltheguide/data/repositories/blog_repository.dart';
 import 'package:kltheguide/data/repositories/content_repository.dart';
 import 'package:kltheguide/data/repositories/currency_repository.dart';
+import 'package:kltheguide/data/repositories/ebook_repository.dart';
+import 'package:kltheguide/data/repositories/event_repository.dart';
 import 'package:kltheguide/data/repositories/home_repository.dart';
 import 'package:kltheguide/data/repositories/order_repository.dart';
 import 'package:kltheguide/data/repositories/place_repository.dart';
@@ -83,6 +85,18 @@ List<SingleChildWidget> buildDataProviders({
       ),
       Provider<CurrencyRepository>(
         create: (context) => CurrencyRepository(apiClient: context.read()),
+      ),
+      Provider<EventRepository>(
+        create: (context) => EventRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+        ),
+      ),
+      Provider<EbookRepository>(
+        create: (context) => EbookRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+        ),
       ),
       Provider<HomeRepository>(
         create: (context) => HomeRepository(

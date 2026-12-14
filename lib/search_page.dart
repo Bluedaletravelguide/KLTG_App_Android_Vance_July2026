@@ -44,7 +44,11 @@ const _searchSources = [
 ];
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({super.key});
+  const SearchPage({super.key, this.initialQuery});
+
+  /// Searched for as soon as the page opens (e.g. typed in Home's search
+  /// bar).
+  final String? initialQuery;
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -102,6 +106,12 @@ class _SearchPageState extends State<SearchPage> {
     });
     _load();
     _refreshRecent();
+    final initial = widget.initialQuery?.trim() ?? '';
+    if (initial.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _selectQuery(initial);
+      });
+    }
   }
 
   void _refreshRecent() {

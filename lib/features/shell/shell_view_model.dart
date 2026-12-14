@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
+import 'package:kltheguide/features/explore/explore_category.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 
 /// What the Android back button should do in the shell.
@@ -47,6 +48,27 @@ class ShellViewModel extends ChangeNotifier {
     _currentTab = tab;
     notifyListeners();
     if (!firstVisit) _analytics?.logScreenView(screenName ?? tab.routeName);
+  }
+
+  ExploreCategory? _pendingExploreCategory;
+
+  /// Opens the Explore tab on [category] (e.g. from Home's "Browse by
+  /// category"). The shell page shows the category's page inside the
+  /// Explore tab: see [takePendingExploreCategory].
+  void openExplore(ExploreCategory category) {
+    _pendingExploreCategory = category;
+    if (_currentTab == ShellTab.explore) {
+      notifyListeners();
+    } else {
+      switchTo(ShellTab.explore, screenName: category.routeName);
+    }
+  }
+
+  /// The category asked for by [openExplore], once: cleared when read.
+  ExploreCategory? takePendingExploreCategory() {
+    final category = _pendingExploreCategory;
+    _pendingExploreCategory = null;
+    return category;
   }
 
   /// The back button's effect, given whether the current tab's navigator
