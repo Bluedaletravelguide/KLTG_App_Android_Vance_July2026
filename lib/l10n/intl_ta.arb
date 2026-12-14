@@ -1781,10 +1781,11 @@
   "@jugraHillContent": {
     "description": "ஜுக்ரா மலைக்கான விவரிப்பு"
   },
-  "career_opportunity": "Career Opportunity"
-
-  
-  
-  
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "காலை வணக்கம்",
+  "greetingAfternoon": "மதிய வணக்கம்",
+  "greetingEvening": "மாலை வணக்கம்",
+  "greetingNight": "இரவு வணக்கம்",
+  "greetingGuestName": "பயணி",
+  "greetingWithName": "{greeting}, {name}"
 }

@@ -4,6 +4,8 @@ import 'package:kltheguide/core/json.dart';
 /// actions.
 class Member {
   const Member({
+    this.id = '',
+    this.signupSource = '',
     required this.displayName,
     required this.firstName,
     required this.initials,
@@ -17,6 +19,14 @@ class Member {
     required this.newsletterOptIn,
     required this.hasNewNews,
   });
+
+  /// The server's member id (`members.id`), used as the analytics user
+  /// id. Empty if the server doesn't send it.
+  final String id;
+
+  /// How the account was created (`members.signup_source`); empty if the
+  /// server doesn't send it.
+  final String signupSource;
 
   final String displayName;
   final String firstName;
@@ -34,6 +44,8 @@ class Member {
   final bool hasNewNews;
 
   factory Member.fromJson(JsonMap json) => Member(
+        id: jsonString(json, 'id'),
+        signupSource: jsonString(json, 'signup_source'),
         displayName: jsonString(json, 'display_name'),
         firstName: jsonString(json, 'first_name'),
         initials: jsonString(json, 'initials'),

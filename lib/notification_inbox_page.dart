@@ -16,7 +16,8 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
   @override
   void initState() {
     super.initState();
-    NotificationInboxService.ensureLoaded();
+    // Opening the inbox reads everything in it (clears Home's bell dot).
+    NotificationInboxService.markAllSeen();
   }
 
   String _relativeTime(DateTime time) {

@@ -44,9 +44,15 @@ class AdOverlapRegistry extends ChangeNotifier {
 
   /// On-screen rects of the banners on [route], clipped to their scroll
   /// viewport (a banner scrolled out of view yields nothing).
-  Iterable<Rect> visibleBannerRects(ModalRoute<dynamic>? route) sync* {
+  Iterable<Rect> visibleBannerRects(ModalRoute<dynamic>? route) =>
+      visibleBannerRectsWhere((r) => r == route);
+
+  /// Like [visibleBannerRects], for the banners whose page passes [test].
+  Iterable<Rect> visibleBannerRectsWhere(
+    bool Function(ModalRoute<dynamic>? route) test,
+  ) sync* {
     for (final entry in _banners.entries) {
-      if (entry.value != route) continue;
+      if (!test(entry.value)) continue;
       final rect = _visibleRect(entry.key);
       if (rect != null) yield rect;
     }
@@ -64,8 +70,8 @@ class AdOverlapRegistry extends ChangeNotifier {
       if (element is StatefulElement && element.state is ScrollableState) {
         final viewport = element.findRenderObject();
         if (viewport is RenderBox && viewport.attached && viewport.hasSize) {
-          rect = rect.intersect(
-              viewport.localToGlobal(Offset.zero) & viewport.size);
+          rect = rect
+              .intersect(viewport.localToGlobal(Offset.zero) & viewport.size);
         }
       }
       return true;
@@ -110,7 +116,17 @@ class AdAvoidingFloating extends StatefulWidget {
   /// Extra clearance required between the button and a banner.
   final double margin;
 
-  const AdAvoidingFloating({super.key, required this.child, this.margin = 8});
+  /// Which banners to avoid, by the page they're on. By default only the
+  /// banners on this widget's own page. The app shell's floating button
+  /// sits outside the tabs' navigators, so it passes the active tab's page.
+  final bool Function(ModalRoute<dynamic>? bannerRoute)? bannerFilter;
+
+  const AdAvoidingFloating({
+    super.key,
+    required this.child,
+    this.margin = 8,
+    this.bannerFilter,
+  });
 
   @override
   State<AdAvoidingFloating> createState() => _AdAvoidingFloatingState();
@@ -159,8 +175,11 @@ class _AdAvoidingFloatingState extends State<AdAvoidingFloating> {
     if (box is! RenderBox || !box.attached || !box.hasSize) return;
     final mine =
         (box.localToGlobal(Offset.zero) & box.size).inflate(widget.margin);
-    final overlaps =
-        _registry.visibleBannerRects(_route).any((r) => r.overlaps(mine));
+    final filter = widget.bannerFilter;
+    final banners = filter == null
+        ? _registry.visibleBannerRects(_route)
+        : _registry.visibleBannerRectsWhere(filter);
+    final overlaps = banners.any((r) => r.overlaps(mine));
     if (overlaps != _hidden) setState(() => _hidden = overlaps);
   }
 

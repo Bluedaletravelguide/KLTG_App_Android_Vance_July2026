@@ -15,27 +15,30 @@ class WeatherRepository {
   // fixed instead of asking for location permission.
   static const _latitude = 3.1390;
   static const _longitude = 101.6869;
-  static const _timeout = Duration(seconds: 10);
+  static const timeout = Duration(seconds: 10);
+
+  /// Open-Meteo request for the current weather; parse the response with
+  /// `parseCurrentWeather`. Shared with `HomeRepository`.
+  static final Uri currentWeatherUri =
+      _forecastUri({'current_weather': 'true'});
+
+  /// Open-Meteo request for today plus the next five days; parse the
+  /// response with `parseDailyForecast`. Shared with `HomeRepository`.
+  static final Uri dailyForecastUri = _forecastUri({
+    'daily': 'weathercode,temperature_2m_max,temperature_2m_min',
+    'timezone': 'Asia/Kuala_Lumpur',
+    'forecast_days': '6',
+  });
 
   Future<Result<WeatherInfo>> getCurrentWeather() async {
-    final result = await _api.getJson(
-      _forecastUri({'current_weather': 'true'}),
-      timeout: _timeout,
-    );
+    final result = await _api.getJson(currentWeatherUri, timeout: timeout);
     return result.map(
         (decoded) => parseCurrentWeather(jsonObject(decoded, 'Open-Meteo')));
   }
 
   /// Today plus the next five days.
   Future<Result<List<DailyForecast>>> getForecast() async {
-    final result = await _api.getJson(
-      _forecastUri({
-        'daily': 'weathercode,temperature_2m_max,temperature_2m_min',
-        'timezone': 'Asia/Kuala_Lumpur',
-        'forecast_days': '6',
-      }),
-      timeout: _timeout,
-    );
+    final result = await _api.getJson(dailyForecastUri, timeout: timeout);
     return result.map(
         (decoded) => parseDailyForecast(jsonObject(decoded, 'Open-Meteo')));
   }

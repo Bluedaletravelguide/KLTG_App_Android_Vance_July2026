@@ -1,6 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/auth/auth_debug_page.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -11,6 +12,7 @@ import 'package:kltheguide/services/consent_manager.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/services/preferences_service.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:provider/provider.dart';
 import 'widgets/content_safe_area.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -36,10 +38,12 @@ class _SettingsPageState extends State<SettingsPage> {
   /// Google UMP privacy options form (ad consent). Only some regions
   /// require it; elsewhere there's nothing to change.
   Future<void> _openPrivacySettings() async {
+    final analytics = context.read<AnalyticsService>();
     final shown = await ConsentManager.showPrivacyOptionsForm();
     if (!mounted) return;
     if (shown) {
       await AdCoordinator.instance.onConsentChanged();
+      await analytics.applyConsent();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

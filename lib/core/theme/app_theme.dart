@@ -145,6 +145,20 @@ abstract final class AppTheme {
 /// Shortcuts: context.colors.primary, context.text.titleLarge,
 /// context.extraColors.success
 extension ThemeContextX on BuildContext {
+  /// The T02 colour tokens for the current brightness. Use these (not
+  /// [colors]) until [AppTheme] replaces the old `lib/theme/app_theme.dart`
+  /// in `MaterialApp`: [colors] still returns the old theme's scheme.
+  ColorScheme get tokenColors => Theme.of(this).brightness == Brightness.dark
+      ? AppColors.dark
+      : AppColors.light;
+
+  /// T02 extra colours (success, accent) for the current brightness. Safe
+  /// before [AppTheme] is installed, unlike [extraColors].
+  AppExtraColors get tokenExtraColors =>
+      Theme.of(this).brightness == Brightness.dark
+          ? AppExtraColors.dark
+          : AppExtraColors.light;
+
   ColorScheme get colors => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;
   AppExtraColors get extraColors => Theme.of(this).extension<AppExtraColors>()!;

@@ -1870,7 +1870,11 @@
   "@jugraHillContent": {
     "description": "朱格拉山的描述"
   },
-  "career_opportunity": "Career Opportunity"
-
-  }
-  
+  "career_opportunity": "Career Opportunity",
+  "greetingMorning": "早上好",
+  "greetingAfternoon": "下午好",
+  "greetingEvening": "晚上好",
+  "greetingNight": "晚上好",
+  "greetingGuestName": "旅行者",
+  "greetingWithName": "{greeting}，{name}"
+}

@@ -76,6 +76,13 @@
                 android:resource="@xml/provider_paths" />
         </provider>
 
+        <!-- Firebase Analytics stays off until the UMP consent check turns it
+             on (AnalyticsService.applyConsent). The runtime choice is then
+             remembered across launches. -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-7002644831588730~3248809866"/>

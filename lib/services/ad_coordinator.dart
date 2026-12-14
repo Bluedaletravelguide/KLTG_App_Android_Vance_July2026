@@ -33,6 +33,28 @@ class AdCoordinator {
   /// Registered in `MaterialApp.navigatorObservers`.
   final AdRouteObserver routeObserver = AdRouteObserver();
 
+  final List<AdRouteObserver> _nestedObservers = [];
+
+  /// An extra observer for a nested [Navigator] (each bottom-nav tab has
+  /// one), so dialogs and the purchase flow opened inside a tab also count
+  /// in [isSensitiveScreen]. Call [releaseNestedRouteObserver] when the
+  /// navigator is disposed.
+  AdRouteObserver createNestedRouteObserver() {
+    final observer = AdRouteObserver();
+    _nestedObservers.add(observer);
+    return observer;
+  }
+
+  void releaseNestedRouteObserver(AdRouteObserver observer) =>
+      _nestedObservers.remove(observer);
+
+  final Completer<void> _consentGathered = Completer<void>();
+
+  /// Completes once the launch UMP flow (form included, if shown) is over,
+  /// without waiting for the ads SDK or the remote switch. Analytics reads
+  /// the consent choice at this point.
+  Future<void> get consentGathered => _consentGathered.future;
+
   DateTime _launchTime = DateTime.now();
   DateTime? _lastFullScreenAdAt;
   bool _initStarted = false;
@@ -55,6 +77,7 @@ class AdCoordinator {
     _initStarted = true;
 
     await ConsentManager.gatherConsent();
+    if (!_consentGathered.isCompleted) _consentGathered.complete();
     _canRequestAds = await ConsentManager.canRequestAds();
     if (_canRequestAds) await _initSdk();
 
@@ -116,8 +139,8 @@ class AdCoordinator {
   /// flow (shop → basket → checkout).
   bool get isSensitiveScreen =>
       _inOnboarding ||
-      routeObserver.hasPopupOpen ||
-      routeObserver.inPurchaseFlow;
+      [routeObserver, ..._nestedObservers]
+          .any((o) => o.hasPopupOpen || o.inPurchaseFlow);
 
   /// A banner was tapped: the user leaves for the advertiser and comes
   /// back; don't greet them with an app open ad for that return.

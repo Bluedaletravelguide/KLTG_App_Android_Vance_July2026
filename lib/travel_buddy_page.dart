@@ -7,7 +7,12 @@ import 'services/api_service.dart';
 import 'services/travel_buddy.dart';
 
 class TravelBuddyPage extends StatefulWidget {
-  const TravelBuddyPage({super.key});
+  const TravelBuddyPage({super.key, this.initialMessage});
+
+  /// Sent as the user's first message when the page opens (e.g. a quick
+  /// reply from the Travel Buddy sheet).
+  final String? initialMessage;
+
   @override
   State<TravelBuddyPage> createState() => _TravelBuddyPageState();
 }
@@ -40,6 +45,12 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
   void initState() {
     super.initState();
     _qaFuture = _loadQAList();
+    final first = widget.initialMessage?.trim() ?? '';
+    if (first.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _send(first);
+      });
+    }
   }
 
   Future<List<QA>> _loadQAList() async {
