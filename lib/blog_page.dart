@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:intl/intl.dart';
 import 'package:kltheguide/services/cache_service.dart';
@@ -512,6 +513,7 @@ class _BlogListScreenState extends State<BlogListScreen> {
                                               top: Radius.circular(28),
                                             ),
                                             child: CachedNetworkImage(
+                                              cacheManager: AppImageCache.instance,
                                               imageUrl: imageUrl,
                                               fit: BoxFit.cover,
                                               height: 220,
@@ -865,6 +867,7 @@ class _ArticlePageState extends State<ArticlePage> {
                       fit: StackFit.expand,
                       children: [
                         CachedNetworkImage(
+                          cacheManager: AppImageCache.instance,
                           imageUrl: imageUrl,
                           fit: BoxFit.cover,
                           memCacheHeight: 1320,
@@ -1071,6 +1074,7 @@ class _ArticlePageState extends State<ArticlePage> {
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(16),
                                 child: CachedNetworkImage(
+                                  cacheManager: AppImageCache.instance,
                                   imageUrl: context.attributes['src'] ?? '',
                                   fit: BoxFit.cover,
                                   memCacheWidth: 800,

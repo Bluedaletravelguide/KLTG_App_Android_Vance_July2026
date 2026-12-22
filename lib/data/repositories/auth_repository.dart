@@ -22,6 +22,15 @@ class AuthCancelledException implements Exception {
   String toString() => 'AuthCancelledException';
 }
 
+/// What `appAuthResendVerify` did.
+enum ResendVerifyStatus {
+  /// A new verification email is on its way.
+  sent,
+
+  /// The email was verified in the meantime; nothing was sent.
+  alreadyVerified,
+}
+
 /// Member accounts: registration, email and Google sign-in, the current
 /// member, profile updates and sign-out (`appAuth*` API actions).
 ///
@@ -178,6 +187,39 @@ class AuthRepository {
   /// clears the token.
   Future<Result<AuthSession>> me() => _authed({'appAuthMe': 'true'});
 
+  /// Asks the server to email a password reset link (`appAuthForgotPassword`).
+  /// The server answers the same whether or not an account exists; the
+  /// value is its message, if any. The link opens a page on the website.
+  Future<Result<String?>> forgotPassword(String email) async {
+    final result = await _send(
+      {'appAuthForgotPassword': 'true', 'email': email.trim()},
+      sendToken: false,
+    );
+    return result.map((json) {
+      final message = json['message']?.toString();
+      return (message == null || message.isEmpty) ? null : message;
+    });
+  }
+
+  /// Sends the verification email again (`appAuthResendVerify`). Fails with
+  /// HTTP 429 (and the server's message) if one was sent in the last two
+  /// minutes; a 401 clears the token.
+  Future<Result<ResendVerifyStatus>> resendVerification() async {
+    if (!hasToken) {
+      return const Result.error(ApiException(
+          ApiErrorKind.http, 'Please sign in first.',
+          statusCode: 401));
+    }
+    final result = await _send({'appAuthResendVerify': 'true'});
+    if (result case Error(:final error)
+        when error is ApiException && error.isUnauthorized) {
+      await _expireSession();
+    }
+    return result.map((json) => jsonBool(json['already_verified'])
+        ? ResendVerifyStatus.alreadyVerified
+        : ResendVerifyStatus.sent);
+  }
+
   Future<Result<AuthSession>> updateProfile({
     required String displayName,
     required String ageGroup,
@@ -207,15 +249,50 @@ class AuthRepository {
       final response = await _send({'appAuthLogout': 'true'});
       if (response case Error(:final error)) result = Result.error(error);
     }
-    await _clearToken();
-    if (_googleInit != null) {
-      try {
-        await _google.signOut();
-      } on Exception catch (e) {
-        debugPrint('Google signOut failed: $e');
-      }
-    }
+    await _signOutLocally();
     return result;
+  }
+
+  /// Deletes the member's account for good (`appAuthDeleteAccount`).
+  /// [password] is required by the server only when the member has one
+  /// (`has_password`). On success the token and the Google session are
+  /// cleared.
+  ///
+  /// The server answers HTTP 401 both for a wrong password and for a dead
+  /// session. A wrong password must not sign the member out, so the 401 is
+  /// not reported as an expired session; instead the session is checked
+  /// with `appAuthMe`, which clears the token if it really is dead. After a
+  /// 401, [hasToken] therefore tells the two cases apart.
+  Future<Result<void>> deleteAccount({
+    String? password,
+    bool unsubscribeNewsletter = false,
+  }) async {
+    if (!hasToken) {
+      return const Result.error(ApiException(
+          ApiErrorKind.http, 'Please sign in first.',
+          statusCode: 401));
+    }
+    final result = await _send({
+      'appAuthDeleteAccount': 'true',
+      'confirm': 'DELETE',
+      if (password != null && password.isNotEmpty) 'password': password,
+      if (unsubscribeNewsletter) 'unsubscribe_newsletter': '1',
+    }, reportUnauthorized: false);
+    switch (result) {
+      case Ok():
+        await _signOutLocally();
+        return const Result.ok(null);
+      case Error(:final error):
+        if (error is ApiException && error.isUnauthorized) {
+          if (password == null || password.isEmpty) {
+            // No password was checked: the session itself was rejected.
+            await _expireSession();
+          } else {
+            await me();
+          }
+        }
+        return Result.error(error);
+    }
   }
 
   void dispose() {
@@ -269,9 +346,12 @@ class AuthRepository {
     Map<String, String> fields, {
     Map<String, List<String>> listFields = const {},
     bool sendToken = true,
+    bool reportUnauthorized = true,
   }) async {
     final raw = await _api.postRaw(fields,
-        listFields: listFields, sendToken: sendToken);
+        listFields: listFields,
+        sendToken: sendToken,
+        reportUnauthorized: reportUnauthorized);
     final ApiResponse response;
     switch (raw) {
       case Ok(:final value):
@@ -359,6 +439,18 @@ class AuthRepository {
   Future<void> _clearToken() async {
     _api.authToken = null;
     await _storage.clear();
+  }
+
+  /// Clears the token and the Google session (sign-out, deleted account).
+  Future<void> _signOutLocally() async {
+    await _clearToken();
+    if (_googleInit != null) {
+      try {
+        await _google.signOut();
+      } on Exception catch (e) {
+        debugPrint('Google signOut failed: $e');
+      }
+    }
   }
 
   /// Clears a rejected token and announces it, once per token.

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/data/models/kl_event.dart';
 import 'package:kltheguide/data/repositories/event_repository.dart';
+import 'package:kltheguide/features/explore/explore_catalog.dart';
 import 'package:kltheguide/features/explore/explore_category.dart';
 import 'package:kltheguide/features/home/home_greeting.dart';
 import 'package:kltheguide/features/home/home_view_model.dart';
@@ -82,11 +83,19 @@ void main() {
     });
   });
 
-  test('ShellViewModel.openExplore switches tab and hands over once', () {
+  test('ShellViewModel.openExplore switches tab and records the target', () {
     final vm = ShellViewModel();
+    expect(vm.exploreRequest, 0);
     vm.openExplore(ExploreCategory.spa);
     expect(vm.currentTab, ShellTab.explore);
-    expect(vm.takePendingExploreCategory(), ExploreCategory.spa);
-    expect(vm.takePendingExploreCategory(), isNull);
+    expect(vm.exploreTarget, const ExploreTarget(ExploreTab.spa));
+    expect(vm.exploreRequest, 1);
+
+    var notified = 0;
+    vm.addListener(() => notified++);
+    vm.openExplore(ExploreCategory.stay, chipId: 'bh');
+    expect(vm.exploreTarget, const ExploreTarget(ExploreTab.stay, chipId: 'bh'));
+    expect(vm.exploreRequest, 2);
+    expect(notified, 1, reason: 'already on Explore: notifies anyway');
   });
 }

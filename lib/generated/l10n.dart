@@ -4719,6 +4719,2573 @@ class S {
       args: [greeting, name],
     );
   }
+
+  /// `All`
+  String get exploreAll {
+    return Intl.message(
+      'All',
+      name: 'exploreAll',
+      desc: 'Explore: sub-category chip showing every sub-category of the tab',
+      args: [],
+    );
+  }
+
+  /// `My Trip`
+  String get exploreMyTrip {
+    return Intl.message(
+      'My Trip',
+      name: 'exploreMyTrip',
+      desc: 'Explore header button opening the trip planner',
+      args: [],
+    );
+  }
+
+  /// `Explore categories`
+  String get exploreCategories {
+    return Intl.message(
+      'Explore categories',
+      name: 'exploreCategories',
+      desc: 'Explore: accessibility label of the category tab row',
+      args: [],
+    );
+  }
+
+  /// `Nothing here yet. Pull down to refresh.`
+  String get exploreEmpty {
+    return Intl.message(
+      'Nothing here yet. Pull down to refresh.',
+      name: 'exploreEmpty',
+      desc: 'Explore: shown when a sub-category has no places',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing saved places.`
+  String get exploreOffline {
+    return Intl.message(
+      'You\'re offline. Showing saved places.',
+      name: 'exploreOffline',
+      desc: 'Explore: banner above saved cards when there is no connection',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load places. Check your connection and try again.`
+  String get exploreLoadError {
+    return Intl.message(
+      'Couldn\'t load places. Check your connection and try again.',
+      name: 'exploreLoadError',
+      desc: 'Explore: shown when places could not load and none are saved',
+      args: [],
+    );
+  }
+
+  /// `Try again`
+  String get exploreRetry {
+    return Intl.message(
+      'Try again',
+      name: 'exploreRetry',
+      desc: 'Explore: button to load again after an error',
+      args: [],
+    );
+  }
+
+  /// `Guest Mode`
+  String get guestMode {
+    return Intl.message(
+      'Guest Mode',
+      name: 'guestMode',
+      desc: 'Guest Home hero: label above the greeting',
+      args: [],
+    );
+  }
+
+  /// `Explorer`
+  String get guestExplorerName {
+    return Intl.message(
+      'Explorer',
+      name: 'guestExplorerName',
+      desc: 'Guest Home greeting name, e.g. Good afternoon, Explorer',
+      args: [],
+    );
+  }
+
+  /// `Search places, food, events...`
+  String get guestSearchHint {
+    return Intl.message(
+      'Search places, food, events...',
+      name: 'guestSearchHint',
+      desc: 'Guest Home search field hint',
+      args: [],
+    );
+  }
+
+  /// `Search Kuala Lumpur`
+  String get guestSearchLabel {
+    return Intl.message(
+      'Search Kuala Lumpur',
+      name: 'guestSearchLabel',
+      desc: 'Guest Home search field accessibility label',
+      args: [],
+    );
+  }
+
+  /// `KL Passport`
+  String get guestPassportLabel {
+    return Intl.message(
+      'KL Passport',
+      name: 'guestPassportLabel',
+      desc: 'Guest Home membership card: small label',
+      args: [],
+    );
+  }
+
+  /// `Become a member, it's free`
+  String get guestBecomeMember {
+    return Intl.message(
+      'Become a member, it\'s free',
+      name: 'guestBecomeMember',
+      desc: 'Guest Home membership card title',
+      args: [],
+    );
+  }
+
+  /// `Free to join. Landmark stamps and a daily quiz are coming soon.`
+  String get guestMemberPitch {
+    return Intl.message(
+      'Free to join. Landmark stamps and a daily quiz are coming soon.',
+      name: 'guestMemberPitch',
+      desc: 'Guest Home membership card text',
+      args: [],
+    );
+  }
+
+  /// `Continue with Google`
+  String get continueWithGoogle {
+    return Intl.message(
+      'Continue with Google',
+      name: 'continueWithGoogle',
+      desc: 'Button: sign in with Google',
+      args: [],
+    );
+  }
+
+  /// `Free & Member Preview`
+  String get guestPreviewTitle {
+    return Intl.message(
+      'Free & Member Preview',
+      name: 'guestPreviewTitle',
+      desc: 'Guest Home: title of the free and member-only features grid',
+      args: [],
+    );
+  }
+
+  /// `Tap locked item`
+  String get guestPreviewHint {
+    return Intl.message(
+      'Tap locked item',
+      name: 'guestPreviewHint',
+      desc: 'Guest Home: hint next to the features grid title',
+      args: [],
+    );
+  }
+
+  /// `Open for guests`
+  String get guestOpenForGuests {
+    return Intl.message(
+      'Open for guests',
+      name: 'guestOpenForGuests',
+      desc: 'Guest Home feature tile: available without an account',
+      args: [],
+    );
+  }
+
+  /// `Daily KL Quiz`
+  String get guestDailyQuiz {
+    return Intl.message(
+      'Daily KL Quiz',
+      name: 'guestDailyQuiz',
+      desc: 'Guest Home feature tile: daily quiz',
+      args: [],
+    );
+  }
+
+  /// `Members only`
+  String get guestMembersOnly {
+    return Intl.message(
+      'Members only',
+      name: 'guestMembersOnly',
+      desc: 'Guest Home feature tile: locked, members only',
+      args: [],
+    );
+  }
+
+  /// `Locked E-Books`
+  String get guestLockedEbooks {
+    return Intl.message(
+      'Locked E-Books',
+      name: 'guestLockedEbooks',
+      desc: 'Guest Home feature tile: e-books that need sign-in',
+      args: [],
+    );
+  }
+
+  /// `Sign in to unlock`
+  String get guestSignInToUnlock {
+    return Intl.message(
+      'Sign in to unlock',
+      name: 'guestSignInToUnlock',
+      desc: 'Locked feature: sign in to unlock (tile status and sheet title)',
+      args: [],
+    );
+  }
+
+  /// `KL The Guide E-Books`
+  String get guestEbooksLabel {
+    return Intl.message(
+      'KL The Guide E-Books',
+      name: 'guestEbooksLabel',
+      desc: 'Guest Home e-book card label',
+      args: [],
+    );
+  }
+
+  /// `Sign in to unlock all e-books`
+  String get guestEbooksTitle {
+    return Intl.message(
+      'Sign in to unlock all e-books',
+      name: 'guestEbooksTitle',
+      desc: 'Guest Home e-book card title',
+      args: [],
+    );
+  }
+
+  /// `Sign in free to unlock {feature}.`
+  String guestUnlockFeature(String feature) {
+    return Intl.message(
+      'Sign in free to unlock $feature.',
+      name: 'guestUnlockFeature',
+      desc: 'Sign-in sheet text for a locked feature',
+      args: [feature],
+    );
+  }
+
+  /// `Other sign-in options`
+  String get guestOtherSignIn {
+    return Intl.message(
+      'Other sign-in options',
+      name: 'guestOtherSignIn',
+      desc: 'Sign-in sheet: other sign-in methods (email)',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get guestNotNow {
+    return Intl.message(
+      'Not now',
+      name: 'guestNotNow',
+      desc: 'Sign-in sheet: dismiss',
+      args: [],
+    );
+  }
+
+  /// `Back`
+  String get placeBack {
+    return Intl.message(
+      'Back',
+      name: 'placeBack',
+      desc: 'Place detail: back button label',
+      args: [],
+    );
+  }
+
+  /// `Save place`
+  String get placeSave {
+    return Intl.message(
+      'Save place',
+      name: 'placeSave',
+      desc: 'Place detail: bookmark button label when not saved',
+      args: [],
+    );
+  }
+
+  /// `Remove from saved`
+  String get placeUnsave {
+    return Intl.message(
+      'Remove from saved',
+      name: 'placeUnsave',
+      desc: 'Place detail: bookmark button label when saved',
+      args: [],
+    );
+  }
+
+  /// `Saved`
+  String get placeSavedToast {
+    return Intl.message(
+      'Saved',
+      name: 'placeSavedToast',
+      desc: 'Place detail: message after saving',
+      args: [],
+    );
+  }
+
+  /// `Removed from saved`
+  String get placeRemovedToast {
+    return Intl.message(
+      'Removed from saved',
+      name: 'placeRemovedToast',
+      desc: 'Place detail: message after removing from saved',
+      args: [],
+    );
+  }
+
+  /// `Open now`
+  String get placeOpenNow {
+    return Intl.message(
+      'Open now',
+      name: 'placeOpenNow',
+      desc: 'Place detail: the place is open at the moment',
+      args: [],
+    );
+  }
+
+  /// `Closed`
+  String get placeClosed {
+    return Intl.message(
+      'Closed',
+      name: 'placeClosed',
+      desc: 'Place detail: the place is closed at the moment',
+      args: [],
+    );
+  }
+
+  /// `Open in Maps`
+  String get placeOpenInMaps {
+    return Intl.message(
+      'Open in Maps',
+      name: 'placeOpenInMaps',
+      desc: 'Place detail: opens the address in a maps app',
+      args: [],
+    );
+  }
+
+  /// `Add to My Trip`
+  String get placeAddToTrip {
+    return Intl.message(
+      'Add to My Trip',
+      name: 'placeAddToTrip',
+      desc: 'Place detail: bottom button adding the place to the trip planner',
+      args: [],
+    );
+  }
+
+  /// `Add to which day?`
+  String get placeChooseDay {
+    return Intl.message(
+      'Add to which day?',
+      name: 'placeChooseDay',
+      desc: 'Add to trip sheet title',
+      args: [],
+    );
+  }
+
+  /// `New day`
+  String get placeNewDay {
+    return Intl.message(
+      'New day',
+      name: 'placeNewDay',
+      desc: 'Add to trip sheet: add a new day',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{No places yet} =1{1 place} other{{count} places}}`
+  String placeDayCount(int count) {
+    return Intl.plural(
+      count,
+      zero: 'No places yet',
+      one: '1 place',
+      other: '$count places',
+      name: 'placeDayCount',
+      desc: 'Add to trip sheet: number of places already in a day',
+      args: [count],
+    );
+  }
+
+  /// `Already added`
+  String get placeAlreadyAdded {
+    return Intl.message(
+      'Already added',
+      name: 'placeAlreadyAdded',
+      desc: 'Add to trip sheet: this place is already in the day',
+      args: [],
+    );
+  }
+
+  /// `Added to {day}`
+  String placeAddedToDay(String day) {
+    return Intl.message(
+      'Added to $day',
+      name: 'placeAddedToDay',
+      desc: 'Message after adding a place to a trip day, e.g. Added to Day 2',
+      args: [day],
+    );
+  }
+
+  /// `Already in {day}`
+  String placeAlreadyInDay(String day) {
+    return Intl.message(
+      'Already in $day',
+      name: 'placeAlreadyInDay',
+      desc: 'Message when the place was already in that trip day',
+      args: [day],
+    );
+  }
+
+  /// `View trip`
+  String get placeViewTrip {
+    return Intl.message(
+      'View trip',
+      name: 'placeViewTrip',
+      desc: 'Snackbar action opening the trip planner',
+      args: [],
+    );
+  }
+
+  /// `Photo {current} of {total}`
+  String placePhotoOf(int current, int total) {
+    return Intl.message(
+      'Photo $current of $total',
+      name: 'placePhotoOf',
+      desc: 'Accessibility label of the gallery counter',
+      args: [current, total],
+    );
+  }
+
+  /// `My KL Trip`
+  String get tripTitle {
+    return Intl.message('My KL Trip', name: 'tripTitle', desc: '', args: []);
+  }
+
+  /// `Add day`
+  String get tripAddDay {
+    return Intl.message('Add day', name: 'tripAddDay', desc: '', args: []);
+  }
+
+  /// `Estimated {day} total`
+  String tripDayTotal(String day) {
+    return Intl.message(
+      'Estimated $day total',
+      name: 'tripDayTotal',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `Trip total {amount}`
+  String tripTotal(String amount) {
+    return Intl.message(
+      'Trip total $amount',
+      name: 'tripTotal',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `Your trip is empty`
+  String get tripEmptyTitle {
+    return Intl.message(
+      'Your trip is empty',
+      name: 'tripEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open any place and tap Add to My Trip to plan your days here.`
+  String get tripEmptyBody {
+    return Intl.message(
+      'Open any place and tap Add to My Trip to plan your days here.',
+      name: 'tripEmptyBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing planned for this day yet.`
+  String get tripDayEmpty {
+    return Intl.message(
+      'Nothing planned for this day yet.',
+      name: 'tripDayEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Explore places`
+  String get tripExplorePlaces {
+    return Intl.message(
+      'Explore places',
+      name: 'tripExplorePlaces',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add cost`
+  String get tripAddCost {
+    return Intl.message('Add cost', name: 'tripAddCost', desc: '', args: []);
+  }
+
+  /// `Estimated cost`
+  String get tripCostTitle {
+    return Intl.message(
+      'Estimated cost',
+      name: 'tripCostTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter an amount like 25 or 25.50`
+  String get tripCostInvalid {
+    return Intl.message(
+      'Enter an amount like 25 or 25.50',
+      name: 'tripCostInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `That amount is too large`
+  String get tripCostTooLarge {
+    return Intl.message(
+      'That amount is too large',
+      name: 'tripCostTooLarge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set reminder`
+  String get tripSetReminder {
+    return Intl.message(
+      'Set reminder',
+      name: 'tripSetReminder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change reminder`
+  String get tripChangeReminder {
+    return Intl.message(
+      'Change reminder',
+      name: 'tripChangeReminder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove reminder`
+  String get tripRemoveReminder {
+    return Intl.message(
+      'Remove reminder',
+      name: 'tripRemoveReminder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reminder {time}`
+  String tripReminderOn(String time) {
+    return Intl.message(
+      'Reminder $time',
+      name: 'tripReminderOn',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Reminder set for {time}`
+  String tripReminderSet(String time) {
+    return Intl.message(
+      'Reminder set for $time',
+      name: 'tripReminderSet',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Reminder removed`
+  String get tripReminderRemoved {
+    return Intl.message(
+      'Reminder removed',
+      name: 'tripReminderRemoved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a time in the future`
+  String get tripReminderPast {
+    return Intl.message(
+      'Choose a time in the future',
+      name: 'tripReminderPast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications are off for KL The Guide`
+  String get tripReminderDenied {
+    return Intl.message(
+      'Notifications are off for KL The Guide',
+      name: 'tripReminderDenied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On your trip plan: {day}`
+  String tripReminderBody(String day) {
+    return Intl.message(
+      'On your trip plan: $day',
+      name: 'tripReminderBody',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `Trip reminders`
+  String get tripReminderChannel {
+    return Intl.message(
+      'Trip reminders',
+      name: 'tripReminderChannel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Move to another day`
+  String get tripMoveToDay {
+    return Intl.message(
+      'Move to another day',
+      name: 'tripMoveToDay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Move to which day?`
+  String get tripChooseDay {
+    return Intl.message(
+      'Move to which day?',
+      name: 'tripChooseDay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Moved to {day}`
+  String tripMovedTo(String day) {
+    return Intl.message(
+      'Moved to $day',
+      name: 'tripMovedTo',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `Remove from trip`
+  String get tripRemoveItem {
+    return Intl.message(
+      'Remove from trip',
+      name: 'tripRemoveItem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Removed {title}`
+  String tripRemoved(String title) {
+    return Intl.message(
+      'Removed $title',
+      name: 'tripRemoved',
+      desc: '',
+      args: [title],
+    );
+  }
+
+  /// `Remove {day}`
+  String tripRemoveDay(String day) {
+    return Intl.message(
+      'Remove $day',
+      name: 'tripRemoveDay',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `{count, plural, =0{This day has no places.} =1{This removes 1 place from your trip.} other{This removes {count} places from your trip.}}`
+  String tripRemoveDayBody(int count) {
+    return Intl.plural(
+      count,
+      zero: 'This day has no places.',
+      one: 'This removes 1 place from your trip.',
+      other: 'This removes $count places from your trip.',
+      name: 'tripRemoveDayBody',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Share trip`
+  String get tripShare {
+    return Intl.message('Share trip', name: 'tripShare', desc: '', args: []);
+  }
+
+  /// `My Trip — KL The Guide`
+  String get tripShareHeading {
+    return Intl.message(
+      'My Trip — KL The Guide',
+      name: 'tripShareHeading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Drag to reorder`
+  String get tripReorder {
+    return Intl.message(
+      'Drag to reorder',
+      name: 'tripReorder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More options`
+  String get tripMore {
+    return Intl.message('More options', name: 'tripMore', desc: '', args: []);
+  }
+
+  /// `Cancel`
+  String get actionCancel {
+    return Intl.message('Cancel', name: 'actionCancel', desc: '', args: []);
+  }
+
+  /// `Save`
+  String get actionSave {
+    return Intl.message('Save', name: 'actionSave', desc: '', args: []);
+  }
+
+  /// `Clear`
+  String get actionClear {
+    return Intl.message('Clear', name: 'actionClear', desc: '', args: []);
+  }
+
+  /// `Remove`
+  String get actionRemove {
+    return Intl.message('Remove', name: 'actionRemove', desc: '', args: []);
+  }
+
+  /// `Undo`
+  String get actionUndo {
+    return Intl.message('Undo', name: 'actionUndo', desc: '', args: []);
+  }
+
+  /// `Settings`
+  String get actionSettings {
+    return Intl.message('Settings', name: 'actionSettings', desc: '', args: []);
+  }
+
+  /// `Profile`
+  String get profileTitle {
+    return Intl.message('Profile', name: 'profileTitle', desc: '', args: []);
+  }
+
+  /// `{method, select, google{Signed in with Google} apple{Signed in with Apple} other{Signed in with email}}`
+  String profileSignedInWith(String method) {
+    return Intl.select(
+      method,
+      {
+        'google': 'Signed in with Google',
+        'apple': 'Signed in with Apple',
+        'other': 'Signed in with email',
+      },
+      name: 'profileSignedInWith',
+      desc: '',
+      args: [method],
+    );
+  }
+
+  /// `KL Buddy member`
+  String get profileMemberFallback {
+    return Intl.message(
+      'KL Buddy member',
+      name: 'profileMemberFallback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved ({count})`
+  String profileSaved(int count) {
+    return Intl.message(
+      'Saved ($count)',
+      name: 'profileSaved',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `My Trip itinerary`
+  String get profileMyTrip {
+    return Intl.message(
+      'My Trip itinerary',
+      name: 'profileMyTrip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `System`
+  String get profileSystem {
+    return Intl.message('System', name: 'profileSystem', desc: '', args: []);
+  }
+
+  /// `Privacy settings`
+  String get profilePrivacy {
+    return Intl.message(
+      'Privacy settings',
+      name: 'profilePrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage how ads use your data`
+  String get profilePrivacyHint {
+    return Intl.message(
+      'Manage how ads use your data',
+      name: 'profilePrivacyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No privacy choices are needed for your region.`
+  String get profilePrivacyNotNeeded {
+    return Intl.message(
+      'No privacy choices are needed for your region.',
+      name: 'profilePrivacyNotNeeded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account`
+  String get profileAccount {
+    return Intl.message('Account', name: 'profileAccount', desc: '', args: []);
+  }
+
+  /// `Delete account`
+  String get profileDeleteAccount {
+    return Intl.message(
+      'Delete account',
+      name: 'profileDeleteAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This can't be undone`
+  String get deleteAccountWarningTitle {
+    return Intl.message(
+      'This can\'t be undone',
+      name: 'deleteAccountWarningTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Once your account is deleted it can't be recovered. To use member features again you'll need to create a new account.`
+  String get deleteAccountWarningBody {
+    return Intl.message(
+      'Once your account is deleted it can\'t be recovered. To use member features again you\'ll need to create a new account.',
+      name: 'deleteAccountWarningBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What gets deleted`
+  String get deleteAccountWhatHeading {
+    return Intl.message(
+      'What gets deleted',
+      name: 'deleteAccountWhatHeading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account and profile: name, email, age group, country and interests`
+  String get deleteAccountItemProfile {
+    return Intl.message(
+      'Your account and profile: name, email, age group, country and interests',
+      name: 'deleteAccountItemProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Signing in to this account with email, Google or Apple`
+  String get deleteAccountItemSignIn {
+    return Intl.message(
+      'Signing in to this account with email, Google or Apple',
+      name: 'deleteAccountItemSignIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trips and bookmarks saved on this device stay on this device.`
+  String get deleteAccountKept {
+    return Intl.message(
+      'Trips and bookmarks saved on this device stay on this device.',
+      name: 'deleteAccountKept',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your password to confirm.`
+  String get deleteAccountPasswordHelper {
+    return Intl.message(
+      'Enter your password to confirm.',
+      name: 'deleteAccountPasswordHelper',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Also stop the {newsletter}`
+  String deleteAccountNewsletter(String newsletter) {
+    return Intl.message(
+      'Also stop the $newsletter',
+      name: 'deleteAccountNewsletter',
+      desc: 'Delete account: checkbox',
+      args: [newsletter],
+    );
+  }
+
+  /// `Delete my account`
+  String get deleteAccountButton {
+    return Intl.message(
+      'Delete my account',
+      name: 'deleteAccountButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deleting your account…`
+  String get deleteAccountDeleting {
+    return Intl.message(
+      'Deleting your account…',
+      name: 'deleteAccountDeleting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete your account?`
+  String get deleteAccountConfirmTitle {
+    return Intl.message(
+      'Delete your account?',
+      name: 'deleteAccountConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account will be deleted permanently. This can't be undone.`
+  String get deleteAccountConfirmBody {
+    return Intl.message(
+      'Your account will be deleted permanently. This can\'t be undone.',
+      name: 'deleteAccountConfirmBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete`
+  String get deleteAccountConfirmAction {
+    return Intl.message(
+      'Delete',
+      name: 'deleteAccountConfirmAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You can also delete your account on the web`
+  String get deleteAccountWebLink {
+    return Intl.message(
+      'You can also delete your account on the web',
+      name: 'deleteAccountWebLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account has been deleted`
+  String get deleteAccountDone {
+    return Intl.message(
+      'Your account has been deleted',
+      name: 'deleteAccountDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect password. Please try again.`
+  String get deleteAccountWrongPassword {
+    return Intl.message(
+      'Incorrect password. Please try again.',
+      name: 'deleteAccountWrongPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your session has expired. Please sign in again.`
+  String get deleteAccountSessionExpired {
+    return Intl.message(
+      'Your session has expired. Please sign in again.',
+      name: 'deleteAccountSessionExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account couldn't be deleted. Please try again.`
+  String get deleteAccountFailed {
+    return Intl.message(
+      'Your account couldn\'t be deleted. Please try again.',
+      name: 'deleteAccountFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The Ultimate {city} Companion`
+  String splashTagline(String city) {
+    return Intl.message(
+      'The Ultimate $city Companion',
+      name: 'splashTagline',
+      desc: 'Splash: tagline under the app name',
+      args: [city],
+    );
+  }
+
+  /// `Begin your {city} journey`
+  String splashBegin(String city) {
+    return Intl.message(
+      'Begin your $city journey',
+      name: 'splashBegin',
+      desc: 'Splash: main button',
+      args: [city],
+    );
+  }
+
+  /// `Skip`
+  String get onboardingSkip {
+    return Intl.message(
+      'Skip',
+      name: 'onboardingSkip',
+      desc: 'Onboarding: skip to the app',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get onboardingNext {
+    return Intl.message(
+      'Next',
+      name: 'onboardingNext',
+      desc: 'Onboarding: next slide',
+      args: [],
+    );
+  }
+
+  /// `Get started`
+  String get onboardingGetStarted {
+    return Intl.message(
+      'Get started',
+      name: 'onboardingGetStarted',
+      desc: 'Onboarding: last slide button',
+      args: [],
+    );
+  }
+
+  /// `Slide {index} of {total}`
+  String onboardingSlideOf(int index, int total) {
+    return Intl.message(
+      'Slide $index of $total',
+      name: 'onboardingSlideOf',
+      desc: 'Onboarding: badge and dot label',
+      args: [index, total],
+    );
+  }
+
+  /// `Discover {city} like a local`
+  String onboardingSlide1Title(String city) {
+    return Intl.message(
+      'Discover $city like a local',
+      name: 'onboardingSlide1Title',
+      desc: 'Onboarding slide 1 (city short name)',
+      args: [city],
+    );
+  }
+
+  /// `Curated heritage lanes, late-night Jalan Alor eats, urban spas, and weekend events across {city}.`
+  String onboardingSlide1Body(String city) {
+    return Intl.message(
+      'Curated heritage lanes, late-night Jalan Alor eats, urban spas, and weekend events across $city.',
+      name: 'onboardingSlide1Body',
+      desc: 'Onboarding slide 1 (full city name)',
+      args: [city],
+    );
+  }
+
+  /// `Plan your days in {city}`
+  String onboardingSlide2Title(String city) {
+    return Intl.message(
+      'Plan your days in $city',
+      name: 'onboardingSlide2Title',
+      desc: 'Onboarding slide 2 (city short name)',
+      args: [city],
+    );
+  }
+
+  /// `Find places in Explore, check the details, and add them to My Trip, day by day, with times and reminders.`
+  String get onboardingSlide2Body {
+    return Intl.message(
+      'Find places in Explore, check the details, and add them to My Trip, day by day, with times and reminders.',
+      name: 'onboardingSlide2Body',
+      desc:
+          'Onboarding slide 2: Explore, Place detail, My Trip. Only features that exist.',
+      args: [],
+    );
+  }
+
+  /// `Read the guide, ask Travel Buddy`
+  String get onboardingSlide3Title {
+    return Intl.message(
+      'Read the guide, ask Travel Buddy',
+      name: 'onboardingSlide3Title',
+      desc:
+          'Onboarding slide 3: E-Books and Travel Buddy (product name, not translated)',
+      args: [],
+    );
+  }
+
+  /// `Read the {appName} e-books in the app, and ask Travel Buddy, our AI assistant, for quick travel tips.`
+  String onboardingSlide3Body(String appName) {
+    return Intl.message(
+      'Read the $appName e-books in the app, and ask Travel Buddy, our AI assistant, for quick travel tips.',
+      name: 'onboardingSlide3Body',
+      desc: 'Onboarding slide 3',
+      args: [appName],
+    );
+  }
+
+  /// `Coming soon`
+  String get profileComingSoon {
+    return Intl.message(
+      'Coming soon',
+      name: 'profileComingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log out`
+  String get profileLogout {
+    return Intl.message('Log out', name: 'profileLogout', desc: '', args: []);
+  }
+
+  /// `Log out?`
+  String get profileLogoutTitle {
+    return Intl.message(
+      'Log out?',
+      name: 'profileLogoutTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your saved places and trip stay on this device.`
+  String get profileLogoutBody {
+    return Intl.message(
+      'Your saved places and trip stay on this device.',
+      name: 'profileLogoutBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit profile`
+  String get profileEdit {
+    return Intl.message(
+      'Edit profile',
+      name: 'profileEdit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your age group, country and interests`
+  String get profileCompleteHint {
+    return Intl.message(
+      'Add your age group, country and interests',
+      name: 'profileCompleteHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile updated`
+  String get profileUpdated {
+    return Intl.message(
+      'Profile updated',
+      name: 'profileUpdated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Display name`
+  String get profileDisplayName {
+    return Intl.message(
+      'Display name',
+      name: 'profileDisplayName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a display name`
+  String get profileDisplayNameRequired {
+    return Intl.message(
+      'Please enter a display name',
+      name: 'profileDisplayNameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Age group`
+  String get profileAgeGroup {
+    return Intl.message(
+      'Age group',
+      name: 'profileAgeGroup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please choose your age group`
+  String get profileAgeRequired {
+    return Intl.message(
+      'Please choose your age group',
+      name: 'profileAgeRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Below 18`
+  String get profileAgeBelow18 {
+    return Intl.message(
+      'Below 18',
+      name: 'profileAgeBelow18',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Country`
+  String get profileCountry {
+    return Intl.message('Country', name: 'profileCountry', desc: '', args: []);
+  }
+
+  /// `Please select your country`
+  String get profileCountryRequired {
+    return Intl.message(
+      'Please select your country',
+      name: 'profileCountryRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search countries`
+  String get profileSearchCountry {
+    return Intl.message(
+      'Search countries',
+      name: 'profileSearchCountry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No countries found`
+  String get profileNoCountry {
+    return Intl.message(
+      'No countries found',
+      name: 'profileNoCountry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `State (optional)`
+  String get profileState {
+    return Intl.message(
+      'State (optional)',
+      name: 'profileState',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not specified`
+  String get profileStateNone {
+    return Intl.message(
+      'Not specified',
+      name: 'profileStateNone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Interests`
+  String get profileInterests {
+    return Intl.message(
+      'Interests',
+      name: 'profileInterests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick as many as you like`
+  String get profileInterestsHint {
+    return Intl.message(
+      'Pick as many as you like',
+      name: 'profileInterestsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Food`
+  String get profileInterestFood {
+    return Intl.message(
+      'Food',
+      name: 'profileInterestFood',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shopping`
+  String get profileInterestShopping {
+    return Intl.message(
+      'Shopping',
+      name: 'profileInterestShopping',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attractions`
+  String get profileInterestAttractions {
+    return Intl.message(
+      'Attractions',
+      name: 'profileInterestAttractions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Events`
+  String get profileInterestEvents {
+    return Intl.message(
+      'Events',
+      name: 'profileInterestEvents',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nature`
+  String get profileInterestNature {
+    return Intl.message(
+      'Nature',
+      name: 'profileInterestNature',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Culture`
+  String get profileInterestCulture {
+    return Intl.message(
+      'Culture',
+      name: 'profileInterestCulture',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nightlife`
+  String get profileInterestNightlife {
+    return Intl.message(
+      'Nightlife',
+      name: 'profileInterestNightlife',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send me monthly KL updates`
+  String get profileNewsletter {
+    return Intl.message(
+      'Send me monthly KL updates',
+      name: 'profileNewsletter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{points} pts · {stamps} Stamps`
+  String profilePointsStamps(int points, int stamps) {
+    return Intl.message(
+      '$points pts · $stamps Stamps',
+      name: 'profilePointsStamps',
+      desc: '',
+      args: [points, stamps],
+    );
+  }
+
+  /// `Saved places ({count})`
+  String profileSavedPlaces(int count) {
+    return Intl.message(
+      'Saved places ($count)',
+      name: 'profileSavedPlaces',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Dark mode`
+  String get profileDarkMode {
+    return Intl.message(
+      'Dark mode',
+      name: 'profileDarkMode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free membership`
+  String get authFreeMembership {
+    return Intl.message(
+      'Free membership',
+      name: 'authFreeMembership',
+      desc: 'Sign In: badge on the hero',
+      args: [],
+    );
+  }
+
+  /// `Sign in to {appName}`
+  String authSignInTitle(String appName) {
+    return Intl.message(
+      'Sign in to $appName',
+      name: 'authSignInTitle',
+      desc: 'Sign In: hero title',
+      args: [appName],
+    );
+  }
+
+  /// `Free for everyone visiting {city}`
+  String authSignInSubtitle(String city) {
+    return Intl.message(
+      'Free for everyone visiting $city',
+      name: 'authSignInSubtitle',
+      desc: 'Sign In: hero subtitle',
+      args: [city],
+    );
+  }
+
+  /// `Collect landmark stamps`
+  String get authBenefitStampsTitle {
+    return Intl.message(
+      'Collect landmark stamps',
+      name: 'authBenefitStampsTitle',
+      desc: 'Member benefit title',
+      args: [],
+    );
+  }
+
+  /// `Check in at {city} landmarks to fill your Passport.`
+  String authBenefitStampsBody(String city) {
+    return Intl.message(
+      'Check in at $city landmarks to fill your Passport.',
+      name: 'authBenefitStampsBody',
+      desc: 'Member benefit text',
+      args: [city],
+    );
+  }
+
+  /// `Daily {city} quiz`
+  String authBenefitQuizTitle(String city) {
+    return Intl.message(
+      'Daily $city quiz',
+      name: 'authBenefitQuizTitle',
+      desc: 'Member benefit title',
+      args: [city],
+    );
+  }
+
+  /// `Test what you know about {city} every day.`
+  String authBenefitQuizBody(String city) {
+    return Intl.message(
+      'Test what you know about $city every day.',
+      name: 'authBenefitQuizBody',
+      desc: 'Member benefit text',
+      args: [city],
+    );
+  }
+
+  /// `Monthly {city} updates`
+  String authBenefitNewsTitle(String city) {
+    return Intl.message(
+      'Monthly $city updates',
+      name: 'authBenefitNewsTitle',
+      desc: 'Member benefit title',
+      args: [city],
+    );
+  }
+
+  /// `New places and events by email, only if you opt in.`
+  String get authBenefitNewsBody {
+    return Intl.message(
+      'New places and events by email, only if you opt in.',
+      name: 'authBenefitNewsBody',
+      desc: 'Member benefit text',
+      args: [],
+    );
+  }
+
+  /// `Sign in with Apple`
+  String get authSignInWithApple {
+    return Intl.message(
+      'Sign in with Apple',
+      name: 'authSignInWithApple',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Continue with email`
+  String get authContinueWithEmail {
+    return Intl.message(
+      'Continue with email',
+      name: 'authContinueWithEmail',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Explore as guest`
+  String get authExploreAsGuest {
+    return Intl.message(
+      'Explore as guest',
+      name: 'authExploreAsGuest',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `By continuing, you agree to {company}'s {terms} and {privacy}.`
+  String authLegal(String company, String terms, String privacy) {
+    return Intl.message(
+      'By continuing, you agree to $company\'s $terms and $privacy.',
+      name: 'authLegal',
+      desc: 'Legal line; {terms} and {privacy} become links',
+      args: [company, terms, privacy],
+    );
+  }
+
+  /// `Terms of Use`
+  String get authTermsOfUse {
+    return Intl.message(
+      'Terms of Use',
+      name: 'authTermsOfUse',
+      desc: 'Legal link',
+      args: [],
+    );
+  }
+
+  /// `Privacy Policy`
+  String get authPrivacyPolicy {
+    return Intl.message(
+      'Privacy Policy',
+      name: 'authPrivacyPolicy',
+      desc: 'Legal link',
+      args: [],
+    );
+  }
+
+  /// `Back`
+  String get authBack {
+    return Intl.message(
+      'Back',
+      name: 'authBack',
+      desc: 'Back button label',
+      args: [],
+    );
+  }
+
+  /// `Create your free account`
+  String get authCreateTitle {
+    return Intl.message(
+      'Create your free account',
+      name: 'authCreateTitle',
+      desc: 'Create account: title',
+      args: [],
+    );
+  }
+
+  /// `Save your profile and be ready for Passport stamps and the daily quiz when they launch.`
+  String get authCreateSubtitle {
+    return Intl.message(
+      'Save your profile and be ready for Passport stamps and the daily quiz when they launch.',
+      name: 'authCreateSubtitle',
+      desc: 'Create account: subtitle',
+      args: [],
+    );
+  }
+
+  /// `Full name`
+  String get authFullName {
+    return Intl.message(
+      'Full name',
+      name: 'authFullName',
+      desc: 'Field label',
+      args: [],
+    );
+  }
+
+  /// `Your name`
+  String get authFullNameHint {
+    return Intl.message(
+      'Your name',
+      name: 'authFullNameHint',
+      desc: 'Field hint',
+      args: [],
+    );
+  }
+
+  /// `Email`
+  String get authEmail {
+    return Intl.message(
+      'Email',
+      name: 'authEmail',
+      desc: 'Field label',
+      args: [],
+    );
+  }
+
+  /// `Password`
+  String get authPassword {
+    return Intl.message(
+      'Password',
+      name: 'authPassword',
+      desc: 'Field label',
+      args: [],
+    );
+  }
+
+  /// `Create a password`
+  String get authCreatePasswordHint {
+    return Intl.message(
+      'Create a password',
+      name: 'authCreatePasswordHint',
+      desc: 'Field hint',
+      args: [],
+    );
+  }
+
+  /// `Enter your password`
+  String get authPasswordHint {
+    return Intl.message(
+      'Enter your password',
+      name: 'authPasswordHint',
+      desc: 'Field hint',
+      args: [],
+    );
+  }
+
+  /// `At least 8 characters`
+  String get authPasswordRule {
+    return Intl.message(
+      'At least 8 characters',
+      name: 'authPasswordRule',
+      desc: 'Password helper text',
+      args: [],
+    );
+  }
+
+  /// `Show password`
+  String get authShowPassword {
+    return Intl.message(
+      'Show password',
+      name: 'authShowPassword',
+      desc: 'Icon button',
+      args: [],
+    );
+  }
+
+  /// `Hide password`
+  String get authHidePassword {
+    return Intl.message(
+      'Hide password',
+      name: 'authHidePassword',
+      desc: 'Icon button',
+      args: [],
+    );
+  }
+
+  /// `Create account`
+  String get authCreateAccount {
+    return Intl.message(
+      'Create account',
+      name: 'authCreateAccount',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Creating account…`
+  String get authCreatingAccount {
+    return Intl.message(
+      'Creating account…',
+      name: 'authCreatingAccount',
+      desc: 'Button while loading',
+      args: [],
+    );
+  }
+
+  /// `or`
+  String get authOr {
+    return Intl.message('or', name: 'authOr', desc: 'Divider', args: []);
+  }
+
+  /// `Already have an account? Sign in`
+  String get authHaveAccount {
+    return Intl.message(
+      'Already have an account? Sign in',
+      name: 'authHaveAccount',
+      desc: 'Link to email sign-in',
+      args: [],
+    );
+  }
+
+  /// `This email is already registered.`
+  String get authEmailTaken {
+    return Intl.message(
+      'This email is already registered.',
+      name: 'authEmailTaken',
+      desc: 'Error banner (HTTP 409)',
+      args: [],
+    );
+  }
+
+  /// `Sign in`
+  String get authSignIn {
+    return Intl.message(
+      'Sign in',
+      name: 'authSignIn',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Signing in…`
+  String get authSigningIn {
+    return Intl.message(
+      'Signing in…',
+      name: 'authSigningIn',
+      desc: 'Button while loading',
+      args: [],
+    );
+  }
+
+  /// `Please enter your name.`
+  String get authNameRequired {
+    return Intl.message(
+      'Please enter your name.',
+      name: 'authNameRequired',
+      desc: 'Validation',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid email address.`
+  String get authEmailInvalid {
+    return Intl.message(
+      'Enter a valid email address.',
+      name: 'authEmailInvalid',
+      desc: 'Validation',
+      args: [],
+    );
+  }
+
+  /// `Use at least 8 characters.`
+  String get authPasswordTooShort {
+    return Intl.message(
+      'Use at least 8 characters.',
+      name: 'authPasswordTooShort',
+      desc: 'Validation',
+      args: [],
+    );
+  }
+
+  /// `This password is too long.`
+  String get authPasswordTooLong {
+    return Intl.message(
+      'This password is too long.',
+      name: 'authPasswordTooLong',
+      desc: 'Validation',
+      args: [],
+    );
+  }
+
+  /// `Enter your password.`
+  String get authPasswordRequired {
+    return Intl.message(
+      'Enter your password.',
+      name: 'authPasswordRequired',
+      desc: 'Validation',
+      args: [],
+    );
+  }
+
+  /// `No internet connection. Please try again.`
+  String get authOffline {
+    return Intl.message(
+      'No internet connection. Please try again.',
+      name: 'authOffline',
+      desc: 'Error',
+      args: [],
+    );
+  }
+
+  /// `Welcome back`
+  String get authWelcomeBackTitle {
+    return Intl.message(
+      'Welcome back',
+      name: 'authWelcomeBackTitle',
+      desc: 'Email sign-in: title',
+      args: [],
+    );
+  }
+
+  /// `Sign in with the email and password you signed up with.`
+  String get authWelcomeBackSubtitle {
+    return Intl.message(
+      'Sign in with the email and password you signed up with.',
+      name: 'authWelcomeBackSubtitle',
+      desc: 'Email sign-in: subtitle',
+      args: [],
+    );
+  }
+
+  /// `Forgot password?`
+  String get authForgotPassword {
+    return Intl.message(
+      'Forgot password?',
+      name: 'authForgotPassword',
+      desc: 'Link',
+      args: [],
+    );
+  }
+
+  /// `Incorrect email or password.`
+  String get authWrongCredentials {
+    return Intl.message(
+      'Incorrect email or password.',
+      name: 'authWrongCredentials',
+      desc: 'Error banner (HTTP 401)',
+      args: [],
+    );
+  }
+
+  /// `This account uses Google sign-in.`
+  String get authUsesGoogle {
+    return Intl.message(
+      'This account uses Google sign-in.',
+      name: 'authUsesGoogle',
+      desc: 'Error banner: Google-only account',
+      args: [],
+    );
+  }
+
+  /// `New here? Create an account`
+  String get authNewHere {
+    return Intl.message(
+      'New here? Create an account',
+      name: 'authNewHere',
+      desc: 'Link to create account',
+      args: [],
+    );
+  }
+
+  /// `Reset your password`
+  String get authResetTitle {
+    return Intl.message(
+      'Reset your password',
+      name: 'authResetTitle',
+      desc: 'Forgot password: title',
+      args: [],
+    );
+  }
+
+  /// `Enter the email you signed up with and we'll send you a reset link.`
+  String get authResetSubtitle {
+    return Intl.message(
+      'Enter the email you signed up with and we\'ll send you a reset link.',
+      name: 'authResetSubtitle',
+      desc: 'Forgot password: subtitle',
+      args: [],
+    );
+  }
+
+  /// `Send reset link`
+  String get authSendResetLink {
+    return Intl.message(
+      'Send reset link',
+      name: 'authSendResetLink',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Sending…`
+  String get authSending {
+    return Intl.message(
+      'Sending…',
+      name: 'authSending',
+      desc: 'Button while loading',
+      args: [],
+    );
+  }
+
+  /// `Check your inbox`
+  String get authCheckInbox {
+    return Intl.message(
+      'Check your inbox',
+      name: 'authCheckInbox',
+      desc: 'Forgot password: success title',
+      args: [],
+    );
+  }
+
+  /// `If an account exists for {email}, we've sent a reset link. Check your inbox and spam folder.`
+  String authResetSentTo(String email) {
+    return Intl.message(
+      'If an account exists for $email, we\'ve sent a reset link. Check your inbox and spam folder.',
+      name: 'authResetSentTo',
+      desc:
+          'Forgot password: success text. Must not say whether the account exists or that an email was definitely sent',
+      args: [email],
+    );
+  }
+
+  /// `Create an account`
+  String get authResetCreateAccount {
+    return Intl.message(
+      'Create an account',
+      name: 'authResetCreateAccount',
+      desc: 'Forgot password success: link to the Create account screen',
+      args: [],
+    );
+  }
+
+  /// `Back to sign in`
+  String get authBackToSignIn {
+    return Intl.message(
+      'Back to sign in',
+      name: 'authBackToSignIn',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Resend link`
+  String get authResendLink {
+    return Intl.message(
+      'Resend link',
+      name: 'authResendLink',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Resend link in {time}`
+  String authResendLinkIn(String time) {
+    return Intl.message(
+      'Resend link in $time',
+      name: 'authResendLinkIn',
+      desc: 'Disabled button with countdown, e.g. 1:45',
+      args: [time],
+    );
+  }
+
+  /// `We sent the link again.`
+  String get authLinkResent {
+    return Intl.message(
+      'We sent the link again.',
+      name: 'authLinkResent',
+      desc: 'Snackbar',
+      args: [],
+    );
+  }
+
+  /// `{greeting}, {name}!`
+  String authWelcomeGreeting(String greeting, String name) {
+    return Intl.message(
+      '$greeting, $name!',
+      name: 'authWelcomeGreeting',
+      desc: 'Welcome title, e.g. Selamat Datang, Aisyah!',
+      args: [greeting, name],
+    );
+  }
+
+  /// `{greeting}!`
+  String authWelcomeGreetingNoName(String greeting) {
+    return Intl.message(
+      '$greeting!',
+      name: 'authWelcomeGreetingNoName',
+      desc: 'Welcome title without a name',
+      args: [greeting],
+    );
+  }
+
+  /// `Your account is ready. Start exploring {city}.`
+  String authWelcomeBody(String city) {
+    return Intl.message(
+      'Your account is ready. Start exploring $city.',
+      name: 'authWelcomeBody',
+      desc: 'Welcome text',
+      args: [city],
+    );
+  }
+
+  /// `Coming soon for members`
+  String get authComingForMembers {
+    return Intl.message(
+      'Coming soon for members',
+      name: 'authComingForMembers',
+      desc: 'Welcome: heading of the coming-soon list',
+      args: [],
+    );
+  }
+
+  /// `{city} PASSPORT`
+  String authStampPassport(String city) {
+    return Intl.message(
+      '$city PASSPORT',
+      name: 'authStampPassport',
+      desc: 'Welcome stamp ring text',
+      args: [city],
+    );
+  }
+
+  /// `WELCOME`
+  String get authStampWelcome {
+    return Intl.message(
+      'WELCOME',
+      name: 'authStampWelcome',
+      desc: 'Welcome stamp centre text',
+      args: [],
+    );
+  }
+
+  /// `MEMBER`
+  String get authStampMember {
+    return Intl.message(
+      'MEMBER',
+      name: 'authStampMember',
+      desc: 'Welcome stamp bottom text',
+      args: [],
+    );
+  }
+
+  /// `Start exploring`
+  String get authStartExploring {
+    return Intl.message(
+      'Start exploring',
+      name: 'authStartExploring',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Please verify your email — check your inbox.`
+  String get authVerifyBanner {
+    return Intl.message(
+      'Please verify your email — check your inbox.',
+      name: 'authVerifyBanner',
+      desc: 'Home banner for unverified email accounts',
+      args: [],
+    );
+  }
+
+  /// `Resend`
+  String get authResend {
+    return Intl.message('Resend', name: 'authResend', desc: 'Button', args: []);
+  }
+
+  /// `Verification email sent. Check your inbox.`
+  String get authVerifySent {
+    return Intl.message(
+      'Verification email sent. Check your inbox.',
+      name: 'authVerifySent',
+      desc: 'Snackbar',
+      args: [],
+    );
+  }
+
+  /// `Email verified ✓`
+  String get authEmailVerified {
+    return Intl.message(
+      'Email verified ✓',
+      name: 'authEmailVerified',
+      desc: 'Snackbar',
+      args: [],
+    );
+  }
+
+  /// `Verify your email`
+  String get authVerifyTitle {
+    return Intl.message(
+      'Verify your email',
+      name: 'authVerifyTitle',
+      desc: 'Verify email screen: title',
+      args: [],
+    );
+  }
+
+  /// `We sent a link to {email}. Tap it to confirm your account.`
+  String authVerifyBody(String email) {
+    return Intl.message(
+      'We sent a link to $email. Tap it to confirm your account.',
+      name: 'authVerifyBody',
+      desc: 'Verify email screen: text',
+      args: [email],
+    );
+  }
+
+  /// `Open email app`
+  String get authOpenEmailApp {
+    return Intl.message(
+      'Open email app',
+      name: 'authOpenEmailApp',
+      desc: 'Button: opens the device\'s email app',
+      args: [],
+    );
+  }
+
+  /// `I've verified`
+  String get authIveVerified {
+    return Intl.message(
+      'I\'ve verified',
+      name: 'authIveVerified',
+      desc: 'Button: asks the server whether the email is verified',
+      args: [],
+    );
+  }
+
+  /// `Checking…`
+  String get authChecking {
+    return Intl.message(
+      'Checking…',
+      name: 'authChecking',
+      desc: 'Button label while checking',
+      args: [],
+    );
+  }
+
+  /// `Not verified yet — check your inbox and spam folder.`
+  String get authNotVerifiedYet {
+    return Intl.message(
+      'Not verified yet — check your inbox and spam folder.',
+      name: 'authNotVerifiedYet',
+      desc: 'Message when the email is not verified yet',
+      args: [],
+    );
+  }
+
+  /// `Resend email`
+  String get authResendEmail {
+    return Intl.message(
+      'Resend email',
+      name: 'authResendEmail',
+      desc: 'Button: sends the verification email again',
+      args: [],
+    );
+  }
+
+  /// `Resend email in {time}`
+  String authResendEmailIn(String time) {
+    return Intl.message(
+      'Resend email in $time',
+      name: 'authResendEmailIn',
+      desc: 'Disabled button with countdown, e.g. 1:45',
+      args: [time],
+    );
+  }
+
+  /// `Skip for now`
+  String get authSkipForNow {
+    return Intl.message(
+      'Skip for now',
+      name: 'authSkipForNow',
+      desc: 'Link: leaves the verify screen for Home',
+      args: [],
+    );
+  }
+
+  /// `Dismiss`
+  String get authDismiss {
+    return Intl.message(
+      'Dismiss',
+      name: 'authDismiss',
+      desc: 'Icon button',
+      args: [],
+    );
+  }
+
+  /// `Sign in or join free`
+  String get authSignInOrJoin {
+    return Intl.message(
+      'Sign in or join free',
+      name: 'authSignInOrJoin',
+      desc: 'Guest cards: opens Sign In',
+      args: [],
+    );
+  }
+
+  /// `Read every e-book for free`
+  String get guestEbooksFreeTitle {
+    return Intl.message(
+      'Read every e-book for free',
+      name: 'guestEbooksFreeTitle',
+      desc: 'Guest Home e-book card title (e-books are free for everyone)',
+      args: [],
+    );
+  }
+
+  /// `Read e-books`
+  String get guestReadEbooks {
+    return Intl.message(
+      'Read e-books',
+      name: 'guestReadEbooks',
+      desc: 'Guest Home e-book card button',
+      args: [],
+    );
+  }
+
+  /// `This week in {city}`
+  String eventsThisWeekTitle(String city) {
+    return Intl.message(
+      'This week in $city',
+      name: 'eventsThisWeekTitle',
+      desc: 'Home: heading of the weekly free events row',
+      args: [city],
+    );
+  }
+
+  /// `Free events this week`
+  String get eventsAllTitle {
+    return Intl.message(
+      'Free events this week',
+      name: 'eventsAllTitle',
+      desc: 'All events page title',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get eventsToday {
+    return Intl.message(
+      'Today',
+      name: 'eventsToday',
+      desc: 'Event day label: today',
+      args: [],
+    );
+  }
+
+  /// `Tomorrow`
+  String get eventsTomorrow {
+    return Intl.message(
+      'Tomorrow',
+      name: 'eventsTomorrow',
+      desc: 'Event day label: tomorrow',
+      args: [],
+    );
+  }
+
+  /// `All day`
+  String get eventsAllDay {
+    return Intl.message(
+      'All day',
+      name: 'eventsAllDay',
+      desc: 'Event time chip when the event has no time',
+      args: [],
+    );
+  }
+
+  /// `Free entry`
+  String get eventsFreeEntry {
+    return Intl.message(
+      'Free entry',
+      name: 'eventsFreeEntry',
+      desc: 'Badge on free events',
+      args: [],
+    );
+  }
+
+  /// `New free events every Thursday`
+  String get eventsEmpty {
+    return Intl.message(
+      'New free events every Thursday',
+      name: 'eventsEmpty',
+      desc: 'Empty state of the events row and list',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load events. Check your connection and try again.`
+  String get eventsLoadFailed {
+    return Intl.message(
+      'Couldn\'t load events. Check your connection and try again.',
+      name: 'eventsLoadFailed',
+      desc: 'Events list error with nothing saved',
+      args: [],
+    );
+  }
+
+  /// `Try again`
+  String get eventsRetry {
+    return Intl.message(
+      'Try again',
+      name: 'eventsRetry',
+      desc: 'Retry button on the events list',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{1 free event this week} other{{count} free events this week}}`
+  String eventsGuestCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 free event this week',
+      other: '$count free events this week',
+      name: 'eventsGuestCount',
+      desc: 'Guest Home locked events card title with the number of events',
+      args: [count],
+    );
+  }
+
+  /// `Sign in free to see dates, venues and details.`
+  String get eventsGuestCountBody {
+    return Intl.message(
+      'Sign in free to see dates, venues and details.',
+      name: 'eventsGuestCountBody',
+      desc: 'Guest Home locked events card text (with a count)',
+      args: [],
+    );
+  }
+
+  /// `Free events in {city} every week.`
+  String eventsGuestNoCount(String city) {
+    return Intl.message(
+      'Free events in $city every week.',
+      name: 'eventsGuestNoCount',
+      desc:
+          'Guest Home locked events card title when the count is unknown or zero',
+      args: [city],
+    );
+  }
+
+  /// `Sign in free to unlock them.`
+  String get eventsGuestNoCountBody {
+    return Intl.message(
+      'Sign in free to unlock them.',
+      name: 'eventsGuestNoCountBody',
+      desc: 'Guest Home locked events card text (no count)',
+      args: [],
+    );
+  }
+
+  /// `Free events are for members`
+  String get eventsMembersOnly {
+    return Intl.message(
+      'Free events are for members',
+      name: 'eventsMembersOnly',
+      desc: 'All events page shown to a guest: title',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get eventsShare {
+    return Intl.message(
+      'Share',
+      name: 'eventsShare',
+      desc: 'Event detail share button',
+      args: [],
+    );
+  }
+
+  /// `About this event`
+  String get eventsAbout {
+    return Intl.message(
+      'About this event',
+      name: 'eventsAbout',
+      desc: 'Event detail description heading',
+      args: [],
+    );
+  }
+
+  /// `Get alerts when new free events are posted?`
+  String get eventsAlertsTitle {
+    return Intl.message(
+      'Get alerts when new free events are posted?',
+      name: 'eventsAlertsTitle',
+      desc: 'Notification permission question on the events list',
+      args: [],
+    );
+  }
+
+  /// `We'll send you one notification a week when new free events are up. You can turn it off in Settings.`
+  String get eventsAlertsBody {
+    return Intl.message(
+      'We\'ll send you one notification a week when new free events are up. You can turn it off in Settings.',
+      name: 'eventsAlertsBody',
+      desc: 'Notification permission question text',
+      args: [],
+    );
+  }
+
+  /// `Allow`
+  String get eventsAlertsAllow {
+    return Intl.message(
+      'Allow',
+      name: 'eventsAlertsAllow',
+      desc: 'Notification permission question: accept',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get eventsAlertsNotNow {
+    return Intl.message(
+      'Not now',
+      name: 'eventsAlertsNotNow',
+      desc: 'Notification permission question: decline',
+      args: [],
+    );
+  }
+
+  /// `Free events`
+  String get eventsNotificationChannel {
+    return Intl.message(
+      'Free events',
+      name: 'eventsNotificationChannel',
+      desc: 'Android notification channel name for weekly event alerts',
+      args: [],
+    );
+  }
+
+  /// `Tonight`
+  String get eventsTonight {
+    return Intl.message(
+      'Tonight',
+      name: 'eventsTonight',
+      desc: 'Event time chip: today, evening (shown in capitals)',
+      args: [],
+    );
+  }
+
+  /// `Free`
+  String get eventsFree {
+    return Intl.message(
+      'Free',
+      name: 'eventsFree',
+      desc: 'Short free-entry label on Home event cards',
+      args: [],
+    );
+  }
+
+  /// `Poster: {credit}`
+  String eventsPosterCredit(String credit) {
+    return Intl.message(
+      'Poster: $credit',
+      name: 'eventsPosterCredit',
+      desc: 'Credit line under an event poster',
+      args: [credit],
+    );
+  }
+
+  /// `Poster for {title}`
+  String eventsPosterOf(String title) {
+    return Intl.message(
+      'Poster for $title',
+      name: 'eventsPosterOf',
+      desc: 'Screen reader label of an event poster',
+      args: [title],
+    );
+  }
+
+  /// `Open poster full screen`
+  String get eventsOpenPoster {
+    return Intl.message(
+      'Open poster full screen',
+      name: 'eventsOpenPoster',
+      desc: 'Screen reader hint: tap the poster to view it full screen',
+      args: [],
+    );
+  }
+
+  /// `Close`
+  String get eventsClosePoster {
+    return Intl.message(
+      'Close',
+      name: 'eventsClosePoster',
+      desc: 'Close button of the full-screen poster viewer',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -1,18 +1,28 @@
 import 'package:kltheguide/data/repositories/app_settings_repository.dart';
 import 'package:kltheguide/data/repositories/auth_repository.dart';
 import 'package:kltheguide/data/repositories/blog_repository.dart';
+import 'package:kltheguide/data/repositories/bookmark_repository.dart';
 import 'package:kltheguide/data/repositories/content_repository.dart';
 import 'package:kltheguide/data/repositories/currency_repository.dart';
+import 'package:kltheguide/data/repositories/device_settings_repository.dart';
+import 'package:kltheguide/data/repositories/ebook_file_repository.dart';
 import 'package:kltheguide/data/repositories/ebook_repository.dart';
 import 'package:kltheguide/data/repositories/event_repository.dart';
+import 'package:kltheguide/data/repositories/explore_repository.dart';
 import 'package:kltheguide/data/repositories/home_repository.dart';
 import 'package:kltheguide/data/repositories/order_repository.dart';
 import 'package:kltheguide/data/repositories/place_repository.dart';
+import 'package:kltheguide/data/repositories/push_repository.dart';
 import 'package:kltheguide/data/repositories/travel_buddy_repository.dart';
+import 'package:kltheguide/data/repositories/trip_repository.dart';
 import 'package:kltheguide/data/repositories/voucher_repository.dart';
 import 'package:kltheguide/data/repositories/weather_repository.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/data/services/api_client.dart';
+import 'package:kltheguide/data/services/ebook_file_store.dart';
+import 'package:kltheguide/data/services/mail_app_service.dart';
+import 'package:kltheguide/data/services/push_messaging_service.dart';
+import 'package:kltheguide/data/services/reminder_scheduler.dart';
 import 'package:kltheguide/data/services/response_cache.dart';
 import 'package:kltheguide/data/services/token_storage.dart';
 import 'package:provider/provider.dart';
@@ -40,6 +50,7 @@ List<SingleChildWidget> buildDataProviders({
         dispose: (_, cache) => cache.dispose(),
       ),
       Provider<TokenStorage>(create: (_) => TokenStorage()),
+      Provider<MailAppService>(create: (_) => const MailAppService()),
       Provider<AuthRepository>(
         create: (context) => AuthRepository(
           apiClient: context.read(),
@@ -98,8 +109,38 @@ List<SingleChildWidget> buildDataProviders({
           cache: context.read(),
         ),
       ),
+      Provider<EbookFileStore>(create: (_) => EbookFileStore()),
+      Provider<EbookFileRepository>(
+        create: (context) => EbookFileRepository(
+          apiClient: context.read(),
+          store: context.read(),
+        ),
+      ),
       Provider<HomeRepository>(
         create: (context) => HomeRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+          content: context.read(),
+        ),
+      ),
+      Provider<BookmarkRepository>(create: (_) => BookmarkRepository()),
+      Provider<TripRepository>(create: (_) => TripRepository()),
+      Provider<ReminderScheduler>(create: (_) => LocalReminderScheduler()),
+      Provider<PushMessagingService>(
+        create: (_) => FcmPushMessagingService(),
+        dispose: (_, service) => (service as FcmPushMessagingService).dispose(),
+      ),
+      Provider<PushRepository>(
+        create: (context) => PushRepository(service: context.read()),
+      ),
+      Provider<DeviceSettingsRepository>(
+        create: (context) => DeviceSettingsRepository(
+          analytics: analytics,
+          push: context.read(),
+        ),
+      ),
+      Provider<ExploreRepository>(
+        create: (context) => ExploreRepository(
           apiClient: context.read(),
           cache: context.read(),
           content: context.read(),

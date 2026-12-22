@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/features/shell/widgets/profile_avatar_button.dart';
-import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import 'package:kltheguide/settings_page.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/widgets/kl_logo.dart';
 
 /// The top bar on the Home, Maps, E-Book and Passport tab roots: the logo
-/// on the left; settings, the more menu and the profile avatar on the
-/// right. Same look as the old main-screen AppBar, plus the avatar from
-/// the design. (Explore keeps its own AppBar, as in its design.)
+/// on the left; the more menu and the profile avatar on the right
+/// (settings are in the profile). Same look as the old main-screen AppBar,
+/// plus the avatar from the design. (Explore keeps its own AppBar, as in
+/// its design.)
 ///
 /// Use [ShellTopBar.sized] for `Scaffold.appBar`.
 class ShellTopBar extends StatelessWidget {
@@ -54,18 +53,6 @@ class ShellTopBar extends StatelessWidget {
           ? KlLogo(height: logo)
           : KlLogo(height: logo, onTap: onLogoTap, tapHint: 'Scroll to top'),
       actions: [
-        IconButton(
-          icon: const Icon(Icons.settings_outlined),
-          color: palette.accent,
-          tooltip: S.of(context).settings,
-          // Outside the tabs, as before: over the bottom bar.
-          onPressed: () => Navigator.of(context, rootNavigator: true).push(
-            MaterialPageRoute(
-              settings: const RouteSettings(name: '/settings'),
-              builder: (_) => const SettingsPage(),
-            ),
-          ),
-        ),
         AppBarMore(iconColor: palette.accent),
         const Padding(
           padding: EdgeInsets.only(left: AppSpacing.xs, right: AppSpacing.page),

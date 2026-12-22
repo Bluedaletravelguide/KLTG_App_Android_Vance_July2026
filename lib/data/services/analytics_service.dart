@@ -42,12 +42,31 @@ class AnalyticsService {
   static const eventCheckIn = 'check_in';
   static const eventBannerImpression = 'banner_impression';
   static const eventBannerClick = 'banner_click';
+  static const eventPlaceView = 'place_view';
+  static const eventPlaceSave = 'place_save';
+  static const eventAddToTrip = 'add_to_trip';
+  static const eventEbookOpen = 'ebook_open';
+  static const eventEbookPreviewLimit = 'ebook_preview_limit';
+  static const eventEbookReaderSignIn = 'ebook_reader_sign_in';
 
   // Custom parameter and user property names.
   static const paramQuizId = 'quiz_id';
   static const paramScore = 'score';
   static const paramPlaceId = 'place_id';
   static const paramBannerName = 'banner_name';
+  static const paramPlaceName = 'place_name';
+  static const paramPlaceCategory = 'place_category';
+  static const paramSaved = 'saved';
+  static const paramTripDay = 'trip_day';
+  static const paramAdded = 'added';
+  static const paramEbookId = 'ebook_id';
+  static const paramEbookTitle = 'ebook_title';
+  static const paramEbookCategory = 'ebook_category';
+  static const paramEbookAccess = 'access';
+  static const paramEbookSource = 'source';
+  static const paramFromCache = 'from_cache';
+  static const paramPage = 'page';
+  static const paramMethod = 'method';
   static const propertySignupSource = 'signup_source';
 
   // ------------------------------------------------------------- Consent
@@ -117,6 +136,117 @@ class AnalyticsService {
 
   Future<void> logBannerClick(String bannerName) =>
       _log(eventBannerClick, {paramBannerName: bannerName});
+
+  // -------------------------------------------------------------- Places
+
+  /// The place detail page was opened. [placeId] is `Place.id`
+  /// (category and title): there is no server id.
+  Future<void> logPlaceView({
+    required String placeId,
+    required String name,
+    required String category,
+  }) =>
+      _log(eventPlaceView, _place(placeId, name, category));
+
+  /// A place was saved ([saved] true) or removed from saved.
+  Future<void> logPlaceSave({
+    required String placeId,
+    required String name,
+    required String category,
+    required bool saved,
+  }) =>
+      _log(eventPlaceSave,
+          {..._place(placeId, name, category), paramSaved: saved ? 1 : 0});
+
+  /// "Add to My Trip" on [day] ("Day 2"); [added] is false when the place
+  /// was already in that day.
+  Future<void> logAddToTrip({
+    required String placeId,
+    required String name,
+    required String category,
+    required String day,
+    required bool added,
+  }) =>
+      _log(eventAddToTrip, {
+        ..._place(placeId, name, category),
+        paramTripDay: day,
+        paramAdded: added ? 1 : 0,
+      });
+
+  // -------------------------------------------------------------- E-Books
+
+  /// A book opened in the reader. [access] is `preview` or `full`;
+  /// [source] is `api` (`appEbookFile`) or `url` (the old content link).
+  Future<void> logEbookOpen({
+    required String ebookId,
+    required String title,
+    required String category,
+    required String access,
+    required String source,
+    required bool fromCache,
+  }) =>
+      _log(eventEbookOpen, {
+        ..._ebook(ebookId, title, category),
+        paramEbookAccess: access,
+        paramEbookSource: source,
+        paramFromCache: fromCache ? 1 : 0,
+      });
+
+  /// A guest reached the last preview page ([page]).
+  Future<void> logEbookPreviewLimit({
+    required String ebookId,
+    required String title,
+    required String category,
+    required int page,
+  }) =>
+      _log(eventEbookPreviewLimit,
+          {..._ebook(ebookId, title, category), paramPage: page});
+
+  /// A guest signed in from the reader's "Keep reading" sheet.
+  Future<void> logEbookReaderSignIn({
+    required String ebookId,
+    required String title,
+    required String category,
+  }) =>
+      _log(eventEbookReaderSignIn, _ebook(ebookId, title, category));
+
+  /// A print copy was added to the basket: Firebase's standard
+  /// `add_to_cart`, in MYR at the lowest (Peninsular) price.
+  Future<void> logAddToBasket({
+    required String ebookId,
+    required String title,
+    required String category,
+    required double price,
+  }) =>
+      _guard(() => _analytics.logAddToCart(
+            currency: 'MYR',
+            value: price,
+            items: [
+              AnalyticsEventItem(
+                itemId: _clip(ebookId),
+                itemName: _clip(title),
+                itemCategory: _clip(category),
+                price: price,
+                quantity: 1,
+              ),
+            ],
+          ));
+
+  static Map<String, Object> _ebook(
+          String ebookId, String title, String category) =>
+      {
+        paramEbookId: ebookId,
+        paramEbookTitle: title,
+        paramEbookCategory: category,
+      };
+
+  static Map<String, Object> _place(
+          String placeId, String name, String category) =>
+      {
+        paramPlaceId: placeId,
+        paramPlaceName: name,
+        paramPlaceCategory: category,
+      };
 
   // ------------------------------------------------------------- Helpers
 

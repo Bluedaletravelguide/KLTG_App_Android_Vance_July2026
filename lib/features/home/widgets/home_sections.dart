@@ -1,208 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
-import 'package:kltheguide/data/models/kl_event.dart';
 import 'package:kltheguide/features/explore/explore_category.dart';
 import 'package:kltheguide/features/home/home_view_model.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
-
-// ------------------------------------------------------- This week in KL
-
-/// Design section 4: this week's events as compact white cards. The API
-/// has dates but no times, so the chip shows the day and date only.
-class HomeEventsSection extends StatelessWidget {
-  const HomeEventsSection({
-    super.key,
-    required this.status,
-    required this.events,
-    required this.onOpen,
-  });
-
-  final SectionStatus status;
-  final List<KlEvent> events;
-  final ValueChanged<KlEvent> onOpen;
-
-  static const double _cardWidth = 256;
-
-  @override
-  Widget build(BuildContext context) {
-    // Nothing loaded and nothing cached: leave the section out.
-    if (status == SectionStatus.failed) return const SizedBox.shrink();
-    final c = context.tokenColors;
-    final text = AppTextStyles.textTheme;
-
-    final Widget body;
-    if (status == SectionStatus.loading) {
-      body = SizedBox(
-        height: 118,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-          itemCount: 2,
-          separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
-          itemBuilder: (_, __) =>
-              const HomeSkeleton(width: _cardWidth, height: 118),
-        ),
-      );
-    } else if (events.isEmpty) {
-      body = Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-        child: Text('No events listed for the next 7 days.',
-            style: text.bodyMedium?.copyWith(color: c.onSurfaceVariant)),
-      );
-    } else {
-      body = SizedBox(
-        height: 132,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(
-              AppSpacing.page, 0, AppSpacing.page, 12),
-          itemCount: events.length,
-          separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
-          itemBuilder: (context, i) => SizedBox(
-            width: _cardWidth,
-            child: _EventCard(event: events[i], onTap: () => onOpen(events[i])),
-          ),
-        ),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // No "See all": the app has no events page yet.
-        const HomeSectionHeader(title: 'This week in KL'),
-        const SizedBox(height: AppSpacing.sm),
-        body,
-      ],
-    );
-  }
-}
-
-class _EventCard extends StatelessWidget {
-  const _EventCard({required this.event, required this.onTap});
-
-  final KlEvent event;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokenColors;
-    final text = AppTextStyles.textTheme;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final date = DateFormat('EEE · d MMM', locale).format(event.date);
-
-    return HomeCard(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          HomeChip(
-            label: date,
-            background: c.primaryContainer,
-            foreground: c.onPrimaryContainer,
-            radius: AppRadius.md,
-          ),
-          const SizedBox(height: 10),
-          Text(event.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: text.titleMedium?.copyWith(color: c.onSurface)),
-          if (event.location.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                Icon(Icons.location_on_outlined,
-                    size: 16, color: c.onSurfaceVariant),
-                const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Text(event.location,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodyMedium
-                          ?.copyWith(color: c.onSurfaceVariant)),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Event details in a bottom sheet (there is no events page yet).
-Future<void> showEventSheet(BuildContext context, KlEvent event) {
-  final c = context.tokenColors;
-  final text = AppTextStyles.textTheme;
-  final locale = Localizations.localeOf(context).toLanguageTag();
-  return showModalBottomSheet<void>(
-    context: context,
-    useRootNavigator: true,
-    isScrollControlled: true,
-    backgroundColor: homeCardColor(c),
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
-    ),
-    builder: (context) => DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.6,
-      maxChildSize: 0.92,
-      builder: (context, scroll) => ListView(
-        controller: scroll,
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        children: [
-          if (event.image.isNotEmpty) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              child: AspectRatio(
-                aspectRatio: 16 / 9,
-                child: CachedNetworkImage(
-                  imageUrl: event.image,
-                  fit: BoxFit.cover,
-                  errorWidget: (_, __, ___) =>
-                      ColoredBox(color: c.surfaceContainerHigh),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-          ],
-          Text(DateFormat.yMMMMEEEEd(locale).format(event.date),
-              style: text.labelLarge?.copyWith(color: c.secondary)),
-          const SizedBox(height: AppSpacing.xs),
-          Text(event.title,
-              style: text.headlineMedium?.copyWith(color: c.onSurface)),
-          if (event.location.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Icon(Icons.location_on_outlined,
-                    size: 18, color: c.onSurfaceVariant),
-                const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Text(event.location,
-                      style: text.bodyMedium
-                          ?.copyWith(color: c.onSurfaceVariant)),
-                ),
-              ],
-            ),
-          ],
-          if (event.content.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.lg),
-            Text(event.content,
-                style: text.bodyLarge?.copyWith(color: c.onSurface)),
-          ],
-        ],
-      ),
-    ),
-  );
-}
 
 // ----------------------------------------------------------- Latest e-book
 
@@ -248,12 +54,15 @@ class HomeLatestEbookCard extends StatelessWidget {
                 child: ebook.image.isEmpty
                     ? ColoredBox(color: c.surfaceContainerHigh)
                     : CachedNetworkImage(
+                        cacheManager: AppImageCache.instance,
                         imageUrl: ebook.image,
                         fit: BoxFit.cover,
+                        memCacheWidth: AppImageCache.coverCacheWidth(context,
+                            width: 80, height: 112),
                         errorWidget: (_, __, ___) => ColoredBox(
                           color: c.surfaceContainerHigh,
-                          child: Icon(Icons.menu_book,
-                              color: c.onSurfaceVariant),
+                          child:
+                              Icon(Icons.menu_book, color: c.onSurfaceVariant),
                         ),
                       ),
               ),
@@ -272,8 +81,8 @@ class HomeLatestEbookCard extends StatelessWidget {
                       style: text.titleMedium?.copyWith(color: c.onSurface)),
                   const SizedBox(height: 6),
                   Text('Free to read in the app',
-                      style: text.bodyMedium
-                          ?.copyWith(color: c.onSurfaceVariant)),
+                      style:
+                          text.bodyMedium?.copyWith(color: c.onSurfaceVariant)),
                   const SizedBox(height: AppSpacing.sm),
                   FilledButton.icon(
                     onPressed: () => onRead(ebook),
@@ -477,8 +286,8 @@ class HomeQuizCard extends StatelessWidget {
             const FilledButton(
               onPressed: null,
               style: ButtonStyle(
-                minimumSize:
-                    WidgetStatePropertyAll(Size.fromHeight(AppSpacing.minTouch)),
+                minimumSize: WidgetStatePropertyAll(
+                    Size.fromHeight(AppSpacing.minTouch)),
                 shape: WidgetStatePropertyAll(StadiumBorder()),
               ),
               child: Text('Coming soon'),
@@ -592,8 +401,11 @@ class _ImageCard extends StatelessWidget {
               ColoredBox(color: c.surfaceContainerHigh),
               if (image.isNotEmpty)
                 CachedNetworkImage(
+                  cacheManager: AppImageCache.instance,
                   imageUrl: image,
                   fit: BoxFit.cover,
+                  memCacheWidth: AppImageCache.coverCacheWidth(context,
+                      width: width, height: height),
                   errorWidget: (_, __, ___) => const SizedBox.shrink(),
                 ),
               const DecoratedBox(
@@ -690,8 +502,13 @@ class HomeInsiderPicksSection extends StatelessWidget {
                       child: pick.image.isEmpty
                           ? ColoredBox(color: c.surfaceContainerHigh)
                           : CachedNetworkImage(
+                              cacheManager: AppImageCache.instance,
                               imageUrl: pick.image,
                               fit: BoxFit.cover,
+                              memCacheWidth: AppImageCache.coverCacheWidth(
+                                  context,
+                                  width: MediaQuery.sizeOf(context).width,
+                                  height: 192),
                               errorWidget: (_, __, ___) =>
                                   ColoredBox(color: c.surfaceContainerHigh),
                             ),
@@ -699,8 +516,7 @@ class HomeInsiderPicksSection extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.all(AppSpacing.lg),
                       child: Text(titleOf(pick),
-                          style:
-                              text.titleLarge?.copyWith(color: c.onSurface)),
+                          style: text.titleLarge?.copyWith(color: c.onSurface)),
                     ),
                   ],
                 ),

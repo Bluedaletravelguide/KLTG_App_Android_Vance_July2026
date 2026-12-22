@@ -1,8 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
-import 'package:kltheguide/features/auth/auth_debug_page.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
@@ -11,7 +9,7 @@ import 'package:kltheguide/main.dart';
 import 'package:kltheguide/services/consent_manager.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/services/preferences_service.dart';
-import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:kltheguide/data/repositories/device_settings_repository.dart';
 import 'package:provider/provider.dart';
 import 'widgets/content_safe_area.dart';
 
@@ -372,13 +370,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   ? null
                   : (value) {
                       setState(() => _pushNotificationsEnabled = value);
-                      PreferencesService.setPushNotificationsEnabled(value);
-                      if (value) {
-                        OneSignal.Notifications.requestPermission(true);
-                        OneSignal.User.pushSubscription.optIn();
-                      } else {
-                        OneSignal.User.pushSubscription.optOut();
-                      }
+                      // Same as the new Settings: saves the choice and
+                      // (un)subscribes the FCM weekly events topic.
+                      context
+                          .read<DeviceSettingsRepository>()
+                          .setPushNotifications(value);
                     },
             ),
           ),
@@ -403,27 +399,6 @@ class _SettingsPageState extends State<SettingsPage> {
               onTap: _openPrivacySettings,
             ),
           ),
-          if (kDebugMode) ...[
-            const SizedBox(height: 24),
-            _sectionLabel('DEBUG', palette),
-            _sectionCard(
-              palette,
-              child: ListTile(
-                leading: Icon(Icons.bug_report_outlined, color: palette.accent),
-                title: Text(
-                  'Auth Debug',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                trailing: Icon(Icons.chevron_right, color: palette.textSecondary),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const AuthDebugPage()),
-                ),
-              ),
-            ),
-          ],
         ],
       )),
     );

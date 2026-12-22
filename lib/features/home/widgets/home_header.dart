@@ -62,7 +62,7 @@ class HomeHeader extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               if (weather != null) ...[
-                _WeatherChip(weather: weather),
+                HomeWeatherChip(weather: weather),
                 const SizedBox(width: AppSpacing.sm),
               ],
               const _NotificationBell(),
@@ -71,15 +71,16 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          _SearchBar(onSearch: onSearch),
+          HomeSearchBar(onSearch: onSearch),
         ],
       ),
     );
   }
 }
 
-class _WeatherChip extends StatelessWidget {
-  const _WeatherChip({required this.weather});
+/// Temperature pill with the weather icon.
+class HomeWeatherChip extends StatelessWidget {
+  const HomeWeatherChip({super.key, required this.weather});
 
   final WeatherInfo weather;
 
@@ -170,16 +171,33 @@ class _NotificationBell extends StatelessWidget {
   }
 }
 
-class _SearchBar extends StatefulWidget {
-  const _SearchBar({required this.onSearch});
+/// Rounded search field with the orange round button. Submitting (keyboard
+/// or button) passes the query on and clears the field.
+class HomeSearchBar extends StatefulWidget {
+  const HomeSearchBar({
+    super.key,
+    required this.onSearch,
+    this.hintText = 'Search Nasi Lemak, Batu Caves, events...',
+    this.fieldLabel,
+    this.buttonIcon = Icons.arrow_forward,
+    this.buttonLabel = 'Search',
+    this.boxShadow = AppShadows.card,
+  });
 
   final ValueChanged<String> onSearch;
+  final String hintText;
+
+  /// Accessibility label for the field; the hint is read when null.
+  final String? fieldLabel;
+  final IconData buttonIcon;
+  final String buttonLabel;
+  final List<BoxShadow> boxShadow;
 
   @override
-  State<_SearchBar> createState() => _SearchBarState();
+  State<HomeSearchBar> createState() => _HomeSearchBarState();
 }
 
-class _SearchBarState extends State<_SearchBar> {
+class _HomeSearchBarState extends State<HomeSearchBar> {
   final _controller = TextEditingController();
 
   @override
@@ -207,34 +225,38 @@ class _SearchBarState extends State<_SearchBar> {
       decoration: BoxDecoration(
         color: homeCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.full),
-        boxShadow: AppShadows.card,
+        boxShadow: widget.boxShadow,
       ),
       child: Row(
         children: [
           Icon(Icons.search, size: 20, color: c.onSurfaceVariant),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: TextField(
-              controller: _controller,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _submit(),
-              style: text.bodyMedium?.copyWith(color: c.onSurface),
-              decoration: InputDecoration(
-                isDense: true,
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                hintText: 'Search Nasi Lemak, Batu Caves, events...',
-                hintStyle:
-                    text.bodyMedium?.copyWith(color: c.onSurfaceVariant),
+            child: Semantics(
+              textField: true,
+              label: widget.fieldLabel,
+              child: TextField(
+                controller: _controller,
+                textInputAction: TextInputAction.search,
+                onSubmitted: (_) => _submit(),
+                style: text.bodyMedium?.copyWith(color: c.onSurface),
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                  hintText: widget.hintText,
+                  hintStyle:
+                      text.bodyMedium?.copyWith(color: c.onSurfaceVariant),
+                ),
               ),
             ),
           ),
           Semantics(
             button: true,
-            label: 'Search',
+            label: widget.buttonLabel,
             excludeSemantics: true,
             child: Material(
               color: extra.accent,
@@ -244,8 +266,8 @@ class _SearchBarState extends State<_SearchBar> {
                 onTap: _submit,
                 child: SizedBox.square(
                   dimension: 40,
-                  child: Icon(Icons.arrow_forward,
-                      size: 18, color: extra.onAccent),
+                  child:
+                      Icon(widget.buttonIcon, size: 18, color: extra.onAccent),
                 ),
               ),
             ),

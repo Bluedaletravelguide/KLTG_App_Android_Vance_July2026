@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
+import 'package:kltheguide/features/explore/explore_catalog.dart';
 import 'package:kltheguide/features/explore/explore_category.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 
@@ -50,25 +51,30 @@ class ShellViewModel extends ChangeNotifier {
     if (!firstVisit) _analytics?.logScreenView(screenName ?? tab.routeName);
   }
 
-  ExploreCategory? _pendingExploreCategory;
+  ExploreTarget? _exploreTarget;
+  int _exploreRequest = 0;
 
-  /// Opens the Explore tab on [category] (e.g. from Home's "Browse by
-  /// category"). The shell page shows the category's page inside the
-  /// Explore tab: see [takePendingExploreCategory].
-  void openExplore(ExploreCategory category) {
-    _pendingExploreCategory = category;
+  /// Where the last [openExplore] asked Explore to go; null before any.
+  ExploreTarget? get exploreTarget => _exploreTarget;
+
+  /// Counts [openExplore] calls, so the shell and the Explore page each act
+  /// once per request (pop the tab to its root; show the tab and chip).
+  int get exploreRequest => _exploreRequest;
+
+  /// Opens the Explore tab on [category]'s tab (e.g. from Home's "Browse
+  /// by category"), on the chip [chipId] if given.
+  void openExplore(ExploreCategory category, {String? chipId}) =>
+      openExploreAt(ExploreTarget(category.tab, chipId: chipId));
+
+  /// Opens the Explore tab on [target]'s tab and chip.
+  void openExploreAt(ExploreTarget target) {
+    _exploreTarget = target;
+    _exploreRequest++;
     if (_currentTab == ShellTab.explore) {
       notifyListeners();
     } else {
-      switchTo(ShellTab.explore, screenName: category.routeName);
+      switchTo(ShellTab.explore, screenName: target.tab.routeName);
     }
-  }
-
-  /// The category asked for by [openExplore], once: cleared when read.
-  ExploreCategory? takePendingExploreCategory() {
-    final category = _pendingExploreCategory;
-    _pendingExploreCategory = null;
-    return category;
   }
 
   /// The back button's effect, given whether the current tab's navigator

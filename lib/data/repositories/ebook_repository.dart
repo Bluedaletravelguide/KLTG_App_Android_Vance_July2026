@@ -24,7 +24,7 @@ class EbookRepository {
         key: 'ebooks_$category',
         maxAge: ebooksMaxAge,
         fetch: () => _api.post({'appEbook': 'true', 'category': category}),
-        parse: EbookItem.parseList,
+        parse: (json) => EbookItem.parseList(json, category: category),
       );
 
   /// The newest readable KL The Guide e-book, or null when there is none.

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -108,6 +109,7 @@ class _CachedTileProvider extends TileProvider {
       CachedNetworkImageProvider(
         getTileUrl(coordinates, options),
         headers: headers,
+        cacheManager: AppImageCache.instance,
       );
 }
 

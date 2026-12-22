@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
+import 'package:kltheguide/data/models/place.dart';
+import 'package:kltheguide/data/repositories/bookmark_repository.dart';
+import 'package:kltheguide/features/place/place_detail_page.dart';
 import 'blog_page.dart';
 import 'widgets/content_safe_area.dart'; // for ArticlePage
 
@@ -74,12 +78,28 @@ class _BookmarkPageState extends State<BookmarkPage> {
     }
   }
 
-  void _open(dynamic post) {
+  /// Saved blog posts open the article; saved places (see
+  /// BookmarkRepository) open the place page, and the list is re-read on
+  /// return in case the place was un-saved there.
+  Future<void> _open(dynamic post) async {
+    if (BookmarkRepository.isPlaceEntry(post)) {
+      final place =
+          Place.fromJson((post as Map).cast<String, dynamic>());
+      await Navigator.of(context).push(PlaceDetailPage.route(place));
+      if (mounted) _loadBookmarks();
+      return;
+    }
     pushWithAd(
       context,
       MaterialPageRoute(builder: (_) => ArticlePage(article: post)),
     );
   }
+
+  /// The line under the title: the date for a blog post, "Sub-category ·
+  /// Area" for a place.
+  String _subtitle(dynamic post) => BookmarkRepository.isPlaceEntry(post)
+      ? Place.fromJson((post as Map).cast<String, dynamic>()).chipLabel
+      : _formatDate(post['published']);
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +112,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          'Saved Blogs',
+          'Saved',
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -112,7 +132,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                         size: 72, color: palette.textSecondary),
                     const SizedBox(height: 12),
                     Text(
-                      'No saved blogs yet',
+                      'Nothing saved yet',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -121,7 +141,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Tap the bookmark icon on any blog to save it here.',
+                      'Tap the bookmark icon on a place or blog post to save it here.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: palette.textSecondary),
                     ),
@@ -141,7 +161,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                         post['images'].isNotEmpty)
                     ? post['images'][0]['url']
                     : null;
-                final date = _formatDate(post['published']);
+                final date = _subtitle(post);
 
                 return Material(
                   color: palette.card,
@@ -167,6 +187,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                                       Icons.image_not_supported_outlined),
                                 )
                               : CachedNetworkImage(
+                                  cacheManager: AppImageCache.instance,
                                   imageUrl: imageUrl,
                                   width: 110,
                                   height: 90,
@@ -193,14 +214,21 @@ class _BookmarkPageState extends State<BookmarkPage> {
                                 const SizedBox(height: 6),
                                 Row(
                                   children: [
-                                    Icon(Icons.calendar_today_outlined,
+                                    Icon(
+                                        BookmarkRepository.isPlaceEntry(post)
+                                            ? Icons.place_outlined
+                                            : Icons.calendar_today_outlined,
                                         size: 14, color: palette.textSecondary),
                                     const SizedBox(width: 6),
-                                    Text(
-                                      date,
-                                      style: TextStyle(
-                                        fontSize: 12.5,
-                                        color: palette.textSecondary,
+                                    Flexible(
+                                      child: Text(
+                                        date,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          color: palette.textSecondary,
+                                        ),
                                       ),
                                     ),
                                   ],

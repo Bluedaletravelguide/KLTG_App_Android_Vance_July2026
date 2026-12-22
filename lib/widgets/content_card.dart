@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/constants/app_colors.dart';
 import 'package:kltheguide/generated/l10n.dart';
@@ -151,6 +152,7 @@ class _ContentCardState extends State<ContentCard> {
 
   Widget _buildImage(Color background, HomePalette palette) {
     return CachedNetworkImage(
+      cacheManager: AppImageCache.instance,
       imageUrl: widget.imageUrl,
       fit: BoxFit.cover,
       height: widget.imageHeight,

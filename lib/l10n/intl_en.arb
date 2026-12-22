@@ -2193,5 +2193,564 @@
       "greeting": {"type": "String"},
       "name": {"type": "String"}
     }
-  }
+  },
+  "exploreAll": "All",
+  "@exploreAll": {
+    "description": "Explore: sub-category chip showing every sub-category of the tab"
+  },
+  "exploreMyTrip": "My Trip",
+  "@exploreMyTrip": {
+    "description": "Explore header button opening the trip planner"
+  },
+  "exploreCategories": "Explore categories",
+  "@exploreCategories": {
+    "description": "Explore: accessibility label of the category tab row"
+  },
+  "exploreEmpty": "Nothing here yet. Pull down to refresh.",
+  "@exploreEmpty": {
+    "description": "Explore: shown when a sub-category has no places"
+  },
+  "exploreOffline": "You're offline. Showing saved places.",
+  "@exploreOffline": {
+    "description": "Explore: banner above saved cards when there is no connection"
+  },
+  "exploreLoadError": "Couldn't load places. Check your connection and try again.",
+  "@exploreLoadError": {
+    "description": "Explore: shown when places could not load and none are saved"
+  },
+  "exploreRetry": "Try again",
+  "@exploreRetry": {
+    "description": "Explore: button to load again after an error"
+  },
+  "guestMode": "Guest Mode",
+  "@guestMode": {
+    "description": "Guest Home hero: label above the greeting"
+  },
+  "guestExplorerName": "Explorer",
+  "@guestExplorerName": {
+    "description": "Guest Home greeting name, e.g. Good afternoon, Explorer"
+  },
+  "guestSearchHint": "Search places, food, events...",
+  "@guestSearchHint": {
+    "description": "Guest Home search field hint"
+  },
+  "guestSearchLabel": "Search Kuala Lumpur",
+  "@guestSearchLabel": {
+    "description": "Guest Home search field accessibility label"
+  },
+  "guestPassportLabel": "KL Passport",
+  "@guestPassportLabel": {
+    "description": "Guest Home membership card: small label"
+  },
+  "guestBecomeMember": "Become a member, it's free",
+  "@guestBecomeMember": {
+    "description": "Guest Home membership card title"
+  },
+  "guestMemberPitch": "Free to join. Landmark stamps and a daily quiz are coming soon.",
+  "@guestMemberPitch": {
+    "description": "Guest Home membership card text"
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Button: sign in with Google"
+  },
+  "guestPreviewTitle": "Free & Member Preview",
+  "@guestPreviewTitle": {
+    "description": "Guest Home: title of the free and member-only features grid"
+  },
+  "guestPreviewHint": "Tap locked item",
+  "@guestPreviewHint": {
+    "description": "Guest Home: hint next to the features grid title"
+  },
+  "guestOpenForGuests": "Open for guests",
+  "@guestOpenForGuests": {
+    "description": "Guest Home feature tile: available without an account"
+  },
+  "guestDailyQuiz": "Daily KL Quiz",
+  "@guestDailyQuiz": {
+    "description": "Guest Home feature tile: daily quiz"
+  },
+  "guestMembersOnly": "Members only",
+  "@guestMembersOnly": {
+    "description": "Guest Home feature tile: locked, members only"
+  },
+  "guestLockedEbooks": "Locked E-Books",
+  "@guestLockedEbooks": {
+    "description": "Guest Home feature tile: e-books that need sign-in"
+  },
+  "guestSignInToUnlock": "Sign in to unlock",
+  "@guestSignInToUnlock": {
+    "description": "Locked feature: sign in to unlock (tile status and sheet title)"
+  },
+  "guestEbooksLabel": "KL The Guide E-Books",
+  "@guestEbooksLabel": {
+    "description": "Guest Home e-book card label"
+  },
+  "guestEbooksTitle": "Sign in to unlock all e-books",
+  "@guestEbooksTitle": {
+    "description": "Guest Home e-book card title"
+  },
+  "guestUnlockFeature": "Sign in free to unlock {feature}.",
+  "@guestUnlockFeature": {
+    "description": "Sign-in sheet text for a locked feature",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "guestOtherSignIn": "Other sign-in options",
+  "@guestOtherSignIn": {
+    "description": "Sign-in sheet: other sign-in methods (email)"
+  },
+  "guestNotNow": "Not now",
+  "@guestNotNow": {
+    "description": "Sign-in sheet: dismiss"
+  },
+  "placeBack": "Back",
+  "@placeBack": {
+    "description": "Place detail: back button label"
+  },
+  "placeSave": "Save place",
+  "@placeSave": {
+    "description": "Place detail: bookmark button label when not saved"
+  },
+  "placeUnsave": "Remove from saved",
+  "@placeUnsave": {
+    "description": "Place detail: bookmark button label when saved"
+  },
+  "placeSavedToast": "Saved",
+  "@placeSavedToast": {
+    "description": "Place detail: message after saving"
+  },
+  "placeRemovedToast": "Removed from saved",
+  "@placeRemovedToast": {
+    "description": "Place detail: message after removing from saved"
+  },
+  "placeOpenNow": "Open now",
+  "@placeOpenNow": {
+    "description": "Place detail: the place is open at the moment"
+  },
+  "placeClosed": "Closed",
+  "@placeClosed": {
+    "description": "Place detail: the place is closed at the moment"
+  },
+  "placeOpenInMaps": "Open in Maps",
+  "@placeOpenInMaps": {
+    "description": "Place detail: opens the address in a maps app"
+  },
+  "placeAddToTrip": "Add to My Trip",
+  "@placeAddToTrip": {
+    "description": "Place detail: bottom button adding the place to the trip planner"
+  },
+  "placeChooseDay": "Add to which day?",
+  "@placeChooseDay": {
+    "description": "Add to trip sheet title"
+  },
+  "placeNewDay": "New day",
+  "@placeNewDay": {
+    "description": "Add to trip sheet: add a new day"
+  },
+  "placeDayCount": "{count, plural, =0{No places yet} =1{1 place} other{{count} places}}",
+  "@placeDayCount": {
+    "description": "Add to trip sheet: number of places already in a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeAlreadyAdded": "Already added",
+  "@placeAlreadyAdded": {
+    "description": "Add to trip sheet: this place is already in the day"
+  },
+  "placeAddedToDay": "Added to {day}",
+  "@placeAddedToDay": {
+    "description": "Message after adding a place to a trip day, e.g. Added to Day 2",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeAlreadyInDay": "Already in {day}",
+  "@placeAlreadyInDay": {
+    "description": "Message when the place was already in that trip day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeViewTrip": "View trip",
+  "@placeViewTrip": {
+    "description": "Snackbar action opening the trip planner"
+  },
+  "placePhotoOf": "Photo {current} of {total}",
+  "@placePhotoOf": {
+    "description": "Accessibility label of the gallery counter",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+    "tripTitle": "My KL Trip",
+    "tripAddDay": "Add day",
+    "tripDayTotal": "Estimated {day} total",
+    "@tripDayTotal": {"placeholders": {"day": {"type": "String"}}},
+    "tripTotal": "Trip total {amount}",
+    "@tripTotal": {"placeholders": {"amount": {"type": "String"}}},
+    "tripEmptyTitle": "Your trip is empty",
+    "tripEmptyBody": "Open any place and tap Add to My Trip to plan your days here.",
+    "tripDayEmpty": "Nothing planned for this day yet.",
+    "tripExplorePlaces": "Explore places",
+    "tripAddCost": "Add cost",
+    "tripCostTitle": "Estimated cost",
+    "tripCostInvalid": "Enter an amount like 25 or 25.50",
+    "tripCostTooLarge": "That amount is too large",
+    "tripSetReminder": "Set reminder",
+    "tripChangeReminder": "Change reminder",
+    "tripRemoveReminder": "Remove reminder",
+    "tripReminderOn": "Reminder {time}",
+    "@tripReminderOn": {"placeholders": {"time": {"type": "String"}}},
+    "tripReminderSet": "Reminder set for {time}",
+    "@tripReminderSet": {"placeholders": {"time": {"type": "String"}}},
+    "tripReminderRemoved": "Reminder removed",
+    "tripReminderPast": "Choose a time in the future",
+    "tripReminderDenied": "Notifications are off for KL The Guide",
+    "tripReminderBody": "On your trip plan: {day}",
+    "@tripReminderBody": {"placeholders": {"day": {"type": "String"}}},
+    "tripReminderChannel": "Trip reminders",
+    "tripMoveToDay": "Move to another day",
+    "tripChooseDay": "Move to which day?",
+    "tripMovedTo": "Moved to {day}",
+    "@tripMovedTo": {"placeholders": {"day": {"type": "String"}}},
+    "tripRemoveItem": "Remove from trip",
+    "tripRemoved": "Removed {title}",
+    "@tripRemoved": {"placeholders": {"title": {"type": "String"}}},
+    "tripRemoveDay": "Remove {day}",
+    "@tripRemoveDay": {"placeholders": {"day": {"type": "String"}}},
+    "tripRemoveDayBody": "{count, plural, =0{This day has no places.} =1{This removes 1 place from your trip.} other{This removes {count} places from your trip.}}",
+    "@tripRemoveDayBody": {"placeholders": {"count": {"type": "int"}}},
+    "tripShare": "Share trip",
+    "tripShareHeading": "My Trip — KL The Guide",
+    "tripReorder": "Drag to reorder",
+    "tripMore": "More options",
+    "actionCancel": "Cancel",
+    "actionSave": "Save",
+    "actionClear": "Clear",
+    "actionRemove": "Remove",
+    "actionUndo": "Undo",
+    "actionSettings": "Settings",
+    "profileTitle": "Profile",
+    "profileSignedInWith": "{method, select, google{Signed in with Google} apple{Signed in with Apple} other{Signed in with email}}",
+    "@profileSignedInWith": {"placeholders": {"method": {"type": "String"}}},
+    "profileMemberFallback": "KL Buddy member",
+    "profileSaved": "Saved ({count})",
+    "@profileSaved": {"placeholders": {"count": {"type": "int"}}},
+    "profileMyTrip": "My Trip itinerary",
+    "profileSystem": "System",
+    "profilePrivacy": "Privacy settings",
+    "profilePrivacyHint": "Manage how ads use your data",
+    "profilePrivacyNotNeeded": "No privacy choices are needed for your region.",
+    "profileAccount": "Account",
+    "profileDeleteAccount": "Delete account",
+    "deleteAccountWarningTitle": "This can't be undone",
+    "deleteAccountWarningBody": "Once your account is deleted it can't be recovered. To use member features again you'll need to create a new account.",
+    "deleteAccountWhatHeading": "What gets deleted",
+    "deleteAccountItemProfile": "Your account and profile: name, email, age group, country and interests",
+    "deleteAccountItemSignIn": "Signing in to this account with email, Google or Apple",
+    "deleteAccountKept": "Trips and bookmarks saved on this device stay on this device.",
+    "deleteAccountPasswordHelper": "Enter your password to confirm.",
+    "deleteAccountNewsletter": "Also stop the {newsletter}",
+    "@deleteAccountNewsletter": {"description": "Delete account: checkbox", "placeholders": {"newsletter": {"type": "String"}}},
+    "deleteAccountButton": "Delete my account",
+    "deleteAccountDeleting": "Deleting your account…",
+    "deleteAccountConfirmTitle": "Delete your account?",
+    "deleteAccountConfirmBody": "Your account will be deleted permanently. This can't be undone.",
+    "deleteAccountConfirmAction": "Delete",
+    "deleteAccountWebLink": "You can also delete your account on the web",
+    "deleteAccountDone": "Your account has been deleted",
+    "deleteAccountWrongPassword": "Incorrect password. Please try again.",
+    "deleteAccountSessionExpired": "Your session has expired. Please sign in again.",
+    "deleteAccountFailed": "Your account couldn't be deleted. Please try again.",
+    "splashTagline": "The Ultimate {city} Companion",
+    "@splashTagline": {"description": "Splash: tagline under the app name", "placeholders": {"city": {"type": "String"}}},
+    "splashBegin": "Begin your {city} journey",
+    "@splashBegin": {"description": "Splash: main button", "placeholders": {"city": {"type": "String"}}},
+    "onboardingSkip": "Skip",
+    "@onboardingSkip": {"description": "Onboarding: skip to the app"},
+    "onboardingNext": "Next",
+    "@onboardingNext": {"description": "Onboarding: next slide"},
+    "onboardingGetStarted": "Get started",
+    "@onboardingGetStarted": {"description": "Onboarding: last slide button"},
+    "onboardingSlideOf": "Slide {index} of {total}",
+    "@onboardingSlideOf": {"description": "Onboarding: badge and dot label", "placeholders": {"index": {"type": "int"}, "total": {"type": "int"}}},
+    "onboardingSlide1Title": "Discover {city} like a local",
+    "@onboardingSlide1Title": {"description": "Onboarding slide 1 (city short name)", "placeholders": {"city": {"type": "String"}}},
+    "onboardingSlide1Body": "Curated heritage lanes, late-night Jalan Alor eats, urban spas, and weekend events across {city}.",
+    "@onboardingSlide1Body": {"description": "Onboarding slide 1 (full city name)", "placeholders": {"city": {"type": "String"}}},
+    "onboardingSlide2Title": "Plan your days in {city}",
+    "@onboardingSlide2Title": {"description": "Onboarding slide 2 (city short name)", "placeholders": {"city": {"type": "String"}}},
+    "onboardingSlide2Body": "Find places in Explore, check the details, and add them to My Trip, day by day, with times and reminders.",
+    "@onboardingSlide2Body": {"description": "Onboarding slide 2: Explore, Place detail, My Trip. Only features that exist."},
+    "onboardingSlide3Title": "Read the guide, ask Travel Buddy",
+    "@onboardingSlide3Title": {"description": "Onboarding slide 3: E-Books and Travel Buddy (product name, not translated)"},
+    "onboardingSlide3Body": "Read the {appName} e-books in the app, and ask Travel Buddy, our AI assistant, for quick travel tips.",
+    "@onboardingSlide3Body": {"description": "Onboarding slide 3", "placeholders": {"appName": {"type": "String"}}},
+    "profileComingSoon": "Coming soon",
+    "profileLogout": "Log out",
+    "profileLogoutTitle": "Log out?",
+    "profileLogoutBody": "Your saved places and trip stay on this device.",
+    "profileEdit": "Edit profile",
+    "profileCompleteHint": "Add your age group, country and interests",
+    "profileUpdated": "Profile updated",
+    "profileDisplayName": "Display name",
+    "profileDisplayNameRequired": "Please enter a display name",
+    "profileAgeGroup": "Age group",
+    "profileAgeRequired": "Please choose your age group",
+    "profileAgeBelow18": "Below 18",
+    "profileCountry": "Country",
+    "profileCountryRequired": "Please select your country",
+    "profileSearchCountry": "Search countries",
+    "profileNoCountry": "No countries found",
+    "profileState": "State (optional)",
+    "profileStateNone": "Not specified",
+    "profileInterests": "Interests",
+    "profileInterestsHint": "Pick as many as you like",
+    "profileInterestFood": "Food",
+    "profileInterestShopping": "Shopping",
+    "profileInterestAttractions": "Attractions",
+    "profileInterestEvents": "Events",
+    "profileInterestNature": "Nature",
+    "profileInterestCulture": "Culture",
+    "profileInterestNightlife": "Nightlife",
+    "profileNewsletter": "Send me monthly KL updates",
+    "profilePointsStamps": "{points} pts · {stamps} Stamps",
+    "@profilePointsStamps": {"placeholders": {"points": {"type": "int"}, "stamps": {"type": "int"}}},
+    "profileSavedPlaces": "Saved places ({count})",
+    "@profileSavedPlaces": {"placeholders": {"count": {"type": "int"}}},
+    "profileDarkMode": "Dark mode",
+  "authFreeMembership": "Free membership",
+  "@authFreeMembership": {"description": "Sign In: badge on the hero"},
+  "authSignInTitle": "Sign in to {appName}",
+  "@authSignInTitle": {"description": "Sign In: hero title", "placeholders": {"appName": {"type": "String"}}},
+  "authSignInSubtitle": "Free for everyone visiting {city}",
+  "@authSignInSubtitle": {"description": "Sign In: hero subtitle", "placeholders": {"city": {"type": "String"}}},
+  "authBenefitStampsTitle": "Collect landmark stamps",
+  "@authBenefitStampsTitle": {"description": "Member benefit title"},
+  "authBenefitStampsBody": "Check in at {city} landmarks to fill your Passport.",
+  "@authBenefitStampsBody": {"description": "Member benefit text", "placeholders": {"city": {"type": "String"}}},
+  "authBenefitQuizTitle": "Daily {city} quiz",
+  "@authBenefitQuizTitle": {"description": "Member benefit title", "placeholders": {"city": {"type": "String"}}},
+  "authBenefitQuizBody": "Test what you know about {city} every day.",
+  "@authBenefitQuizBody": {"description": "Member benefit text", "placeholders": {"city": {"type": "String"}}},
+  "authBenefitNewsTitle": "Monthly {city} updates",
+  "@authBenefitNewsTitle": {"description": "Member benefit title", "placeholders": {"city": {"type": "String"}}},
+  "authBenefitNewsBody": "New places and events by email, only if you opt in.",
+  "@authBenefitNewsBody": {"description": "Member benefit text"},
+  "authSignInWithApple": "Sign in with Apple",
+  "@authSignInWithApple": {"description": "Button"},
+  "authContinueWithEmail": "Continue with email",
+  "@authContinueWithEmail": {"description": "Button"},
+  "authExploreAsGuest": "Explore as guest",
+  "@authExploreAsGuest": {"description": "Button"},
+  "authLegal": "By continuing, you agree to {company}'s {terms} and {privacy}.",
+  "@authLegal": {"description": "Legal line; {terms} and {privacy} become links", "placeholders": {"company": {"type": "String"}, "terms": {"type": "String"}, "privacy": {"type": "String"}}},
+  "authTermsOfUse": "Terms of Use",
+  "@authTermsOfUse": {"description": "Legal link"},
+  "authPrivacyPolicy": "Privacy Policy",
+  "@authPrivacyPolicy": {"description": "Legal link"},
+  "authBack": "Back",
+  "@authBack": {"description": "Back button label"},
+  "authCreateTitle": "Create your free account",
+  "@authCreateTitle": {"description": "Create account: title"},
+  "authCreateSubtitle": "Save your profile and be ready for Passport stamps and the daily quiz when they launch.",
+  "@authCreateSubtitle": {"description": "Create account: subtitle"},
+  "authFullName": "Full name",
+  "@authFullName": {"description": "Field label"},
+  "authFullNameHint": "Your name",
+  "@authFullNameHint": {"description": "Field hint"},
+  "authEmail": "Email",
+  "@authEmail": {"description": "Field label"},
+  "authPassword": "Password",
+  "@authPassword": {"description": "Field label"},
+  "authCreatePasswordHint": "Create a password",
+  "@authCreatePasswordHint": {"description": "Field hint"},
+  "authPasswordHint": "Enter your password",
+  "@authPasswordHint": {"description": "Field hint"},
+  "authPasswordRule": "At least 8 characters",
+  "@authPasswordRule": {"description": "Password helper text"},
+  "authShowPassword": "Show password",
+  "@authShowPassword": {"description": "Icon button"},
+  "authHidePassword": "Hide password",
+  "@authHidePassword": {"description": "Icon button"},
+  "authCreateAccount": "Create account",
+  "@authCreateAccount": {"description": "Button"},
+  "authCreatingAccount": "Creating account…",
+  "@authCreatingAccount": {"description": "Button while loading"},
+  "authOr": "or",
+  "@authOr": {"description": "Divider"},
+  "authHaveAccount": "Already have an account? Sign in",
+  "@authHaveAccount": {"description": "Link to email sign-in"},
+  "authEmailTaken": "This email is already registered.",
+  "@authEmailTaken": {"description": "Error banner (HTTP 409)"},
+  "authSignIn": "Sign in",
+  "@authSignIn": {"description": "Button"},
+  "authSigningIn": "Signing in…",
+  "@authSigningIn": {"description": "Button while loading"},
+  "authNameRequired": "Please enter your name.",
+  "@authNameRequired": {"description": "Validation"},
+  "authEmailInvalid": "Enter a valid email address.",
+  "@authEmailInvalid": {"description": "Validation"},
+  "authPasswordTooShort": "Use at least 8 characters.",
+  "@authPasswordTooShort": {"description": "Validation"},
+  "authPasswordTooLong": "This password is too long.",
+  "@authPasswordTooLong": {"description": "Validation"},
+  "authPasswordRequired": "Enter your password.",
+  "@authPasswordRequired": {"description": "Validation"},
+  "authOffline": "No internet connection. Please try again.",
+  "@authOffline": {"description": "Error"},
+  "authWelcomeBackTitle": "Welcome back",
+  "@authWelcomeBackTitle": {"description": "Email sign-in: title"},
+  "authWelcomeBackSubtitle": "Sign in with the email and password you signed up with.",
+  "@authWelcomeBackSubtitle": {"description": "Email sign-in: subtitle"},
+  "authForgotPassword": "Forgot password?",
+  "@authForgotPassword": {"description": "Link"},
+  "authWrongCredentials": "Incorrect email or password.",
+  "@authWrongCredentials": {"description": "Error banner (HTTP 401)"},
+  "authUsesGoogle": "This account uses Google sign-in.",
+  "@authUsesGoogle": {"description": "Error banner: Google-only account"},
+  "authNewHere": "New here? Create an account",
+  "@authNewHere": {"description": "Link to create account"},
+  "authResetTitle": "Reset your password",
+  "@authResetTitle": {"description": "Forgot password: title"},
+  "authResetSubtitle": "Enter the email you signed up with and we'll send you a reset link.",
+  "@authResetSubtitle": {"description": "Forgot password: subtitle"},
+  "authSendResetLink": "Send reset link",
+  "@authSendResetLink": {"description": "Button"},
+  "authSending": "Sending…",
+  "@authSending": {"description": "Button while loading"},
+  "authCheckInbox": "Check your inbox",
+  "@authCheckInbox": {"description": "Forgot password: success title"},
+  "authResetSentTo": "If an account exists for {email}, we've sent a reset link. Check your inbox and spam folder.",
+  "@authResetSentTo": {"description": "Forgot password: success text. Must not say whether the account exists or that an email was definitely sent", "placeholders": {"email": {"type": "String"}}},
+  "authResetCreateAccount": "Create an account",
+  "@authResetCreateAccount": {"description": "Forgot password success: link to the Create account screen"},
+  "authBackToSignIn": "Back to sign in",
+  "@authBackToSignIn": {"description": "Button"},
+  "authResendLink": "Resend link",
+  "@authResendLink": {"description": "Button"},
+  "authResendLinkIn": "Resend link in {time}",
+  "@authResendLinkIn": {"description": "Disabled button with countdown, e.g. 1:45", "placeholders": {"time": {"type": "String"}}},
+  "authLinkResent": "We sent the link again.",
+  "@authLinkResent": {"description": "Snackbar"},
+  "authWelcomeGreeting": "{greeting}, {name}!",
+  "@authWelcomeGreeting": {"description": "Welcome title, e.g. Selamat Datang, Aisyah!", "placeholders": {"greeting": {"type": "String"}, "name": {"type": "String"}}},
+  "authWelcomeGreetingNoName": "{greeting}!",
+  "@authWelcomeGreetingNoName": {"description": "Welcome title without a name", "placeholders": {"greeting": {"type": "String"}}},
+  "authWelcomeBody": "Your account is ready. Start exploring {city}.",
+  "@authWelcomeBody": {"description": "Welcome text", "placeholders": {"city": {"type": "String"}}},
+  "authComingForMembers": "Coming soon for members",
+  "@authComingForMembers": {"description": "Welcome: heading of the coming-soon list"},
+  "authStampPassport": "{city} PASSPORT",
+  "@authStampPassport": {"description": "Welcome stamp ring text", "placeholders": {"city": {"type": "String"}}},
+  "authStampWelcome": "WELCOME",
+  "@authStampWelcome": {"description": "Welcome stamp centre text"},
+  "authStampMember": "MEMBER",
+  "@authStampMember": {"description": "Welcome stamp bottom text"},
+  "authStartExploring": "Start exploring",
+  "@authStartExploring": {"description": "Button"},
+  "authVerifyBanner": "Please verify your email — check your inbox.",
+  "@authVerifyBanner": {"description": "Home banner for unverified email accounts"},
+  "authResend": "Resend",
+  "@authResend": {"description": "Button"},
+  "authVerifySent": "Verification email sent. Check your inbox.",
+  "@authVerifySent": {"description": "Snackbar"},
+  "authEmailVerified": "Email verified ✓",
+  "@authEmailVerified": {"description": "Snackbar"},
+  "authVerifyTitle": "Verify your email",
+  "@authVerifyTitle": {"description": "Verify email screen: title"},
+  "authVerifyBody": "We sent a link to {email}. Tap it to confirm your account.",
+  "@authVerifyBody": {"description": "Verify email screen: text", "placeholders": {"email": {"type": "String"}}},
+  "authOpenEmailApp": "Open email app",
+  "@authOpenEmailApp": {"description": "Button: opens the device's email app"},
+  "authIveVerified": "I've verified",
+  "@authIveVerified": {"description": "Button: asks the server whether the email is verified"},
+  "authChecking": "Checking…",
+  "@authChecking": {"description": "Button label while checking"},
+  "authNotVerifiedYet": "Not verified yet — check your inbox and spam folder.",
+  "@authNotVerifiedYet": {"description": "Message when the email is not verified yet"},
+  "authResendEmail": "Resend email",
+  "@authResendEmail": {"description": "Button: sends the verification email again"},
+  "authResendEmailIn": "Resend email in {time}",
+  "@authResendEmailIn": {"description": "Disabled button with countdown, e.g. 1:45", "placeholders": {"time": {"type": "String"}}},
+  "authSkipForNow": "Skip for now",
+  "@authSkipForNow": {"description": "Link: leaves the verify screen for Home"},
+  "authDismiss": "Dismiss",
+  "@authDismiss": {"description": "Icon button"},
+  "authSignInOrJoin": "Sign in or join free",
+  "@authSignInOrJoin": {"description": "Guest cards: opens Sign In"},
+  "guestEbooksFreeTitle": "Read every e-book for free",
+  "@guestEbooksFreeTitle": {"description": "Guest Home e-book card title (e-books are free for everyone)"},
+  "guestReadEbooks": "Read e-books",
+  "@guestReadEbooks": {"description": "Guest Home e-book card button"},
+  "eventsThisWeekTitle": "This week in {city}",
+  "@eventsThisWeekTitle": {"description": "Home: heading of the weekly free events row", "placeholders": {"city": {"type": "String"}}},
+  "eventsAllTitle": "Free events this week",
+  "@eventsAllTitle": {"description": "All events page title"},
+  "eventsToday": "Today",
+  "@eventsToday": {"description": "Event day label: today"},
+  "eventsTomorrow": "Tomorrow",
+  "@eventsTomorrow": {"description": "Event day label: tomorrow"},
+  "eventsAllDay": "All day",
+  "@eventsAllDay": {"description": "Event time chip when the event has no time"},
+  "eventsFreeEntry": "Free entry",
+  "@eventsFreeEntry": {"description": "Badge on free events"},
+  "eventsEmpty": "New free events every Thursday",
+  "@eventsEmpty": {"description": "Empty state of the events row and list"},
+  "eventsLoadFailed": "Couldn't load events. Check your connection and try again.",
+  "@eventsLoadFailed": {"description": "Events list error with nothing saved"},
+  "eventsRetry": "Try again",
+  "@eventsRetry": {"description": "Retry button on the events list"},
+  "eventsGuestCount": "{count, plural, =1{1 free event this week} other{{count} free events this week}}",
+  "@eventsGuestCount": {"description": "Guest Home locked events card title with the number of events", "placeholders": {"count": {"type": "int"}}},
+  "eventsGuestCountBody": "Sign in free to see dates, venues and details.",
+  "@eventsGuestCountBody": {"description": "Guest Home locked events card text (with a count)"},
+  "eventsGuestNoCount": "Free events in {city} every week.",
+  "@eventsGuestNoCount": {"description": "Guest Home locked events card title when the count is unknown or zero", "placeholders": {"city": {"type": "String"}}},
+  "eventsGuestNoCountBody": "Sign in free to unlock them.",
+  "@eventsGuestNoCountBody": {"description": "Guest Home locked events card text (no count)"},
+  "eventsMembersOnly": "Free events are for members",
+  "@eventsMembersOnly": {"description": "All events page shown to a guest: title"},
+  "eventsShare": "Share",
+  "@eventsShare": {"description": "Event detail share button"},
+  "eventsAbout": "About this event",
+  "@eventsAbout": {"description": "Event detail description heading"},
+  "eventsAlertsTitle": "Get alerts when new free events are posted?",
+  "@eventsAlertsTitle": {"description": "Notification permission question on the events list"},
+  "eventsAlertsBody": "We'll send you one notification a week when new free events are up. You can turn it off in Settings.",
+  "@eventsAlertsBody": {"description": "Notification permission question text"},
+  "eventsAlertsAllow": "Allow",
+  "@eventsAlertsAllow": {"description": "Notification permission question: accept"},
+  "eventsAlertsNotNow": "Not now",
+  "@eventsAlertsNotNow": {"description": "Notification permission question: decline"},
+  "eventsNotificationChannel": "Free events",
+  "@eventsNotificationChannel": {"description": "Android notification channel name for weekly event alerts"},
+  "eventsTonight": "Tonight",
+  "@eventsTonight": {"description": "Event time chip: today, evening (shown in capitals)"},
+  "eventsFree": "Free",
+  "@eventsFree": {"description": "Short free-entry label on Home event cards"},
+  "eventsPosterCredit": "Poster: {credit}",
+  "@eventsPosterCredit": {"description": "Credit line under an event poster", "placeholders": {"credit": {"type": "String"}}},
+  "eventsPosterOf": "Poster for {title}",
+  "@eventsPosterOf": {"description": "Screen reader label of an event poster", "placeholders": {"title": {"type": "String"}}},
+  "eventsOpenPoster": "Open poster full screen",
+  "@eventsOpenPoster": {"description": "Screen reader hint: tap the poster to view it full screen"},
+  "eventsClosePoster": "Close",
+  "@eventsClosePoster": {"description": "Close button of the full-screen poster viewer"}
 }

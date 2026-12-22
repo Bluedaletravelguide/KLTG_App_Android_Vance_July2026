@@ -92,8 +92,8 @@ class HomeSectionHeader extends StatelessWidget {
                       textStyle: text.labelLarge,
                       minimumSize:
                           const Size(AppSpacing.minTouch, AppSpacing.minTouch),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm),
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                     ),
                     child: const Text('See all'),
                   ),
@@ -152,9 +152,8 @@ class HomeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = mono
-        ? AppTextStyles.monoMedium
-        : AppTextStyles.textTheme.labelMedium;
+    final style =
+        mono ? AppTextStyles.monoMedium : AppTextStyles.textTheme.labelMedium;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

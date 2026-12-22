@@ -1,19 +1,21 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/member.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
-import 'package:kltheguide/features/auth/sign_in_prompt.dart';
 import 'package:kltheguide/features/profile/profile_page.dart';
+import 'package:kltheguide/generated/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The round profile button at the top right (design: 44px, 2px light
 /// ring, soft shadow).
 ///
-/// * Guest: a person placeholder; opens the sign-in prompt.
-/// * Signed in: the member's picture, or their initials; opens the profile.
+/// Opens the profile (guests get its sign-in card). Shows a person
+/// placeholder for guests; the member's picture, or initials, when signed
+/// in.
 class ProfileAvatarButton extends StatelessWidget {
   const ProfileAvatarButton({super.key});
 
@@ -27,7 +29,7 @@ class ProfileAvatarButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: auth.isAuthenticated ? 'Open profile' : 'Sign in',
+      label: S.of(context).profileTitle,
       excludeSemantics: true,
       child: Material(
         type: MaterialType.circle,
@@ -36,9 +38,7 @@ class ProfileAvatarButton extends StatelessWidget {
         shadowColor: c.shadow.withValues(alpha: 0.3),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => auth.isAuthenticated
-              ? _openProfile(context)
-              : showSignInPrompt(context),
+          onTap: () => ProfilePage.open(context),
           child: Container(
             width: size,
             height: size,
@@ -70,21 +70,13 @@ class ProfileAvatarButton extends StatelessWidget {
     final picture = member?.picture ?? '';
     if (picture.isEmpty) return Center(child: placeholder);
     return CachedNetworkImage(
+      cacheManager: AppImageCache.instance,
       imageUrl: picture,
       fit: BoxFit.cover,
+      memCacheWidth:
+          AppImageCache.coverCacheWidth(context, width: size, height: size),
       placeholder: (_, __) => Center(child: placeholder),
       errorWidget: (_, __, ___) => Center(child: placeholder),
-    );
-  }
-
-  /// Profile and sign-in are outside the tabs: pushed on the root navigator,
-  /// over the bottom bar.
-  void _openProfile(BuildContext context) {
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: ProfilePage.routeName),
-        builder: (_) => const ProfilePage(),
-      ),
     );
   }
 }

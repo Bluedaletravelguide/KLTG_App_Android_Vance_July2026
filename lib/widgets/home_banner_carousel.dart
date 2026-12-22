@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
@@ -178,7 +179,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
             },
           ),
           itemBuilder: (context, index, _) =>
-              _buildSlide(visible[index], colors),
+              _buildSlide(visible[index], colors, height),
         ),
         if (multiple) ...[
           const SizedBox(height: 8),
@@ -188,7 +189,10 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
     );
   }
 
-  Widget _buildSlide(HomeBanner banner, AppComponentColors colors) {
+  Widget _buildSlide(
+      HomeBanner banner, AppComponentColors colors, double height) {
+    final cacheWidth = AppImageCache.coverCacheWidth(context,
+        width: height * _aspectRatio, height: height);
     return Semantics(
       label: banner.name.isEmpty ? null : banner.name,
       button: banner.url != null,
@@ -198,15 +202,19 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(_radius),
           child: CachedNetworkImage(
+            cacheManager: AppImageCache.instance,
             imageUrl: banner.image,
             fit: BoxFit.cover,
             width: double.infinity,
             height: double.infinity,
+            memCacheWidth: cacheWidth,
             placeholder: (_, __) => ColoredBox(color: colors.bannerPlaceholder),
             imageBuilder: (_, image) {
               _onImageLoaded(banner);
+              // The builder gets the full-size provider; decode at the
+              // same width as memCacheWidth (same cache key).
               return Image(
-                image: image,
+                image: ResizeImage(image, width: cacheWidth),
                 fit: BoxFit.cover,
                 width: double.infinity,
                 height: double.infinity,

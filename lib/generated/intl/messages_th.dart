@@ -23,7 +23,98 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "เวอร์ชันแอป: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting} ${name}";
+  static String m1(city) => "ข่าวสาร ${city} รายเดือน";
+
+  static String m2(city) => "ทดสอบความรู้เกี่ยวกับ ${city} ทุกวัน";
+
+  static String m3(city) => "ควิซ ${city} รายวัน";
+
+  static String m4(city) =>
+      "เช็กอินที่แลนด์มาร์กใน ${city} เพื่อสะสมในพาสปอร์ตของคุณ";
+
+  static String m5(company, terms, privacy) =>
+      "เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับ${terms}และ${privacy}ของ ${company}";
+
+  static String m6(time) => "ส่งอีกครั้งใน ${time}";
+
+  static String m7(time) => "ส่งอีกครั้งใน ${time}";
+
+  static String m8(email) =>
+      "หากมีบัญชีสำหรับ ${email} เราได้ส่งลิงก์รีเซ็ตแล้ว โปรดตรวจสอบกล่องจดหมายและโฟลเดอร์สแปม";
+
+  static String m9(city) => "ฟรีสำหรับทุกคนที่มาเยือน ${city}";
+
+  static String m10(appName) => "ลงชื่อเข้าใช้ ${appName}";
+
+  static String m11(city) => "พาสปอร์ต ${city}";
+
+  static String m12(email) =>
+      "เราส่งลิงก์ไปที่ ${email} แล้ว แตะลิงก์เพื่อยืนยันบัญชีของคุณ";
+
+  static String m13(city) => "บัญชีของคุณพร้อมแล้ว เริ่มสำรวจ ${city} ได้เลย";
+
+  static String m14(greeting, name) => "${greeting} ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "หยุดรับ ${newsletter} ด้วย";
+
+  static String m22(greeting, name) => "${greeting} ${name}";
+
+  static String m23(feature) => "ลงชื่อเข้าใช้ฟรีเพื่อปลดล็อก ${feature}";
+
+  static String m24(city) =>
+      "ตรอกเก่าแก่ ของกินยามดึกที่ Jalan Alor สปาในเมือง และอีเวนต์สุดสัปดาห์ทั่ว${city}";
+
+  static String m25(city) => "ค้นพบ${city}แบบคนท้องถิ่น";
+
+  static String m26(city) => "วางแผนวันของคุณใน${city}";
+
+  static String m27(appName) =>
+      "อ่านอีบุ๊ก ${appName} ในแอป และถาม Travel Buddy ผู้ช่วย AI ของเรา เพื่อรับเคล็ดลับการเดินทางอย่างรวดเร็ว";
+
+  static String m28(index, total) => "สไลด์ ${index} จาก ${total}";
+
+  static String m29(day) => "เพิ่มใน ${day} แล้ว";
+
+  static String m30(day) => "มีอยู่ใน ${day} แล้ว";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'ยังไม่มีสถานที่', one: '1 สถานที่', other: '${count} สถานที่')}";
+
+  static String m32(current, total) => "รูปที่ ${current} จาก ${total}";
+
+  static String m33(points, stamps) => "${points} คะแนน · ${stamps} แสตมป์";
+
+  static String m34(count) => "ที่บันทึกไว้ (${count})";
+
+  static String m35(count) => "สถานที่ที่บันทึก (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'ลงชื่อเข้าใช้ด้วย Google', 'apple': 'ลงชื่อเข้าใช้ด้วย Apple', 'other': 'ลงชื่อเข้าใช้ด้วยอีเมล'})}";
+
+  static String m37(city) => "เริ่มต้นการเดินทางใน${city}";
+
+  static String m38(city) => "เพื่อนคู่ใจใน${city}";
+
+  static String m39(day) => "ยอดรวมโดยประมาณของ ${day}";
+
+  static String m40(day) => "ย้ายไป ${day} แล้ว";
+
+  static String m41(day) => "ในแผนทริปของคุณ: ${day}";
+
+  static String m42(time) => "แจ้งเตือน ${time}";
+
+  static String m43(time) => "ตั้งแจ้งเตือนไว้ที่ ${time}";
+
+  static String m44(day) => "ลบ ${day}";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'วันนี้ไม่มีสถานที่', other: 'จะลบ ${count} สถานที่ออกจากทริปของคุณ')}";
+
+  static String m46(title) => "ลบ ${title} แล้ว";
+
+  static String m47(amount) => "รวมทั้งทริป ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +122,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("กิจกรรม"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("เกี่ยวกับเรา"),
     "accentColor": MessageLookupByLibrary.simpleMessage("??????"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("ยกเลิก"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("ล้าง"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("ลบ"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("บันทึก"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("การตั้งค่า"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("เลิกทำ"),
     "address": MessageLookupByLibrary.simpleMessage("ที่อยู่"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("เอออน แฟนตาซี"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -60,6 +157,162 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "สวนประติมากรรมอาเซียน, Persiaran Sultan Salahuddin, สวนตาซิกเปอรดานา, 50480 กัวลาลัมเปอร์",
+    ),
+    "authBack": MessageLookupByLibrary.simpleMessage("ย้อนกลับ"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage(
+      "กลับไปลงชื่อเข้าใช้",
+    ),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "สถานที่และอีเวนต์ใหม่ทางอีเมล เฉพาะเมื่อคุณเลือกรับ",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "สะสมแสตมป์แลนด์มาร์ก",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage(
+      "ตรวจสอบกล่องจดหมายของคุณ",
+    ),
+    "authChecking": MessageLookupByLibrary.simpleMessage("กำลังตรวจสอบ…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "เร็ว ๆ นี้สำหรับสมาชิก",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "ดำเนินการต่อด้วยอีเมล",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage("สร้างบัญชี"),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "สร้างรหัสผ่าน",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "บันทึกโปรไฟล์ของคุณ และพร้อมรับแสตมป์พาสปอร์ตและควิซรายวันเมื่อเปิดตัว",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "สร้างบัญชีฟรีของคุณ",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "กำลังสร้างบัญชี…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("ปิด"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("อีเมล"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "ป้อนอีเมลที่ถูกต้อง",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "อีเมลนี้ลงทะเบียนแล้ว",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "ยืนยันอีเมลแล้ว ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "สำรวจในฐานะผู้เยี่ยมชม",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage("ลืมรหัสผ่าน?"),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage("สมาชิกฟรี"),
+    "authFullName": MessageLookupByLibrary.simpleMessage("ชื่อ-นามสกุล"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("ชื่อของคุณ"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "มีบัญชีแล้ว? ลงชื่อเข้าใช้",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage("ซ่อนรหัสผ่าน"),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage("ยืนยันแล้ว"),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "เราส่งลิงก์อีกครั้งแล้ว",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage(
+      "โปรดป้อนชื่อของคุณ",
+    ),
+    "authNewHere": MessageLookupByLibrary.simpleMessage("มาใหม่? สร้างบัญชี"),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "ยังไม่ได้ยืนยัน — ตรวจสอบกล่องจดหมายและโฟลเดอร์สแปม",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "ไม่มีการเชื่อมต่ออินเทอร์เน็ต โปรดลองอีกครั้ง",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage("เปิดแอปอีเมล"),
+    "authOr": MessageLookupByLibrary.simpleMessage("หรือ"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("รหัสผ่าน"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage(
+      "ป้อนรหัสผ่านของคุณ",
+    ),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "ป้อนรหัสผ่านของคุณ",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "อย่างน้อย 8 ตัวอักษร",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "รหัสผ่านยาวเกินไป",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "ใช้อย่างน้อย 8 ตัวอักษร",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "นโยบายความเป็นส่วนตัว",
+    ),
+    "authResend": MessageLookupByLibrary.simpleMessage("ส่งอีกครั้ง"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage("ส่งอีเมลอีกครั้ง"),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage("ส่งลิงก์อีกครั้ง"),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "สร้างบัญชี",
+    ),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "ป้อนอีเมลที่ใช้สมัคร แล้วเราจะส่งลิงก์รีเซ็ตให้คุณ",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage(
+      "รีเซ็ตรหัสผ่านของคุณ",
+    ),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage("ส่งลิงก์รีเซ็ต"),
+    "authSending": MessageLookupByLibrary.simpleMessage("กำลังส่ง…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage("แสดงรหัสผ่าน"),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("ลงชื่อเข้าใช้"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "ลงชื่อเข้าใช้หรือสมัครฟรี",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "ลงชื่อเข้าใช้ด้วย Apple",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage(
+      "กำลังลงชื่อเข้าใช้…",
+    ),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("ข้ามไปก่อน"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("สมาชิก"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage("ยินดีต้อนรับ"),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage("เริ่มสำรวจ"),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage("ข้อกำหนดการใช้งาน"),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "บัญชีนี้ใช้การลงชื่อเข้าใช้ด้วย Google",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "โปรดยืนยันอีเมลของคุณ — ตรวจสอบกล่องจดหมาย",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "ส่งอีเมลยืนยันแล้ว ตรวจสอบกล่องจดหมายของคุณ",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "ยืนยันอีเมลของคุณ",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "ลงชื่อเข้าใช้ด้วยอีเมลและรหัสผ่านที่คุณใช้สมัคร",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "ยินดีต้อนรับกลับ",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
     ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("Avenue K Shop"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
@@ -180,6 +433,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contact": MessageLookupByLibrary.simpleMessage("ติดต่อ"),
     "contactUs": MessageLookupByLibrary.simpleMessage("ติดต่อเรา"),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "ดำเนินการต่อด้วย Google",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "สกุลเงินของมาเลเซียแบ่งออกเป็นสองประเภท ได้แก่ ริงกิตมาเลเซีย (RM) ใช้เรียกธนบัตร และเซน (sen) ใช้เรียกเหรียญ...",
     ),
@@ -189,6 +445,56 @@ class MessageLookup extends MessageLookupByLibrary {
       "ดาตารันเมอร์เดกา หรือที่รู้จักกันในชื่อเมอร์เดกาสแควร์...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("ธันวาคม"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "ลบบัญชีของฉัน",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage("ลบ"),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "บัญชีของคุณจะถูกลบอย่างถาวร การดำเนินการนี้ย้อนกลับไม่ได้",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "ลบบัญชีของคุณใช่ไหม",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "กำลังลบบัญชีของคุณ…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "ลบบัญชีของคุณแล้ว",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "ไม่สามารถลบบัญชีของคุณได้ โปรดลองอีกครั้ง",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "บัญชีและโปรไฟล์ของคุณ: ชื่อ อีเมล ช่วงอายุ ประเทศ และความสนใจ",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "การลงชื่อเข้าใช้บัญชีนี้ด้วยอีเมล Google หรือ Apple",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "ทริปและบุ๊กมาร์กที่บันทึกไว้ในอุปกรณ์นี้จะยังอยู่ในอุปกรณ์นี้",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "ป้อนรหัสผ่านเพื่อยืนยัน",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "เซสชันของคุณหมดอายุแล้ว โปรดลงชื่อเข้าใช้อีกครั้ง",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "เมื่อลบบัญชีแล้วจะกู้คืนไม่ได้ หากต้องการใช้ฟีเจอร์สมาชิกอีกครั้ง คุณจะต้องสร้างบัญชีใหม่",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "การดำเนินการนี้ย้อนกลับไม่ได้",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "คุณสามารถลบบัญชีบนเว็บได้เช่นกัน",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "สิ่งที่จะถูกลบ",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("ทันตกรรม"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "เดนทัลโปร (กัวลาลัมเปอร์ มาเลเซีย)",
@@ -239,7 +545,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Damansara, สวนตาซิกเปอร์ดานา, 50480 กัวลาลัมเปอร์",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("ทั้งหมด"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage(
+      "หมวดหมู่การสำรวจ",
+    ),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "ยังไม่มีข้อมูลที่นี่ ดึงลงเพื่อรีเฟรช",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("สำรวจกรุงเทพ"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "โหลดสถานที่ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("ทริปของฉัน"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "คุณออฟไลน์อยู่ กำลังแสดงสถานที่ที่บันทึกไว้",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("ลองอีกครั้ง"),
     "extremeSports": MessageLookupByLibrary.simpleMessage("กีฬาผาดโผน"),
     "federalTerritoryMosque": MessageLookupByLibrary.simpleMessage(
       "มัสยิดเขตสหพันธ์กัวลาลัมเปอร์",
@@ -291,7 +612,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("นักเดินทาง"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("สวัสดีตอนเช้า"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("สวัสดีตอนค่ำ"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("วัดกวนตี่"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "8:30 น. - 17:30 น. (วันธรรมดา) / ปิดในวันหยุดสุดสัปดาห์",
@@ -299,6 +620,51 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, Jalan Tun H S Lee, ใจกลางเมือง, 50000 กัวลาลัมเปอร์",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage("สมัครสมาชิกฟรี"),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage("ควิซ KL รายวัน"),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "อ่านอีบุ๊กทุกเล่มฟรี",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "อีบุ๊ก KL The Guide",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "ลงชื่อเข้าใช้เพื่อปลดล็อกอีบุ๊กทั้งหมด",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("นักสำรวจ"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage(
+      "อีบุ๊กที่ล็อกไว้",
+    ),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "สมัครฟรี แสตมป์แลนด์มาร์กและควิซรายวันจะมาเร็ว ๆ นี้",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage("เฉพาะสมาชิก"),
+    "guestMode": MessageLookupByLibrary.simpleMessage("โหมดผู้เยี่ยมชม"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("ไว้ทีหลัง"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "เปิดให้ผู้เยี่ยมชม",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "ตัวเลือกการลงชื่อเข้าใช้อื่นๆ",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("พาสปอร์ต KL"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage(
+      "แตะรายการที่ล็อกไว้",
+    ),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "ตัวอย่างฟรีและสำหรับสมาชิก",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage("อ่านอีบุ๊ก"),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "ค้นหาสถานที่ อาหาร อีเวนต์...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "ค้นหาในกัวลาลัมเปอร์",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "ลงชื่อเข้าใช้เพื่อปลดล็อก",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("บริการสุขภาพ"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("เฮลิ เลานจ์ บาร์"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -679,6 +1045,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("????????????"),
     "november": MessageLookupByLibrary.simpleMessage("พฤศจิกายน"),
     "october": MessageLookupByLibrary.simpleMessage("ตุลาคม"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("เริ่มต้น"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("ถัดไป"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("ข้าม"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "ค้นหาสถานที่ใน Explore ดูรายละเอียด แล้วเพิ่มลงในทริปของฉัน ทีละวัน พร้อมเวลาและการแจ้งเตือน",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "อ่านคู่มือ ถาม Travel Buddy",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage(
       "เปิด 24 ชั่วโมง (ทุกวัน)",
     ),
@@ -746,6 +1126,25 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("โทรศัพท์"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("เลือกภาษา"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage("เพิ่มในทริปของฉัน"),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("เพิ่มแล้ว"),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("กลับ"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage("เพิ่มในวันไหน?"),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("ปิดแล้ว"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("วันใหม่"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("เปิดในแผนที่"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("เปิดอยู่"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "นำออกจากที่บันทึกไว้แล้ว",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("บันทึกสถานที่"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("บันทึกแล้ว"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage("นำออกจากที่บันทึกไว้"),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("ดูทริป"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage(
       "สถานที่สักการะบูชา",
     ),
@@ -765,6 +1164,76 @@ class MessageLookup extends MessageLookupByLibrary {
       "กดกลับอีกครั้งเพื่อออก",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("ก่อนหน้า"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("บัญชี"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("ต่ำกว่า 18"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("ช่วงอายุ"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "โปรดเลือกช่วงอายุ",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("เร็วๆ นี้"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "เพิ่มช่วงอายุ ประเทศ และความสนใจของคุณ",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("ประเทศ"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "โปรดเลือกประเทศ",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("โหมดมืด"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage("ลบบัญชี"),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage("ชื่อที่แสดง"),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "โปรดใส่ชื่อที่แสดง",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage("แก้ไขโปรไฟล์"),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "สถานที่ท่องเที่ยว",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("วัฒนธรรม"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("อีเวนต์"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("อาหาร"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("ธรรมชาติ"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "ไนท์ไลฟ์",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("ช้อปปิ้ง"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("ความสนใจ"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "เลือกได้หลายข้อ",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("ออกจากระบบ"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "สถานที่ที่บันทึกไว้และทริปของคุณยังอยู่ในอุปกรณ์นี้",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("ออกจากระบบไหม"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "สมาชิก KL Buddy",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage(
+      "แผนการเดินทางของฉัน",
+    ),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "ส่งข่าวสาร KL รายเดือนให้ฉัน",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage("ไม่พบประเทศ"),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage(
+      "การตั้งค่าความเป็นส่วนตัว",
+    ),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "จัดการวิธีที่โฆษณาใช้ข้อมูลของคุณ",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "ภูมิภาคของคุณไม่ต้องเลือกตัวเลือกความเป็นส่วนตัว",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage("ค้นหาประเทศ"),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage("รัฐ (ไม่บังคับ)"),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage("ไม่ระบุ"),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("ตามระบบ"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("โปรไฟล์"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("อัปเดตโปรไฟล์แล้ว"),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage(
       "???????????????",
     ),
@@ -868,6 +1337,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "spaTime": MessageLookupByLibrary.simpleMessage("เวลาเข้าสปา"),
     "spendNightOut": MessageLookupByLibrary.simpleMessage("ใช้เวลายามค่ำคืน"),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "วัดศรีกันดาสวามี",
     ),
@@ -944,6 +1415,65 @@ class MessageLookup extends MessageLookupByLibrary {
       "สถานที่พักที่แนะนำ",
     ),
     "travelTips": MessageLookupByLibrary.simpleMessage("เคล็ดลับการเดินทาง"),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("เพิ่มค่าใช้จ่าย"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("เพิ่มวัน"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "เปลี่ยนการแจ้งเตือน",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage("ย้ายไปวันไหน"),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "ใส่จำนวนเงิน เช่น 25 หรือ 25.50",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage(
+      "ค่าใช้จ่ายโดยประมาณ",
+    ),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "จำนวนเงินมากเกินไป",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "ยังไม่มีแผนสำหรับวันนี้",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "เปิดสถานที่ใดก็ได้แล้วแตะ เพิ่มในทริปของฉัน เพื่อวางแผนแต่ละวันที่นี่",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "ทริปของคุณยังว่างอยู่",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("สำรวจสถานที่"),
+    "tripMore": MessageLookupByLibrary.simpleMessage("ตัวเลือกเพิ่มเติม"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage("ย้ายไปวันอื่น"),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "การแจ้งเตือนทริป",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "การแจ้งเตือนของ KL The Guide ปิดอยู่",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "เลือกเวลาในอนาคต",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "ลบการแจ้งเตือนแล้ว",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage("ลบออกจากทริป"),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "ลบการแจ้งเตือน",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage("ลากเพื่อจัดลำดับ"),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage("ตั้งการแจ้งเตือน"),
+    "tripShare": MessageLookupByLibrary.simpleMessage("แชร์ทริป"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "ทริปของฉัน — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("ทริป KL ของฉัน"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "อนุสาวรีย์แห่งชาติเป็นเกียรติแก่ทหารที่สละชีพ...",
     ),

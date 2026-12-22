@@ -18,6 +18,8 @@ class Member {
     required this.interests,
     required this.newsletterOptIn,
     required this.hasNewNews,
+    this.emailVerified = true,
+    this.hasPassword = false,
   });
 
   /// The server's member id (`members.id`), used as the analytics user
@@ -43,6 +45,19 @@ class Member {
   final bool newsletterOptIn;
   final bool hasNewNews;
 
+  /// Whether the member confirmed their email (`email_verified`). True
+  /// when the server doesn't send it, so no one is asked to verify for
+  /// nothing.
+  final bool emailVerified;
+
+  /// Whether the account has a password (`has_password`): false for
+  /// Google- or Apple-only accounts.
+  final bool hasPassword;
+
+  /// Whether to ask the member to verify their email: only email/password
+  /// accounts (Google and Apple already verify the address).
+  bool get needsEmailVerification => !emailVerified && hasPassword;
+
   factory Member.fromJson(JsonMap json) => Member(
         id: jsonString(json, 'id'),
         signupSource: jsonString(json, 'signup_source'),
@@ -63,6 +78,10 @@ class Member {
             : const [],
         newsletterOptIn: jsonBool(json['newsletter_opt_in']),
         hasNewNews: jsonBool(json['has_new_news']),
+        emailVerified: json.containsKey('email_verified')
+            ? jsonBool(json['email_verified'])
+            : true,
+        hasPassword: jsonBool(json['has_password']),
       );
 
   @override

@@ -5,9 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kltheguide/models/notification_record.dart';
 
 /// Local history of push notifications received while the app was running
-/// (foreground display or tapped-to-open) — OneSignal's SDK doesn't expose a
-/// way to retrieve notifications delivered while the app was fully closed,
-/// so this can only capture what arrives from when a session first sees it.
+/// (foreground display or tapped-to-open), fed by `PushViewModel` (FCM).
+/// Notifications delivered while the app was closed and never tapped can't
+/// be retrieved, so this only captures what the app gets to see.
 class NotificationInboxService {
   static const _key = 'notification_inbox';
   static const _seenKey = 'notification_inbox_seen_at';

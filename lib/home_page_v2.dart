@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'constants/app_colors.dart';
 import 'theme/app_component_colors.dart';
@@ -16,7 +17,7 @@ import 'services/api_service.dart';
 import 'services/url_service.dart';
 import 'services/weather_service.dart';
 import 'travel_tools_page.dart';
-import 'trip_planner_page.dart';
+import 'package:kltheguide/features/trip/my_trip_page.dart';
 import 'widgets/home_banner_carousel.dart';
 import 'widgets/action_card.dart';
 import 'widgets/guidebook_chip.dart';
@@ -554,10 +555,7 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
       (
         Icons.card_travel,
         'My Trip',
-        () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const TripPlannerPage()),
-            ),
+        () => MyTripPage.open(context),
         colors.myTrip,
       ),
       (
@@ -670,14 +668,19 @@ class _HighlightTile extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            CachedNetworkImage(
-              imageUrl: imageUrl,
-              fit: BoxFit.cover,
-              placeholder: (context, url) => Container(color: palette.card),
-              errorWidget: (context, url, error) => Container(
-                color: palette.card,
-                child: Icon(Icons.image_not_supported_outlined,
-                    color: palette.textSecondary),
+            LayoutBuilder(
+              builder: (context, box) => CachedNetworkImage(
+                cacheManager: AppImageCache.instance,
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                memCacheWidth: AppImageCache.coverCacheWidth(context,
+                    width: box.maxWidth, height: box.maxHeight),
+                placeholder: (context, url) => Container(color: palette.card),
+                errorWidget: (context, url, error) => Container(
+                  color: palette.card,
+                  child: Icon(Icons.image_not_supported_outlined,
+                      color: palette.textSecondary),
+                ),
               ),
             ),
             DecoratedBox(
@@ -772,6 +775,7 @@ class _RecommendationCard extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               CachedNetworkImage(
+                cacheManager: AppImageCache.instance,
                 imageUrl: imageUrl,
                 fit: BoxFit.cover,
                 memCacheWidth: 600,

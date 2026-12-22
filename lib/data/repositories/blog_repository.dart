@@ -34,16 +34,7 @@ class BlogRepository {
       // Same keys as the old _fetchBlogPage, so its saved content is reused.
       key: pageToken == null ? 'blog_page1' : 'blog_page_$pageToken',
       fetch: () async {
-        final uri = Uri.https(
-          'www.googleapis.com',
-          '/blogger/v3/blogs/$_blogId/posts',
-          {
-            'key': _apiKey,
-            'maxResults': '$maxResults',
-            if (pageToken != null) 'pageToken': pageToken,
-            'fetchImages': 'true',
-          },
-        );
+        final uri = postsUri(pageToken: pageToken, maxResults: maxResults);
         final result = await _api.getJson(uri);
         return result.map((decoded) => jsonObject(decoded, 'Blogger API'));
       },
@@ -52,4 +43,16 @@ class BlogRepository {
     );
     return result.map(BlogFeedPage.fromJson);
   }
+
+  /// The Blogger API request for one page of posts (with their images).
+  static Uri postsUri({String? pageToken, int maxResults = 10}) => Uri.https(
+        'www.googleapis.com',
+        '/blogger/v3/blogs/$_blogId/posts',
+        {
+          'key': _apiKey,
+          'maxResults': '$maxResults',
+          if (pageToken != null) 'pageToken': pageToken,
+          'fetchImages': 'true',
+        },
+      );
 }
