@@ -1,6 +1,7 @@
 // ignore_for_file: constant_identifier_names
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/legacy_cache_cleanup.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/widgets/skyline_background.dart';
 import 'package:kltheguide/theme/app_component_colors.dart';
@@ -10,16 +11,20 @@ import 'package:kltheguide/ebook_page.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:onesignal_flutter/onesignal_flutter.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:kltheguide/voucher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'generated/l10n.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:kltheguide/maps_page.dart';
-import 'package:kltheguide/onboarding_page.dart';
-import 'package:kltheguide/services/notification_inbox_service.dart';
-import 'package:kltheguide/services/onboarding_service.dart';
+import 'package:kltheguide/data/services/launch_flow_store.dart';
+import 'package:kltheguide/features/onboarding/launch_flow_view_model.dart';
+import 'package:kltheguide/features/onboarding/splash_page.dart';
+import 'package:kltheguide/features/shell/shell_page.dart';
+import 'package:kltheguide/data/services/push_messaging_service.dart';
+import 'package:kltheguide/features/events/weekly_events_view_model.dart';
+import 'package:kltheguide/features/notifications/push_view_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kltheguide/theme/app_theme.dart';
 import 'package:kltheguide/services/url_service.dart';
@@ -41,17 +46,18 @@ import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'package:kltheguide/data/services/sign_in_method_store.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
-import 'package:kltheguide/features/shell/shell_page.dart';
+import 'package:kltheguide/features/trip/trip_view_model.dart';
+import 'package:pdfrx/pdfrx.dart';
 import 'package:provider/provider.dart';
 
 
-// From the OneSignal dashboard (Settings > Keys & IDs). This is a public
-// identifier, safe to compile into the app — not a secret.
-const String kOneSignalAppId = '2a0a2a6c-040b-49ae-967a-4ddf232ce7c8';
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // pdfrx: sets Pdfrx.getCacheDirectory (and asset loading) before any PDF
+  // is opened; PdfDocument.openCustom/openFile need it.
+  pdfrxFlutterInitialize();
   // Starts the 60s no-interstitial window. The AdMob SDK itself is
   // initialized after the consent check (see AdCoordinator.initialize below).
   AdCoordinator.instance.markAppLaunch();
@@ -62,40 +68,65 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final analytics = AnalyticsService(FirebaseAnalytics.instance);
 
-  OneSignal.initialize(kOneSignalAppId);
-  if (await PreferencesService.getPushNotificationsEnabled()) {
-    OneSignal.Notifications.requestPermission(true);
-  } else {
-    OneSignal.User.pushSubscription.optOut();
-  }
-  // Records notifications locally for the in-app Notifications inbox.
-  // OneSignal has no API to retrieve ones delivered while fully closed, so
-  // this only captures what arrives while the app can observe it.
-  OneSignal.Notifications.addForegroundWillDisplayListener((event) {
-    final n = event.notification;
-    NotificationInboxService.add(n.title ?? '', n.body ?? '');
-  });
-  OneSignal.Notifications.addClickListener((event) {
-    final n = event.notification;
-    NotificationInboxService.add(n.title ?? '', n.body ?? '');
-  });
+  // After the native splash. First launch: "Begin your KL journey" ->
+  // Onboarding -> Sign In; later launches go straight to the shell (Sign
+  // In once after an update from the old app or a log out).
+  final launchFlowStore = LaunchFlowStore();
+  final launchFlow = await LaunchFlowViewModel.load(launchFlowStore);
+
+  // Push (FCM): data-only messages that arrive while the app is in the
+  // background or closed are shown by this handler. Subscribing to the
+  // weekly events topic, the permission prompt and taps are handled by
+  // PushViewModel (never during the first-launch flow).
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
 
   final savedLocale = await LocaleService.loadSavedLocale();
   final savedThemeMode = await ThemeService.loadSavedThemeMode();
   final savedAccentPreset = await AccentColorService.loadSavedAccentPreset();
-  final hasSeenOnboarding = await OnboardingService.hasSeenOnboarding();
 
   runApp(MultiProvider(
     // ApiClient and repositories for the MVVM data layer (lazy: nothing is
     // created until a view model reads it), then app-wide view models.
     providers: [
       ...buildDataProviders(analytics: analytics),
+      ChangeNotifierProvider<LaunchFlowViewModel>.value(value: launchFlow),
       // Not lazy: created at launch so the saved-session check runs once.
       ChangeNotifierProvider<AuthViewModel>(
         create: (context) =>
-            AuthViewModel(context.read(), analytics: analytics)..checkSession(),
+            AuthViewModel(
+          context.read(),
+          analytics: analytics,
+          methodStore: SignInMethodStore(),
+          launchFlowStore: launchFlowStore,
+        )..checkSession(),
+        lazy: false,
+      ),
+      // Not lazy: keeps the weekly events push topic in step with the
+      // session, and catches the notification tap that launched the app.
+      ChangeNotifierProvider<PushViewModel>(
+        create: (context) => PushViewModel(
+          repository: context.read(),
+          auth: context.read<AuthViewModel>(),
+        )..init(),
+        lazy: false,
+      ),
+      // This week's free events (members) or their count (guests): Home
+      // and the All events page.
+      ChangeNotifierProvider<WeeklyEventsViewModel>(
+        create: (context) => WeeklyEventsViewModel(
+          repository: context.read(),
+          auth: context.read<AuthViewModel>(),
+        )..init(),
+      ),
+      // Not lazy: loads the trip and reschedules its saved reminders at
+      // launch; My Trip and Place Detail share it.
+      ChangeNotifierProvider<TripViewModel>(
+        create: (context) => TripViewModel(
+          repository: context.read(),
+          reminders: context.read(),
+        )..init(),
         lazy: false,
       ),
     ],
@@ -103,7 +134,7 @@ void main() async {
       initialLocale: savedLocale,
       initialThemeMode: savedThemeMode,
       initialAccentPreset: savedAccentPreset,
-      showOnboarding: !hasSeenOnboarding,
+      showOnboarding: launchFlow.isFirstLaunch,
       analyticsObserver: analytics.observer,
     ),
   ));
@@ -117,6 +148,11 @@ void main() async {
   AdCoordinator.instance.initialize();
   // Analytics follows the same UMP choice as ads.
   AdCoordinator.instance.consentGathered.then((_) => analytics.applyConsent());
+
+  // One-off: delete the old default image/PDF cache, after the first frame
+  // so launch isn't delayed. Not awaited; errors are swallowed inside.
+  WidgetsBinding.instance
+      .addPostFrameCallback((_) => LegacyCacheCleanup.run());
 }
 
 class MyApp extends StatefulWidget {
@@ -132,6 +168,9 @@ class MyApp extends StatefulWidget {
   final Locale? initialLocale;
   final ThemeMode? initialThemeMode;
   final AccentPreset? initialAccentPreset;
+
+  /// First launch: start on "Begin your KL journey" (then onboarding and
+  /// Sign In) instead of the shell.
   final bool showOnboarding;
 
   /// Logs a `screen_view` for every named route.
@@ -232,10 +271,13 @@ class _MyAppState extends State<MyApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         // home: const Scaffold(body: SkylineBackground()),
-        // After onboarding: the 5-tab app shell. (MyHomePage below is the
-        // old main screen, kept until cleanup.)
+        // The native splash stays only until this first frame (no extra
+        // delay). First launch: "Begin your KL journey" -> Onboarding ->
+        // shell, which shows Sign In once when due (see FirstLaunchSignIn).
+        // Otherwise straight to the 5-tab shell.
+        // (MyHomePage below is the old main screen, kept until cleanup.)
         home: widget.showOnboarding
-            ? const OnboardingPage()
+            ? const SplashPage()
             : const ShellPage(),
         routes: appRoutes,
         // Re-checks that floating buttons never cover an AdMob banner

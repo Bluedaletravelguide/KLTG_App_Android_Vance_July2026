@@ -23,7 +23,98 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "Версия приложения: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}, ${name}";
+  static String m1(city) => "Ежемесячные новости ${city}";
+
+  static String m2(city) => "Проверяйте знания о ${city} каждый день.";
+
+  static String m3(city) => "Ежедневная викторина о ${city}";
+
+  static String m4(city) =>
+      "Отмечайтесь у достопримечательностей ${city}, чтобы заполнить Паспорт.";
+
+  static String m5(company, terms, privacy) =>
+      "Продолжая, вы принимаете ${terms} и ${privacy} компании ${company}.";
+
+  static String m6(time) => "Отправить снова через ${time}";
+
+  static String m7(time) => "Отправить ещё раз через ${time}";
+
+  static String m8(email) =>
+      "Если аккаунт для ${email} существует, мы отправили ссылку для сброса. Проверьте входящие и папку «Спам».";
+
+  static String m9(city) => "Бесплатно для всех гостей ${city}";
+
+  static String m10(appName) => "Вход в ${appName}";
+
+  static String m11(city) => "ПАСПОРТ ${city}";
+
+  static String m12(email) =>
+      "Мы отправили ссылку на ${email}. Нажмите на неё, чтобы подтвердить аккаунт.";
+
+  static String m13(city) => "Ваш аккаунт готов. Начните знакомство с ${city}.";
+
+  static String m14(greeting, name) => "${greeting}, ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "Также отписаться от ${newsletter}";
+
+  static String m22(greeting, name) => "${greeting}, ${name}";
+
+  static String m23(feature) => "Войдите бесплатно, чтобы открыть: ${feature}.";
+
+  static String m24(city) =>
+      "Исторические переулки, ночная еда на Джалан Алор, городские спа и события выходных по всему ${city}.";
+
+  static String m25(city) => "Откройте ${city} как местный";
+
+  static String m26(city) => "Планируйте дни в ${city}";
+
+  static String m27(appName) =>
+      "Читайте электронные книги ${appName} в приложении и спрашивайте Travel Buddy, нашего ИИ-помощника, о советах в поездке.";
+
+  static String m28(index, total) => "Слайд ${index} из ${total}";
+
+  static String m29(day) => "Добавлено: ${day}";
+
+  static String m30(day) => "Уже есть: ${day}";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'Пока нет мест', one: '${count} место', few: '${count} места', many: '${count} мест', other: '${count} места')}";
+
+  static String m32(current, total) => "Фото ${current} из ${total}";
+
+  static String m33(points, stamps) => "${points} б. · ${stamps} штампов";
+
+  static String m34(count) => "Сохранённое (${count})";
+
+  static String m35(count) => "Сохранённые места (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'Вход через Google', 'apple': 'Вход через Apple', 'other': 'Вход по эл. почте'})}";
+
+  static String m37(city) => "Начните путешествие по ${city}";
+
+  static String m38(city) => "Лучший спутник в ${city}";
+
+  static String m39(day) => "Примерно за ${day}";
+
+  static String m40(day) => "Перенесено: ${day}";
+
+  static String m41(day) => "В плане поездки: ${day}";
+
+  static String m42(time) => "Напоминание ${time}";
+
+  static String m43(time) => "Напоминание на ${time}";
+
+  static String m44(day) => "Удалить ${day}";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'В этом дне нет мест.', one: 'Из поездки будет удалено 1 место.', few: 'Из поездки будет удалено ${count} места.', many: 'Из поездки будет удалено ${count} мест.', other: 'Из поездки будет удалено ${count} места.')}";
+
+  static String m46(title) => "${title} удалено";
+
+  static String m47(amount) => "Всего за поездку ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +122,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("Экран мероприятий"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("О нас"),
     "accentColor": MessageLookupByLibrary.simpleMessage("????????? ????"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("Отмена"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("Очистить"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("Удалить"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("Сохранить"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("Настройки"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("Отменить"),
     "address": MessageLookupByLibrary.simpleMessage("адрес"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -60,6 +157,166 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "Скульптурный сад АСЕАН, Персиаран Султан Салахуддин, Тасик Пердана, 50480 Куала-Лумпур",
+    ),
+    "authBack": MessageLookupByLibrary.simpleMessage("Назад"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage(
+      "Вернуться ко входу",
+    ),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "Новые места и события по почте, только с вашего согласия.",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "Собирайте штампы достопримечательностей",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage("Проверьте почту"),
+    "authChecking": MessageLookupByLibrary.simpleMessage("Проверяем…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "Скоро для участников",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "Продолжить с email",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "Создать аккаунт",
+    ),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Придумайте пароль",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Сохраните профиль и будьте готовы к штампам Паспорта и ежедневной викторине, когда они появятся.",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "Создайте бесплатный аккаунт",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "Создаём аккаунт…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("Закрыть"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("Email"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Введите корректный email.",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "Этот email уже зарегистрирован.",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "Email подтверждён ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Продолжить как гость",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "Забыли пароль?",
+    ),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage(
+      "Бесплатное членство",
+    ),
+    "authFullName": MessageLookupByLibrary.simpleMessage("Полное имя"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("Ваше имя"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Уже есть аккаунт? Войти",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage("Скрыть пароль"),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage("Я подтвердил(а)"),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "Мы отправили ссылку ещё раз.",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage("Введите имя."),
+    "authNewHere": MessageLookupByLibrary.simpleMessage(
+      "Впервые здесь? Создайте аккаунт",
+    ),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "Ещё не подтверждено — проверьте входящие и папку «Спам».",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "Нет подключения к интернету. Попробуйте ещё раз.",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage("Открыть почту"),
+    "authOr": MessageLookupByLibrary.simpleMessage("или"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("Пароль"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage("Введите пароль"),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "Введите пароль.",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "Не менее 8 символов",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "Пароль слишком длинный.",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "Используйте не менее 8 символов.",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Политика конфиденциальности",
+    ),
+    "authResend": MessageLookupByLibrary.simpleMessage("Отправить снова"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage("Отправить снова"),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage("Отправить ещё раз"),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "Создать аккаунт",
+    ),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Введите email, указанный при регистрации, и мы пришлём ссылку для сброса.",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage("Сброс пароля"),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage(
+      "Отправить ссылку",
+    ),
+    "authSending": MessageLookupByLibrary.simpleMessage("Отправляем…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage("Показать пароль"),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("Войти"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "Войти или зарегистрироваться",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "Вход через Apple",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("Входим…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("Пропустить"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("УЧАСТНИК"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage(
+      "ДОБРО ПОЖАЛОВАТЬ",
+    ),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage("Начать"),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage(
+      "Условия использования",
+    ),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "Этот аккаунт использует вход через Google.",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "Подтвердите email — проверьте почту.",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "Письмо для подтверждения отправлено. Проверьте почту.",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "Подтвердите email",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Войдите с email и паролем, указанными при регистрации.",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "С возвращением",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "Неверный email или пароль.",
     ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("Магазин Avenue K"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
@@ -178,6 +435,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contact": MessageLookupByLibrary.simpleMessage("Контакты"),
     "contactUs": MessageLookupByLibrary.simpleMessage("Свяжитесь с нами"),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Продолжить с Google",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "Денежная единица Малайзии разделена на две части. Термин \'Ringgit Malaysia (RM)\' используется для обозначения бумажных денег. Номиналы: RM1, RM5, RM10, RM20, RM50 и RM100. Монеты называются сен (центовые). Номиналы монет: 5 сен, 10 сен, 20 сен и 50 сен.",
     ),
@@ -187,6 +447,58 @@ class MessageLookup extends MessageLookupByLibrary {
       "Датаран Мердека, также известная как площадь Мердека, является самой известной достопримечательностью KL...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("Декабрь"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "Удалить мой аккаунт",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage(
+      "Удалить",
+    ),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Ваш аккаунт будет удалён навсегда. Это действие нельзя отменить.",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Удалить аккаунт?",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "Удаляем аккаунт…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "Ваш аккаунт удалён",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Не удалось удалить аккаунт. Попробуйте ещё раз.",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "Ваш аккаунт и профиль: имя, email, возрастная группа, страна и интересы",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "Вход в этот аккаунт через email, Google или Apple",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "Поездки и закладки, сохранённые на этом устройстве, останутся на нём.",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "Введите пароль для подтверждения.",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "Сеанс истёк. Войдите снова.",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "После удаления аккаунт нельзя восстановить. Чтобы снова пользоваться функциями для участников, нужно будет создать новый аккаунт.",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "Это действие нельзя отменить",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "Удалить аккаунт можно также на сайте",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "Что будет удалено",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "Неверный пароль. Попробуйте ещё раз.",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("Стоматология"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "DentalPro (Куала-Лумпур, Малайзия)",
@@ -237,7 +549,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "Джалан Дамансара, Тасик Пердана, 50480 Куала-Лумпур",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("Все"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage("Категории"),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "Здесь пока ничего нет. Потяните вниз, чтобы обновить.",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("Исследуйте KL"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "Не удалось загрузить места. Проверьте подключение и повторите попытку.",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("Моя поездка"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "Нет подключения. Показаны сохранённые места.",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("Повторить"),
     "extremeSports": MessageLookupByLibrary.simpleMessage(
       "Экстремальные виды спорта",
     ),
@@ -291,7 +616,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("путешественник"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("Доброе утро"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("Доброй ночи"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("Храм Гуан Ди"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "8:30 - 17:30 (будние дни) / Закрыто на выходные",
@@ -299,6 +624,57 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, Джалан Тун Х С Ли, Центр города, 50000 Куала-Лумпур",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage(
+      "Станьте участником — это бесплатно",
+    ),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage(
+      "Ежедневная викторина KL",
+    ),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "Читайте все электронные книги бесплатно",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "Электронные книги KL The Guide",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "Войдите, чтобы открыть все электронные книги",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("Путешественник"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage(
+      "Закрытые e-книги",
+    ),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "Регистрация бесплатна. Штампы достопримечательностей и викторина скоро появятся.",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage(
+      "Только для участников",
+    ),
+    "guestMode": MessageLookupByLibrary.simpleMessage("Гостевой режим"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("Не сейчас"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "Открыто для гостей",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "Другие способы входа",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("Паспорт KL"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage(
+      "Нажмите на закрытый пункт",
+    ),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Бесплатно и для участников",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage("Читать"),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Ищите места, еду, события...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "Поиск по Куала-Лумпуру",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "Войдите, чтобы открыть",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("Здравоохранение"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("Heli Lounge Bar"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -675,6 +1051,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("???????????"),
     "november": MessageLookupByLibrary.simpleMessage("Ноябрь"),
     "october": MessageLookupByLibrary.simpleMessage("Октябрь"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Начать"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("Далее"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("Пропустить"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "Находите места в разделе Explore, смотрите подробности и добавляйте их в «Моя поездка» по дням, со временем и напоминаниями.",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "Читайте гид, спрашивайте Travel Buddy",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage(
       "Открыто 24 часа (ежедневно)",
     ),
@@ -738,6 +1128,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("Телефон"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("Выберите язык"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
+      "Добавить в «Мою поездку»",
+    ),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Уже добавлено"),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("Назад"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage(
+      "В какой день добавить?",
+    ),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("Закрыто"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("Новый день"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Открыть в Картах"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("Сейчас открыто"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "Удалено из сохранённых",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("Сохранить место"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("Сохранено"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage(
+      "Удалить из сохранённых",
+    ),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("Открыть поездку"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage("Места поклонения"),
     "placesToShop": MessageLookupByLibrary.simpleMessage("Места для шопинга"),
     "placesToStay": MessageLookupByLibrary.simpleMessage(
@@ -759,6 +1174,86 @@ class MessageLookup extends MessageLookupByLibrary {
       "Нажмите еще раз, чтобы выйти",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Предыдущий"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("Аккаунт"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("До 18"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("Возраст"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "Выберите возраст",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("Скоро"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "Укажите возраст, страну и интересы",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("Страна"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "Выберите страну",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("Тёмная тема"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "Удалить аккаунт",
+    ),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage(
+      "Отображаемое имя",
+    ),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Введите отображаемое имя",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage(
+      "Редактировать профиль",
+    ),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "Достопримечательности",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("Культура"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("События"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("Еда"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("Природа"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "Ночная жизнь",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("Шопинг"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("Интересы"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "Выберите сколько угодно",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("Выйти"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "Сохранённые места и поездка останутся на этом устройстве.",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("Выйти?"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "Участник KL Buddy",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage("План поездки"),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "Присылать ежемесячные новости KL",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage(
+      "Ничего не найдено",
+    ),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage(
+      "Настройки конфиденциальности",
+    ),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "Как реклама использует ваши данные",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "Для вашего региона настройки не требуются.",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
+      "Поиск страны",
+    ),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage(
+      "Штат (необязательно)",
+    ),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage("Не указано"),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("Системная"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("Профиль"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("Профиль обновлён"),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage(
       "????????? ??????????? ????",
     ),
@@ -866,6 +1361,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Проведите ночь вне дома",
     ),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Храм Шри Кандасвами",
     ),
@@ -944,6 +1441,69 @@ class MessageLookup extends MessageLookupByLibrary {
     "travelTips": MessageLookupByLibrary.simpleMessage(
       "Советы путешественникам",
     ),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("Добавить расход"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("Добавить день"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "Изменить напоминание",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage("На какой день?"),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "Введите сумму, например 25 или 25.50",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage(
+      "Примерная стоимость",
+    ),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "Слишком большая сумма",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "На этот день пока ничего не запланировано.",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Откройте любое место и нажмите «Добавить в поездку», чтобы планировать дни здесь.",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "В поездке пока пусто",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("Смотреть места"),
+    "tripMore": MessageLookupByLibrary.simpleMessage("Ещё"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
+      "Перенести на другой день",
+    ),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "Напоминания о поездке",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "Уведомления KL The Guide отключены",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "Выберите время в будущем",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "Напоминание удалено",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Убрать из поездки"),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "Удалить напоминание",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage(
+      "Перетащите, чтобы изменить порядок",
+    ),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage("Напоминание"),
+    "tripShare": MessageLookupByLibrary.simpleMessage("Поделиться поездкой"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "Моя поездка — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("Моя поездка в KL"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "Национальный монумент увековечивает память о малайзийских солдатах, погибших во время борьбы за независимость...",
     ),

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -451,6 +452,7 @@ class _TripItemRow extends StatelessWidget {
                     child: const Icon(Icons.image_not_supported_outlined),
                   )
                 : CachedNetworkImage(
+                    cacheManager: AppImageCache.instance,
                     imageUrl: item.imageUrl,
                     width: 52,
                     height: 52,

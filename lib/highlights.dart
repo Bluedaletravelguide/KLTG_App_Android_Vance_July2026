@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -56,6 +57,7 @@ class GlancePage extends StatelessWidget {
             Stack(
               children: [
                 CachedNetworkImage(
+                  cacheManager: AppImageCache.instance,
                   // The old hardcoded URL 404s — the file no longer exists
                   // on the live server. Replaced with the same hero image
                   // new.kltheguide.com.my uses for this page's own card.

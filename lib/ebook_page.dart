@@ -5,6 +5,8 @@ import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
+import 'package:kltheguide/core/cache/app_pdf_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/models/content_item.dart';
@@ -94,6 +96,7 @@ class CardListWidget extends StatelessWidget {
                           topRight: Radius.circular(20),
                         ),
                         child: CachedNetworkImage(
+                          cacheManager: AppImageCache.instance,
                           imageUrl: item.imageUrl,
                           fit: BoxFit.cover,
                           height: 220,
@@ -374,6 +377,7 @@ class CardItem extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               CachedNetworkImage(
+                cacheManager: AppImageCache.instance,
                 imageUrl: image,
                 fit: BoxFit.cover,
                 memCacheWidth: 540,
@@ -557,7 +561,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
   void initState() {
     super.initState();
     _fileStream =
-        DefaultCacheManager().getFileStream(widget.pdfUrl, withProgress: true);
+        AppPdfCache.instance.getFileStream(widget.pdfUrl, withProgress: true);
   }
 
   // Swipe horizontal (satu page sebelah satu page)

@@ -23,7 +23,100 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "Bersyon ng App: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}, ${name}";
+  static String m1(city) => "Buwanang balita sa ${city}";
+
+  static String m2(city) => "Subukan ang alam mo tungkol sa ${city} araw-araw.";
+
+  static String m3(city) => "Araw-araw na ${city} quiz";
+
+  static String m4(city) =>
+      "Mag-check in sa mga landmark ng ${city} para punuin ang iyong Passport.";
+
+  static String m5(company, terms, privacy) =>
+      "Sa pagpapatuloy, sumasang-ayon ka sa ${terms} at ${privacy} ng ${company}.";
+
+  static String m6(time) => "Ipadala muli sa ${time}";
+
+  static String m7(time) => "Ipadala muli sa loob ng ${time}";
+
+  static String m8(email) =>
+      "Kung may account para sa ${email}, nagpadala kami ng reset link. Tingnan ang iyong inbox at spam folder.";
+
+  static String m9(city) => "Libre para lahat ng bumibisita sa ${city}";
+
+  static String m10(appName) => "Mag-sign in sa ${appName}";
+
+  static String m11(city) => "${city} PASSPORT";
+
+  static String m12(email) =>
+      "Nagpadala kami ng link sa ${email}. I-tap ito para kumpirmahin ang iyong account.";
+
+  static String m13(city) =>
+      "Handa na ang iyong account. Simulan ang pag-explore sa ${city}.";
+
+  static String m14(greeting, name) => "${greeting}, ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "Itigil din ang ${newsletter}";
+
+  static String m22(greeting, name) => "${greeting}, ${name}";
+
+  static String m23(feature) =>
+      "Mag-sign in nang libre para ma-unlock ang ${feature}.";
+
+  static String m24(city) =>
+      "Mga makasaysayang eskinita, kainan sa Jalan Alor hanggang hatinggabi, urban spa, at mga event tuwing weekend sa buong ${city}.";
+
+  static String m25(city) => "Tuklasin ang ${city} na parang lokal";
+
+  static String m26(city) => "Planuhin ang mga araw mo sa ${city}";
+
+  static String m27(appName) =>
+      "Basahin ang mga e-book ng ${appName} sa app, at magtanong kay Travel Buddy, ang aming AI assistant, para sa mabilis na travel tips.";
+
+  static String m28(index, total) => "Slide ${index} ng ${total}";
+
+  static String m29(day) => "Naidagdag sa ${day}";
+
+  static String m30(day) => "Nasa ${day} na";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'Wala pang lugar', one: '1 lugar', other: '${count} lugar')}";
+
+  static String m32(current, total) => "Larawan ${current} ng ${total}";
+
+  static String m33(points, stamps) => "${points} pts · ${stamps} Stamps";
+
+  static String m34(count) => "Naka-save (${count})";
+
+  static String m35(count) => "Mga naka-save na lugar (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'Naka-sign in gamit ang Google', 'apple': 'Naka-sign in gamit ang Apple', 'other': 'Naka-sign in gamit ang email'})}";
+
+  static String m37(city) => "Simulan ang iyong ${city} journey";
+
+  static String m38(city) => "Ang Pinakamahusay na Kasama sa ${city}";
+
+  static String m39(day) => "Tinatayang kabuuan ng ${day}";
+
+  static String m40(day) => "Inilipat sa ${day}";
+
+  static String m41(day) => "Nasa iyong trip plan: ${day}";
+
+  static String m42(time) => "Paalala ${time}";
+
+  static String m43(time) => "Naitakda ang paalala sa ${time}";
+
+  static String m44(day) => "Alisin ang ${day}";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'Walang lugar sa araw na ito.', one: 'Aalisin nito ang 1 lugar sa iyong trip.', other: 'Aalisin nito ang ${count} lugar sa iyong trip.')}";
+
+  static String m46(title) => "Inalis ang ${title}";
+
+  static String m47(amount) => "Kabuuan ng trip ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +124,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("Mga Kaganapan"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("Tungkol sa Amin"),
     "accentColor": MessageLookupByLibrary.simpleMessage("Kulay ng accent"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("Kanselahin"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("I-clear"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("Alisin"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("I-save"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("I-undo"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -58,6 +157,186 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "ASEAN Sculpture Garden, Persiaran Sultan Salahuddin, Taman Tasik Perdana, 50480 Kuala Lumpur",
+    ),
+    "authBack": MessageLookupByLibrary.simpleMessage("Bumalik"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage(
+      "Bumalik sa sign in",
+    ),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "Mga bagong lugar at event sa email, kung pipiliin mo lang.",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "Mangolekta ng landmark stamps",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage(
+      "Tingnan ang iyong inbox",
+    ),
+    "authChecking": MessageLookupByLibrary.simpleMessage("Sinusuri…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "Malapit na para sa mga miyembro",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "Magpatuloy gamit ang email",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "Gumawa ng account",
+    ),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Gumawa ng password",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "I-save ang iyong profile at maging handa sa Passport stamps at daily quiz kapag inilunsad na.",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "Gumawa ng libreng account",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "Ginagawa ang account…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("Isara"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("Email"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Maglagay ng wastong email address.",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "Naka-register na ang email na ito.",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "Na-verify ang email ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Mag-explore bilang guest",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "Nakalimutan ang password?",
+    ),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage(
+      "Libreng membership",
+    ),
+    "authFullName": MessageLookupByLibrary.simpleMessage("Buong pangalan"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("Iyong pangalan"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "May account na? Mag-sign in",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage(
+      "Itago ang password",
+    ),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage("Na-verify ko na"),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "Ipinadala naming muli ang link.",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Pakilagay ang iyong pangalan.",
+    ),
+    "authNewHere": MessageLookupByLibrary.simpleMessage(
+      "Bago ka rito? Gumawa ng account",
+    ),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "Hindi pa na-verify — tingnan ang inbox at spam folder.",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "Walang internet. Pakisubukang muli.",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage(
+      "Buksan ang email app",
+    ),
+    "authOr": MessageLookupByLibrary.simpleMessage("o"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("Password"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Ilagay ang iyong password",
+    ),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "Ilagay ang iyong password.",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "Hindi bababa sa 8 character",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "Masyadong mahaba ang password.",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "Gumamit ng hindi bababa sa 8 character.",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Patakaran sa Privacy",
+    ),
+    "authResend": MessageLookupByLibrary.simpleMessage("Ipadala muli"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage(
+      "Ipadala muli ang email",
+    ),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage(
+      "Ipadala muli ang link",
+    ),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "Gumawa ng account",
+    ),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Ilagay ang email na ginamit mo sa pag-sign up at padadalhan ka namin ng reset link.",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage(
+      "I-reset ang iyong password",
+    ),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage(
+      "Ipadala ang reset link",
+    ),
+    "authSending": MessageLookupByLibrary.simpleMessage("Ipinapadala…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage(
+      "Ipakita ang password",
+    ),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("Mag-sign in"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "Mag-sign in o sumali nang libre",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "Mag-sign in gamit ang Apple",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("Nagsa-sign in…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("Laktawan muna"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("MIYEMBRO"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage(
+      "MALIGAYANG PAGDATING",
+    ),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage(
+      "Simulan ang pag-explore",
+    ),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage(
+      "Mga Tuntunin ng Paggamit",
+    ),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "Gumagamit ng Google sign-in ang account na ito.",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "Paki-verify ang iyong email — tingnan ang inbox.",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "Naipadala ang verification email. Tingnan ang inbox.",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "I-verify ang iyong email",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Mag-sign in gamit ang email at password na ginamit mo sa pag-sign up.",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Maligayang pagbabalik",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "Mali ang email o password.",
     ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("Avenue K Shop"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
@@ -182,6 +461,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "contactUs": MessageLookupByLibrary.simpleMessage(
       "Makipag-ugnayan sa Amin",
     ),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Magpatuloy gamit ang Google",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "Ang yunit ng pera ng Malaysia ay nahahati sa dalawa. Ang terminong Ringgit Malaysia (RM) ay ginagamit upang tumukoy sa papel na pera. Ang mga denominasyon ay RM1, RM5, RM10, RM 20, RM 50 at RM100. Samantala, ang mga barya ay tinatawag na sen (sentimo). Ang mga denominasyon ay 5 sen, 10 sen, 20 sen at 50 sen.",
     ),
@@ -191,6 +473,58 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ang Dataran Merdeka, kilala rin bilang Merdeka Square, ay ang pinakakilalang palatandaan ng KL...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("Disyembre"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "I-delete ang account ko",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage(
+      "I-delete",
+    ),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Permanenteng ide-delete ang account mo. Hindi na ito maibabalik.",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "I-delete ang account mo?",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "Dine-delete ang account mo…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "Na-delete na ang account mo",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Hindi na-delete ang account mo. Subukan ulit.",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "Ang account at profile mo: pangalan, email, age group, bansa at mga interes",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "Ang pag-sign in sa account na ito gamit ang email, Google o Apple",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "Ang mga trip at bookmark na naka-save sa device na ito ay mananatili sa device na ito.",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "Ilagay ang password mo para kumpirmahin.",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "Nag-expire na ang session mo. Mag-sign in ulit.",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "Kapag na-delete na ang account mo, hindi na ito mababawi. Para magamit muli ang mga feature ng member, kailangan mong gumawa ng bagong account.",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "Hindi na ito maibabalik",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "Puwede mo ring i-delete ang account mo sa web",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "Ano ang ide-delete",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "Maling password. Subukan ulit.",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("Panggipin"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "DentalPro (Kuala Lumpur, Malaysia)",
@@ -241,7 +575,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Damansara, Tasik Perdana, 50480 Kuala Lumpur",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("Lahat"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage(
+      "Mga kategorya ng paggalugad",
+    ),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "Wala pang laman dito. Hilahin pababa para i-refresh.",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("Galugarin ang KL"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "Hindi ma-load ang mga lugar. Suriin ang iyong koneksyon at subukang muli.",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("Aking Biyahe"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "Offline ka. Ipinapakita ang mga naka-save na lugar.",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("Subukang muli"),
     "extremeSports": MessageLookupByLibrary.simpleMessage(
       "Mga Extreme na Isports",
     ),
@@ -295,7 +644,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("manlalakbay"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("Magandang umaga"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("Magandang gabi"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("Guan Di Temple"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "8.30 am - 5.30 pm (Lunes-Biyernes) / Sarado tuwing Sabado at Linggo",
@@ -303,6 +652,57 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, Jalan Tun H S Lee, Sentro ng Lungsod, 50000 Kuala Lumpur",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage(
+      "Maging miyembro, libre ito",
+    ),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage("Daily KL Quiz"),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "Basahin ang lahat ng e-book nang libre",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "Mga E-Book ng KL The Guide",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "Mag-sign in para ma-unlock ang lahat ng e-book",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("Explorer"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage(
+      "Mga Naka-lock na E-Book",
+    ),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "Libreng sumali. Malapit na ang landmark stamps at daily quiz.",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage(
+      "Para sa miyembro lang",
+    ),
+    "guestMode": MessageLookupByLibrary.simpleMessage("Guest Mode"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("Hindi muna"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "Bukas para sa mga bisita",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "Ibang paraan ng pag-sign in",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("KL Passport"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage(
+      "I-tap ang naka-lock",
+    ),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Libre at Pang-miyembrong Preview",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage(
+      "Basahin ang e-books",
+    ),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Maghanap ng lugar, pagkain, event...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "Maghanap sa Kuala Lumpur",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "Mag-sign in para ma-unlock",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("Kalusugan"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("Heli Lounge Bar"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -681,6 +1081,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("Mga Notification"),
     "november": MessageLookupByLibrary.simpleMessage("Nobyembre"),
     "october": MessageLookupByLibrary.simpleMessage("Oktubre"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Magsimula"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("Susunod"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("Laktawan"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "Maghanap ng mga lugar sa Explore, tingnan ang detalye, at idagdag sa Aking Biyahe, araw-araw, may oras at paalala.",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "Basahin ang gabay, magtanong kay Travel Buddy",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage(
       "Bukas 24 oras (Araw-araw)",
     ),
@@ -746,6 +1160,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("Telepono"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("Pumili ng Wika"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
+      "Idagdag sa Aking Biyahe",
+    ),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Naidagdag na"),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("Bumalik"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage(
+      "Saang araw idadagdag?",
+    ),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("Sarado"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("Bagong araw"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Buksan sa Maps"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("Bukas ngayon"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "Inalis sa naka-save",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("I-save ang lugar"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("Na-save"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage("Alisin sa naka-save"),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("Tingnan ang biyahe"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage(
       "Mga Lugar ng Pagsamba",
     ),
@@ -769,6 +1206,84 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pindutin muli ang back para lumabas",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Nakaraan"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("Account"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("Below 18"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("Age group"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "Pumili ng iyong age group",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("Malapit na"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "Idagdag ang iyong age group, bansa at mga interes",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("Bansa"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "Piliin ang iyong bansa",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("Dark mode"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "I-delete ang account",
+    ),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage("Display name"),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Maglagay ng display name",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage("I-edit ang profile"),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "Mga atraksyon",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("Kultura"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("Mga event"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("Pagkain"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("Kalikasan"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "Nightlife",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("Shopping"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("Mga interes"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "Pumili hangga’t gusto mo",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("Mag-log out"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "Mananatili sa device na ito ang iyong mga naka-save na lugar at trip.",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("Mag-log out?"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "Miyembro ng KL Buddy",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage(
+      "Itinerary ng Aking Trip",
+    ),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "Padalhan ako ng buwanang KL updates",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage(
+      "Walang nahanap na bansa",
+    ),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage(
+      "Mga setting ng privacy",
+    ),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "Pamahalaan kung paano ginagamit ng ads ang iyong data",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "Walang kailangang privacy choice para sa iyong rehiyon.",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
+      "Maghanap ng bansa",
+    ),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage("Estado (opsyonal)"),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage("Hindi tinukoy"),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("System"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("Profile"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage(
+      "Na-update ang profile",
+    ),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage(
       "Mga Promotional Popup",
     ),
@@ -874,6 +1389,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Gumugol Ng Gabi Sa Labas",
     ),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Sri Kandaswamy Temple",
     ),
@@ -952,6 +1469,73 @@ class MessageLookup extends MessageLookupByLibrary {
     "travelTips": MessageLookupByLibrary.simpleMessage(
       "Mga Tip sa Paglalakbay",
     ),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("Magdagdag ng gastos"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("Magdagdag ng araw"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "Baguhin ang paalala",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage(
+      "Ilipat sa anong araw?",
+    ),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "Maglagay ng halaga gaya ng 25 o 25.50",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage("Tinatayang gastos"),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "Masyadong malaki ang halagang iyan",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "Wala pang nakaplano para sa araw na ito.",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Buksan ang anumang lugar at i-tap ang Idagdag sa Aking Trip para planuhin ang iyong mga araw dito.",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Wala pang laman ang iyong trip",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage(
+      "Mag-explore ng mga lugar",
+    ),
+    "tripMore": MessageLookupByLibrary.simpleMessage("Iba pang opsyon"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
+      "Ilipat sa ibang araw",
+    ),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "Mga paalala sa trip",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "Naka-off ang mga notification para sa KL The Guide",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "Pumili ng oras sa hinaharap",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "Inalis ang paalala",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Alisin sa trip"),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "Alisin ang paalala",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage(
+      "I-drag para ayusin ang pagkakasunod",
+    ),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage(
+      "Magtakda ng paalala",
+    ),
+    "tripShare": MessageLookupByLibrary.simpleMessage("Ibahagi ang trip"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "Aking Trip — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("Aking KL Trip"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "Ang National Monument ay nagpaparangal sa mga sundalong Malaysian na nasawi sa pakikibaka para sa kalayaan...",
     ),

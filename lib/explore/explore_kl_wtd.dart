@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/content_card.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
@@ -122,10 +123,13 @@ class DetailPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CachedNetworkImage(
+              cacheManager: AppImageCache.instance,
               imageUrl: image,
               fit: BoxFit.cover,
               width: double.infinity,
               height: 250,
+              memCacheWidth: AppImageCache.coverCacheWidth(context,
+                  width: MediaQuery.sizeOf(context).width, height: 250),
               placeholder: (context, url) => Container(
                 height: 250,
                 color: palette.card,

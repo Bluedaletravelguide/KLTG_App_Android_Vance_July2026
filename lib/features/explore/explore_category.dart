@@ -1,30 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/features/explore/explore_catalog.dart';
 import 'package:kltheguide/generated/l10n.dart';
 
-/// Explore's top-level categories, as on Home's "Browse by category".
-///
-/// Until the Explore redesign, each opens its existing page inside the
-/// Explore tab: [routeName] is its `appRoutes` name, or null for Explore
-/// KL, which is the Explore tab's own root page.
+/// The categories on Home's "Browse by category" tiles. Each opens the
+/// Explore tab on its [tab] (see `ShellViewModel.openExplore`).
 enum ExploreCategory {
-  exploreKl(null, Icons.explore, accent: false),
-  beyondKl('/rmd-5', Icons.landscape, accent: true),
-  shop('/rmd-1', Icons.shopping_bag, accent: false),
-  spa('/rmd-3', Icons.spa, accent: true),
-  stay('/rmd-2', Icons.hotel, accent: false),
-  medical('/rmd-4', Icons.medical_services, accent: true);
+  exploreKl(ExploreTab.exploreKl, Icons.explore, accent: false),
+  beyondKl(ExploreTab.beyondKl, Icons.landscape, accent: true),
+  shop(ExploreTab.shop, Icons.shopping_bag, accent: false),
+  spa(ExploreTab.spa, Icons.spa, accent: true),
+  stay(ExploreTab.stay, Icons.hotel, accent: false),
+  medical(ExploreTab.medical, Icons.medical_services, accent: true);
 
-  const ExploreCategory(this.pageRoute, this.icon, {required this.accent});
+  const ExploreCategory(this.tab, this.icon, {required this.accent});
 
-  /// The category's page in `appRoutes`; null = the Explore tab root.
-  final String? pageRoute;
+  /// The Explore tab the tile opens.
+  final ExploreTab tab;
   final IconData icon;
 
   /// Design alternates navy and secondary (orange-brown) icons.
   final bool accent;
 
-  /// Analytics screen name for the category's page.
-  String get routeName => pageRoute ?? '/explore';
+  /// Analytics screen name for the category.
+  String get routeName => tab.routeName;
 
   /// Short label for tiles (localised where the app has a string).
   String label(BuildContext context) {

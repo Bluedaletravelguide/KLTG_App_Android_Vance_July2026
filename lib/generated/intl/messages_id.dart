@@ -23,7 +23,98 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "Versi Aplikasi: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}, ${name}";
+  static String m1(city) => "Kabar bulanan ${city}";
+
+  static String m2(city) => "Uji pengetahuan Anda tentang ${city} setiap hari.";
+
+  static String m3(city) => "Kuis harian ${city}";
+
+  static String m4(city) =>
+      "Check in di landmark ${city} untuk mengisi Paspor Anda.";
+
+  static String m5(company, terms, privacy) =>
+      "Dengan melanjutkan, Anda menyetujui ${terms} dan ${privacy} ${company}.";
+
+  static String m6(time) => "Kirim ulang dalam ${time}";
+
+  static String m7(time) => "Kirim ulang dalam ${time}";
+
+  static String m8(email) =>
+      "Jika ada akun untuk ${email}, kami telah mengirim tautan reset. Periksa kotak masuk dan folder spam Anda.";
+
+  static String m9(city) => "Gratis untuk semua pengunjung ${city}";
+
+  static String m10(appName) => "Masuk ke ${appName}";
+
+  static String m11(city) => "PASPOR ${city}";
+
+  static String m12(email) =>
+      "Kami mengirim tautan ke ${email}. Ketuk untuk mengonfirmasi akun Anda.";
+
+  static String m13(city) => "Akun Anda siap. Mulai jelajahi ${city}.";
+
+  static String m14(greeting, name) => "${greeting}, ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "Juga berhenti berlangganan ${newsletter}";
+
+  static String m22(greeting, name) => "${greeting}, ${name}";
+
+  static String m23(feature) => "Masuk gratis untuk membuka ${feature}.";
+
+  static String m24(city) =>
+      "Gang bersejarah, kuliner malam di Jalan Alor, spa kota, dan acara akhir pekan di seluruh ${city}.";
+
+  static String m25(city) => "Jelajahi ${city} seperti warga lokal";
+
+  static String m26(city) => "Rencanakan harimu di ${city}";
+
+  static String m27(appName) =>
+      "Baca e-book ${appName} di aplikasi, dan tanya Travel Buddy, asisten AI kami, untuk tips perjalanan cepat.";
+
+  static String m28(index, total) => "Slide ${index} dari ${total}";
+
+  static String m29(day) => "Ditambahkan ke ${day}";
+
+  static String m30(day) => "Sudah ada di ${day}";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'Belum ada tempat', one: '1 tempat', other: '${count} tempat')}";
+
+  static String m32(current, total) => "Foto ${current} dari ${total}";
+
+  static String m33(points, stamps) => "${points} poin · ${stamps} Stempel";
+
+  static String m34(count) => "Tersimpan (${count})";
+
+  static String m35(count) => "Tempat tersimpan (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'Masuk dengan Google', 'apple': 'Masuk dengan Apple', 'other': 'Masuk dengan email'})}";
+
+  static String m37(city) => "Mulai perjalananmu di ${city}";
+
+  static String m38(city) => "Teman Terbaik di ${city}";
+
+  static String m39(day) => "Perkiraan total ${day}";
+
+  static String m40(day) => "Dipindahkan ke ${day}";
+
+  static String m41(day) => "Di rencana perjalanan Anda: ${day}";
+
+  static String m42(time) => "Pengingat ${time}";
+
+  static String m43(time) => "Pengingat diatur untuk ${time}";
+
+  static String m44(day) => "Hapus ${day}";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'Hari ini tidak memiliki tempat.', other: 'Ini akan menghapus ${count} tempat dari perjalanan Anda.')}";
+
+  static String m46(title) => "${title} dihapus";
+
+  static String m47(amount) => "Total perjalanan ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +122,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("Acara"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("Tentang Kami"),
     "accentColor": MessageLookupByLibrary.simpleMessage("Warna Aksen"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("Batal"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("Hapus"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("Hapus"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("Simpan"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("Setelan"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("Urungkan"),
     "address": MessageLookupByLibrary.simpleMessage("Alamat"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -58,6 +155,182 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "Taman Patung ASEAN, Persiaran Sultan Salahuddin, Taman Tasik Perdana, 50480 Kuala Lumpur",
+    ),
+    "authBack": MessageLookupByLibrary.simpleMessage("Kembali"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage(
+      "Kembali ke halaman masuk",
+    ),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "Tempat dan acara baru lewat email, hanya jika Anda mau.",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "Kumpulkan stempel landmark",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage(
+      "Periksa kotak masuk Anda",
+    ),
+    "authChecking": MessageLookupByLibrary.simpleMessage("Memeriksa…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "Segera hadir untuk anggota",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "Lanjutkan dengan email",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage("Buat akun"),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Buat kata sandi",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Simpan profil Anda dan bersiaplah untuk stempel Paspor dan kuis harian saat diluncurkan.",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "Buat akun gratis Anda",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "Membuat akun…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("Tutup"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("Email"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Masukkan alamat email yang valid.",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "Email ini sudah terdaftar.",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "Email terverifikasi ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Jelajahi sebagai tamu",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "Lupa kata sandi?",
+    ),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage(
+      "Keanggotaan gratis",
+    ),
+    "authFullName": MessageLookupByLibrary.simpleMessage("Nama lengkap"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("Nama Anda"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Sudah punya akun? Masuk",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage(
+      "Sembunyikan kata sandi",
+    ),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage(
+      "Saya sudah verifikasi",
+    ),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "Kami telah mengirim ulang tautan.",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Masukkan nama Anda.",
+    ),
+    "authNewHere": MessageLookupByLibrary.simpleMessage(
+      "Baru di sini? Buat akun",
+    ),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "Belum terverifikasi — periksa kotak masuk dan folder spam.",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada koneksi internet. Coba lagi.",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage(
+      "Buka aplikasi email",
+    ),
+    "authOr": MessageLookupByLibrary.simpleMessage("atau"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("Kata sandi"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Masukkan kata sandi",
+    ),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "Masukkan kata sandi Anda.",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "Minimal 8 karakter",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "Kata sandi terlalu panjang.",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "Gunakan minimal 8 karakter.",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Kebijakan Privasi",
+    ),
+    "authResend": MessageLookupByLibrary.simpleMessage("Kirim ulang"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage(
+      "Kirim ulang email",
+    ),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage(
+      "Kirim ulang tautan",
+    ),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage("Buat akun"),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Masukkan email pendaftaran Anda dan kami akan mengirim tautan reset.",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage(
+      "Atur ulang kata sandi",
+    ),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage(
+      "Kirim tautan reset",
+    ),
+    "authSending": MessageLookupByLibrary.simpleMessage("Mengirim…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage(
+      "Tampilkan kata sandi",
+    ),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("Masuk"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "Masuk atau gabung gratis",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "Masuk dengan Apple",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("Sedang masuk…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("Lewati dulu"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("ANGGOTA"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage("SELAMAT DATANG"),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage(
+      "Mulai menjelajah",
+    ),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage(
+      "Ketentuan Penggunaan",
+    ),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "Akun ini menggunakan masuk dengan Google.",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "Verifikasi email Anda — periksa kotak masuk.",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "Email verifikasi terkirim. Periksa kotak masuk.",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "Verifikasi email Anda",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Masuk dengan email dan kata sandi yang Anda daftarkan.",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Selamat datang kembali",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "Email atau kata sandi salah.",
     ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("Avenue K Shop"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
@@ -176,6 +449,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contact": MessageLookupByLibrary.simpleMessage("Kontak"),
     "contactUs": MessageLookupByLibrary.simpleMessage("Hubungi Kami"),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Lanjutkan dengan Google",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "Satuan mata uang di Malaysia terbagi menjadi dua. Istilah Ringgit Malaysia (RM) digunakan untuk merujuk pada uang kertas. Pecahannya adalah RM1, RM5, RM10, RM20, RM50, dan RM100. Sementara koin disebut sen (sen). Pecahannya adalah 5 sen, 10 sen, 20 sen, dan 50 sen.",
     ),
@@ -185,6 +461,56 @@ class MessageLookup extends MessageLookupByLibrary {
       "Dataran Merdeka, juga dikenal sebagai Merdeka Square, adalah landmark paling terkenal di KL...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("Desember"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "Hapus akun saya",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage("Hapus"),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Akun Anda akan dihapus secara permanen. Tindakan ini tidak bisa dibatalkan.",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Hapus akun Anda?",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "Menghapus akun Anda…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "Akun Anda telah dihapus",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Akun Anda tidak dapat dihapus. Silakan coba lagi.",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "Akun dan profil Anda: nama, email, kelompok usia, negara, dan minat",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "Masuk ke akun ini dengan email, Google, atau Apple",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "Perjalanan dan bookmark yang tersimpan di perangkat ini tetap ada di perangkat ini.",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "Masukkan kata sandi Anda untuk konfirmasi.",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "Sesi Anda telah berakhir. Silakan masuk lagi.",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "Setelah dihapus, akun Anda tidak bisa dipulihkan. Untuk memakai fitur anggota lagi, Anda perlu membuat akun baru.",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "Tindakan ini tidak bisa dibatalkan",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "Anda juga bisa menghapus akun di web",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "Yang akan dihapus",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "Kata sandi salah. Silakan coba lagi.",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("Gigi"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "DentalPro (Kuala Lumpur, Malaysia)",
@@ -235,7 +561,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Damansara, Tasik Perdana, 50480 Kuala Lumpur",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("Semua"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage(
+      "Kategori jelajah",
+    ),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "Belum ada apa-apa di sini. Tarik ke bawah untuk memuat ulang.",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("Jelajahi KL"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "Tidak dapat memuat tempat. Periksa koneksi Anda dan coba lagi.",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("Perjalananku"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "Anda sedang offline. Menampilkan tempat tersimpan.",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("Coba lagi"),
     "extremeSports": MessageLookupByLibrary.simpleMessage("Olahraga Ekstrim"),
     "federalTerritoryMosque": MessageLookupByLibrary.simpleMessage(
       "Masjid Wilayah Persekutuan Kuala Lumpur",
@@ -287,7 +628,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("wisatawan"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("Selamat pagi"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("Selamat malam"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("Kuil Guan Di"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "8.30 pagi - 5.30 sore (Hari Kerja) / Tutup pada Akhir Pekan",
@@ -295,6 +636,53 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, Jalan Tun H S Lee, Pusat Kota, 50000 Kuala Lumpur",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage(
+      "Jadi anggota, gratis",
+    ),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage("Kuis Harian KL"),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "Baca semua e-book gratis",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "E-Book KL The Guide",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "Masuk untuk membuka semua e-book",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("Penjelajah"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage(
+      "E-Book Terkunci",
+    ),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "Gratis bergabung. Stempel landmark dan kuis harian segera hadir.",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage("Khusus anggota"),
+    "guestMode": MessageLookupByLibrary.simpleMessage("Mode Tamu"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("Nanti saja"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "Terbuka untuk tamu",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "Opsi masuk lainnya",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("Paspor KL"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage(
+      "Ketuk item terkunci",
+    ),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Pratinjau Gratis & Anggota",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage("Baca e-book"),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Cari tempat, makanan, acara...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "Cari di Kuala Lumpur",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "Masuk untuk membuka",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("Kesehatan"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("Heli Lounge Bar"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -667,6 +1055,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("Notifikasi"),
     "november": MessageLookupByLibrary.simpleMessage("November"),
     "october": MessageLookupByLibrary.simpleMessage("Oktober"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Mulai"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("Berikutnya"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("Lewati"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "Temukan tempat di Explore, lihat detailnya, lalu tambahkan ke Perjalananku, hari demi hari, lengkap dengan waktu dan pengingat.",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "Baca panduan, tanya Travel Buddy",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage(
       "Buka 24 jam (Setiap Hari)",
     ),
@@ -732,6 +1134,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("Telepon"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("Pilih Bahasa"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan ke Perjalananku",
+    ),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage(
+      "Sudah ditambahkan",
+    ),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("Kembali"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan ke hari apa?",
+    ),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("Tutup"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("Hari baru"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Buka di Maps"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("Buka sekarang"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "Dihapus dari simpanan",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("Simpan tempat"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("Disimpan"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage("Hapus dari simpanan"),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("Lihat perjalanan"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage("Tempat Ibadah"),
     "placesToShop": MessageLookupByLibrary.simpleMessage("Tempat Berbelanja"),
     "placesToStay": MessageLookupByLibrary.simpleMessage("Tempat Menginap"),
@@ -749,6 +1176,80 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tekan kembali lagi untuk keluar",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Sebelumnya"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("Akun"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("Di bawah 18"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("Kelompok usia"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "Pilih kelompok usia Anda",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("Segera hadir"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan kelompok usia, negara, dan minat Anda",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("Negara"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "Pilih negara Anda",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("Mode gelap"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage("Hapus akun"),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage("Nama tampilan"),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Masukkan nama tampilan",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage("Edit profil"),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "Atraksi",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("Budaya"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("Acara"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("Kuliner"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("Alam"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "Hiburan malam",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("Belanja"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("Minat"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "Pilih sebanyak yang Anda suka",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("Keluar"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "Tempat tersimpan dan perjalanan Anda tetap ada di perangkat ini.",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("Keluar?"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "Anggota KL Buddy",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage(
+      "Itinerary Perjalanan Saya",
+    ),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "Kirimi saya kabar KL bulanan",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage(
+      "Negara tidak ditemukan",
+    ),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage("Setelan privasi"),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "Kelola cara iklan menggunakan data Anda",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada pilihan privasi yang diperlukan untuk wilayah Anda.",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage("Cari negara"),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage(
+      "Negara bagian (opsional)",
+    ),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage(
+      "Tidak ditentukan",
+    ),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("Sistem"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("Profil"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("Profil diperbarui"),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage("Pop-up Promosi"),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage("Pulau Langkawi"),
     "pulauLangkawiContent": MessageLookupByLibrary.simpleMessage(
@@ -846,6 +1347,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Habiskan Malam Keluar",
     ),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Kuil Sri Kandaswamy",
     ),
@@ -922,6 +1425,73 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tempat Menginap Terbaik",
     ),
     "travelTips": MessageLookupByLibrary.simpleMessage("Tips Perjalanan"),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("Tambah biaya"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("Tambah hari"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "Ubah pengingat",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage(
+      "Pindahkan ke hari apa?",
+    ),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "Masukkan jumlah seperti 25 atau 25.50",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage("Perkiraan biaya"),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "Jumlah itu terlalu besar",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "Belum ada rencana untuk hari ini.",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Buka tempat mana pun dan ketuk Tambah ke Perjalanan Saya untuk merencanakan hari Anda di sini.",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Perjalanan Anda masih kosong",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage(
+      "Jelajahi tempat",
+    ),
+    "tripMore": MessageLookupByLibrary.simpleMessage("Opsi lainnya"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
+      "Pindahkan ke hari lain",
+    ),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "Pengingat perjalanan",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "Notifikasi untuk KL The Guide nonaktif",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "Pilih waktu di masa depan",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "Pengingat dihapus",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage(
+      "Hapus dari perjalanan",
+    ),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "Hapus pengingat",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage(
+      "Seret untuk mengurutkan",
+    ),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage("Atur pengingat"),
+    "tripShare": MessageLookupByLibrary.simpleMessage("Bagikan perjalanan"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "Perjalanan Saya — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("Perjalanan KL Saya"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "Tugu Nasional memperingati prajurit Malaysia yang gugur selama perjuangan kemerdekaan...",
     ),

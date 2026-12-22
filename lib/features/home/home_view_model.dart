@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:kltheguide/core/result.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
-import 'package:kltheguide/data/models/kl_event.dart';
 import 'package:kltheguide/data/models/weather.dart';
 import 'package:kltheguide/data/repositories/content_repository.dart';
 import 'package:kltheguide/data/repositories/ebook_repository.dart';
-import 'package:kltheguide/data/repositories/event_repository.dart';
 import 'package:kltheguide/data/repositories/home_repository.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/explore/explore_category.dart';
@@ -57,24 +55,22 @@ class InsiderPick {
 }
 
 /// Home's state. Each section loads on its own, cache-first, so one slow or
-/// failed request never blocks the rest.
+/// failed request never blocks the rest. ("This week in KL" comes from
+/// the app-wide `WeeklyEventsViewModel`.)
 class HomeViewModel extends ChangeNotifier {
   HomeViewModel({
     required HomeRepository home,
-    required EventRepository events,
     required EbookRepository ebooks,
     required ContentRepository content,
     AnalyticsService? analytics,
     DateTime Function()? clock,
   })  : _home = home,
-        _events = events,
         _ebooks = ebooks,
         _content = content,
         _analytics = analytics,
         _clock = clock ?? DateTime.now;
 
   final HomeRepository _home;
-  final EventRepository _events;
   final EbookRepository _ebooks;
   final ContentRepository _content;
   final AnalyticsService? _analytics;
@@ -89,13 +85,6 @@ class HomeViewModel extends ChangeNotifier {
 
   List<HomeBanner> banners = const [];
   WeatherInfo? weather;
-
-  SectionStatus eventsStatus = SectionStatus.loading;
-  List<KlEvent> _allEvents = const [];
-
-  /// Events from today to 6 days ahead.
-  List<KlEvent> get eventsThisWeek =>
-      EventRepository.thisWeek(_allEvents, _clock());
 
   SectionStatus ebookStatus = SectionStatus.loading;
   EbookItem? latestEbook;
@@ -138,17 +127,6 @@ class HomeViewModel extends ChangeNotifier {
     watch(_home.watchCurrentWeather(), (r) {
       if (r case Ok(:final value)) weather = value;
     });
-    watch(_events.watchEvents(), (r) {
-      switch (r) {
-        case Ok(:final value):
-          _allEvents = value;
-          eventsStatus = SectionStatus.ready;
-        case Error():
-          if (eventsStatus != SectionStatus.ready) {
-            eventsStatus = SectionStatus.failed;
-          }
-      }
-    });
     watch(_ebooks.watchLatestKlTheGuide(), (r) {
       switch (r) {
         case Ok(:final value):
@@ -185,13 +163,23 @@ class HomeViewModel extends ChangeNotifier {
 
   // ------------------------------------------------------------ Banners
 
-  /// Banners already counted this app session (the carousel can be rebuilt).
-  static final Set<String> _impressionsSent = {};
+  /// Banners already counted in the current Home visit. The carousel loops
+  /// and reports a banner every time it comes round again (and may be
+  /// rebuilt); these numbers go to paying clients, so each banner is
+  /// counted at most once per visit.
+  final Set<String> _impressionsThisVisit = {};
 
-  /// Counts a banner impression once per session: server statistic plus
-  /// analytics.
+  /// A new Home visit has started (Home shown again after another tab, or
+  /// after a page pushed over it was closed): banners can be counted
+  /// again. Pull-to-refresh, scrolling and app resume are not new visits.
+  void startVisit() => _impressionsThisVisit.clear();
+
+  /// Counts a banner impression at most once per Home visit: server
+  /// statistic plus analytics.
   void bannerShown(HomeBanner banner) {
-    if (!_impressionsSent.add('${banner.name}|${banner.filename}')) return;
+    if (!_impressionsThisVisit.add('${banner.name}|${banner.filename}')) {
+      return;
+    }
     _content.recordBannerStat(banner, clicked: false);
     _analytics?.logBannerImpression(banner.name);
   }
@@ -201,9 +189,6 @@ class HomeViewModel extends ChangeNotifier {
     _content.recordBannerStat(banner, clicked: true);
     _analytics?.logBannerClick(banner.name);
   }
-
-  @visibleForTesting
-  static void resetImpressionsForTesting() => _impressionsSent.clear();
 
   // -------------------------------------------------------------- Other
 

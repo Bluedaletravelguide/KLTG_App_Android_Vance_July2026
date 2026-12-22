@@ -23,7 +23,99 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "ऐप संस्करण: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}, ${name}";
+  static String m1(city) => "मासिक ${city} अपडेट";
+
+  static String m2(city) => "हर दिन ${city} के बारे में अपना ज्ञान परखें।";
+
+  static String m3(city) => "दैनिक ${city} क्विज़";
+
+  static String m4(city) =>
+      "अपना पासपोर्ट भरने के लिए ${city} के लैंडमार्क पर चेक इन करें।";
+
+  static String m5(company, terms, privacy) =>
+      "जारी रखकर, आप ${company} की ${terms} और ${privacy} से सहमत होते हैं।";
+
+  static String m6(time) => "${time} में फिर से भेजें";
+
+  static String m7(time) => "${time} में फिर से भेजें";
+
+  static String m8(email) =>
+      "अगर ${email} के लिए खाता मौजूद है, तो हमने रीसेट लिंक भेज दिया है। अपना इनबॉक्स और स्पैम फ़ोल्डर देखें।";
+
+  static String m9(city) => "${city} आने वाले सभी लोगों के लिए मुफ़्त";
+
+  static String m10(appName) => "${appName} में साइन इन करें";
+
+  static String m11(city) => "${city} पासपोर्ट";
+
+  static String m12(email) =>
+      "हमने ${email} पर एक लिंक भेजा है। अपना खाता पुष्टि करने के लिए उस पर टैप करें।";
+
+  static String m13(city) => "आपका खाता तैयार है। ${city} घूमना शुरू करें।";
+
+  static String m14(greeting, name) => "${greeting}, ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "${newsletter} भी बंद करें";
+
+  static String m22(greeting, name) => "${greeting}, ${name}";
+
+  static String m23(feature) =>
+      "${feature} अनलॉक करने के लिए मुफ़्त में साइन इन करें।";
+
+  static String m24(city) =>
+      "ऐतिहासिक गलियाँ, जालान अलोर का देर रात का खाना, शहरी स्पा और पूरे ${city} में वीकेंड इवेंट।";
+
+  static String m25(city) => "${city} को स्थानीय लोगों की तरह खोजें";
+
+  static String m26(city) => "${city} में अपने दिनों की योजना बनाएँ";
+
+  static String m27(appName) =>
+      "ऐप में ${appName} की ई-बुक पढ़ें, और जल्दी यात्रा सुझावों के लिए हमारे AI सहायक Travel Buddy से पूछें।";
+
+  static String m28(index, total) => "स्लाइड ${index} / ${total}";
+
+  static String m29(day) => "${day} में जोड़ा गया";
+
+  static String m30(day) => "पहले से ${day} में है";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'अभी कोई जगह नहीं', one: '1 जगह', other: '${count} जगहें')}";
+
+  static String m32(current, total) => "फ़ोटो ${current} / ${total}";
+
+  static String m33(points, stamps) => "${points} अंक · ${stamps} स्टैम्प";
+
+  static String m34(count) => "सेव किए गए (${count})";
+
+  static String m35(count) => "सेव की गई जगहें (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'Google से साइन इन', 'apple': 'Apple से साइन इन', 'other': 'ईमेल से साइन इन'})}";
+
+  static String m37(city) => "अपनी ${city} यात्रा शुरू करें";
+
+  static String m38(city) => "${city} का सबसे अच्छा साथी";
+
+  static String m39(day) => "${day} का अनुमानित कुल";
+
+  static String m40(day) => "${day} में ले जाया गया";
+
+  static String m41(day) => "आपकी यात्रा योजना में: ${day}";
+
+  static String m42(time) => "रिमाइंडर ${time}";
+
+  static String m43(time) => "${time} के लिए रिमाइंडर सेट";
+
+  static String m44(day) => "${day} हटाएँ";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'इस दिन में कोई जगह नहीं है।', one: 'इससे आपकी यात्रा से 1 जगह हट जाएगी।', other: 'इससे आपकी यात्रा से ${count} जगहें हट जाएँगी।')}";
+
+  static String m46(title) => "${title} हटाया गया";
+
+  static String m47(amount) => "यात्रा कुल ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +123,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("इवेंट स्क्रीन"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("हमारे बारे में"),
     "accentColor": MessageLookupByLibrary.simpleMessage("??????? ???"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("रद्द करें"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("साफ़ करें"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("हटाएँ"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("सेव करें"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("सेटिंग्स"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("पूर्ववत करें"),
     "address": MessageLookupByLibrary.simpleMessage("पता"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("एओन फैंटेसी"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -58,6 +156,170 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "आसियान स्कल्पचर गार्डन, पर्सिआरन सुल्तान सलाहुद्दीन, तमन तासिक पर्दाना, 50480 कुआलालंपुर",
+    ),
+    "authBack": MessageLookupByLibrary.simpleMessage("वापस"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage(
+      "साइन इन पर वापस जाएँ",
+    ),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "नई जगहें और इवेंट ईमेल से, केवल आपकी सहमति पर।",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "लैंडमार्क स्टैम्प इकट्ठा करें",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage(
+      "अपना इनबॉक्स देखें",
+    ),
+    "authChecking": MessageLookupByLibrary.simpleMessage("जाँच हो रही है…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "सदस्यों के लिए जल्द आ रहा है",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "ईमेल के साथ जारी रखें",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage("खाता बनाएँ"),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "पासवर्ड बनाएँ",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "अपनी प्रोफ़ाइल सेव करें और पासपोर्ट स्टैम्प व दैनिक क्विज़ शुरू होने पर तैयार रहें।",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "अपना मुफ़्त खाता बनाएँ",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "खाता बन रहा है…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("हटाएँ"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("ईमेल"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "मान्य ईमेल पता डालें।",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "यह ईमेल पहले से पंजीकृत है।",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "ईमेल सत्यापित ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "मेहमान के रूप में देखें",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "पासवर्ड भूल गए?",
+    ),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage(
+      "मुफ़्त सदस्यता",
+    ),
+    "authFullName": MessageLookupByLibrary.simpleMessage("पूरा नाम"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("आपका नाम"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "पहले से खाता है? साइन इन करें",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage("पासवर्ड छिपाएँ"),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage(
+      "मैंने सत्यापित कर लिया",
+    ),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "हमने लिंक फिर से भेज दिया है।",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage(
+      "कृपया अपना नाम डालें।",
+    ),
+    "authNewHere": MessageLookupByLibrary.simpleMessage("नए हैं? खाता बनाएँ"),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "अभी सत्यापित नहीं हुआ — अपना इनबॉक्स और स्पैम फ़ोल्डर देखें।",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "इंटरनेट कनेक्शन नहीं है। कृपया फिर से कोशिश करें।",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage("ईमेल ऐप खोलें"),
+    "authOr": MessageLookupByLibrary.simpleMessage("या"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("पासवर्ड"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage(
+      "अपना पासवर्ड डालें",
+    ),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "अपना पासवर्ड डालें।",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "कम से कम 8 अक्षर",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "यह पासवर्ड बहुत लंबा है।",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "कम से कम 8 अक्षर रखें।",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage("गोपनीयता नीति"),
+    "authResend": MessageLookupByLibrary.simpleMessage("फिर भेजें"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage(
+      "ईमेल फिर से भेजें",
+    ),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage("लिंक फिर से भेजें"),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "खाता बनाएँ",
+    ),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "साइन अप वाला ईमेल डालें, हम आपको रीसेट लिंक भेजेंगे।",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage(
+      "अपना पासवर्ड रीसेट करें",
+    ),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage(
+      "रीसेट लिंक भेजें",
+    ),
+    "authSending": MessageLookupByLibrary.simpleMessage("भेजा जा रहा है…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage("पासवर्ड दिखाएँ"),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("साइन इन करें"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "साइन इन करें या मुफ़्त जुड़ें",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "Apple से साइन इन करें",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("साइन इन हो रहा है…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("अभी छोड़ें"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("सदस्य"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage("स्वागत है"),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage(
+      "घूमना शुरू करें",
+    ),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage("उपयोग की शर्तें"),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "यह खाता Google साइन-इन का उपयोग करता है।",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "कृपया अपना ईमेल सत्यापित करें — अपना इनबॉक्स देखें।",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "सत्यापन ईमेल भेज दिया गया। अपना इनबॉक्स देखें।",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "अपना ईमेल सत्यापित करें",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "उसी ईमेल और पासवर्ड से साइन इन करें जिससे आपने साइन अप किया था।",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "फिर से स्वागत है",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "ईमेल या पासवर्ड गलत है।",
     ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("एवेन्यू K शॉप"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
@@ -174,6 +436,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contact": MessageLookupByLibrary.simpleMessage("संपर्क करें"),
     "contactUs": MessageLookupByLibrary.simpleMessage("संपर्क करें"),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Google के साथ जारी रखें",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "मलेशिया की मुद्रा इकाई दो भागों में विभाजित है। कागजी मुद्रा के लिए रिंगिट मलेशिया (RM) का उपयोग किया जाता है। इसके विभिन्न मूल्यवर्ग हैं: RM1, RM5, RM10, RM20, RM50, और RM100। जबकि सिक्कों को सेन (सेंट्स) कहा जाता है। इसके मूल्यवर्ग हैं: 5 सेन, 10 सेन, 20 सेन, और 50 सेन।",
     ),
@@ -183,6 +448,56 @@ class MessageLookup extends MessageLookupByLibrary {
       "दातारन मर्डेका, जिसे मर्डेका स्क्वायर के नाम से भी जाना जाता है, KL का सबसे प्रसिद्ध स्थल है...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("दिसंबर"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "मेरा खाता हटाएँ",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage("हटाएँ"),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "आपका खाता हमेशा के लिए हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "अपना खाता हटाएँ?",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "आपका खाता हटाया जा रहा है…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "आपका खाता हटा दिया गया है",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "आपका खाता हटाया नहीं जा सका। कृपया फिर से कोशिश करें।",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "आपका खाता और प्रोफ़ाइल: नाम, ईमेल, आयु वर्ग, देश और रुचियाँ",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "ईमेल, Google या Apple से इस खाते में साइन इन",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "इस डिवाइस पर सहेजी गई यात्राएँ और बुकमार्क इसी डिवाइस पर रहेंगे।",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "पुष्टि के लिए अपना पासवर्ड डालें।",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "खाता हटाने के बाद उसे वापस नहीं लाया जा सकता। सदस्य सुविधाएँ फिर से उपयोग करने के लिए आपको नया खाता बनाना होगा।",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "इसे पूर्ववत नहीं किया जा सकता",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "आप वेब पर भी अपना खाता हटा सकते हैं",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "क्या हटाया जाएगा",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "गलत पासवर्ड। कृपया फिर से कोशिश करें।",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("दंत चिकित्सा"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "डेंटलप्रो (कुआलालंपुर, मलेशिया)",
@@ -231,7 +546,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "जालान दामनसारा, तासिक पर्दाना, 50480 कुआलालंपुर",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("सभी"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage(
+      "एक्सप्लोर श्रेणियाँ",
+    ),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "अभी यहाँ कुछ नहीं है। रीफ़्रेश करने के लिए नीचे खींचें।",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("KL का अन्वेषण करें"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "जगहें लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("मेरी यात्रा"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "आप ऑफ़लाइन हैं। सहेजी गई जगहें दिखाई जा रही हैं।",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
     "extremeSports": MessageLookupByLibrary.simpleMessage("चरम खेल"),
     "federalTerritoryMosque": MessageLookupByLibrary.simpleMessage(
       "फेडरल टेरिटरी मस्जिद कुआलालंपुर",
@@ -283,7 +613,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("यात्री"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("सुप्रभात"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("शुभ रात्रि"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("गुआन दी मंदिर"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "सुबह 8:30 बजे - शाम 5:30 बजे (सप्ताह के दिन) / सप्ताहांत में बंद",
@@ -291,6 +621,51 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, जालान टुन एच एस ली, सिटी सेंटर, 50000 कुआलालंपुर",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage(
+      "सदस्य बनें, यह मुफ़्त है",
+    ),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage("दैनिक KL क्विज़"),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "सभी ई-बुक मुफ़्त पढ़ें",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide ई-बुक्स",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "सभी ई-बुक्स अनलॉक करने के लिए साइन इन करें",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("एक्सप्लोरर"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage("लॉक ई-बुक्स"),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "जुड़ना मुफ़्त है। लैंडमार्क स्टैम्प और दैनिक क्विज़ जल्द आ रहे हैं।",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage("केवल सदस्य"),
+    "guestMode": MessageLookupByLibrary.simpleMessage("अतिथि मोड"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("अभी नहीं"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "मेहमानों के लिए खुला",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "साइन इन के अन्य विकल्प",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("KL पासपोर्ट"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage(
+      "लॉक आइटम पर टैप करें",
+    ),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "मुफ़्त और सदस्य पूर्वावलोकन",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage("ई-बुक पढ़ें"),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "जगहें, खाना, इवेंट खोजें...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "कुआलालंपुर में खोजें",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "अनलॉक करने के लिए साइन इन करें",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("स्वास्थ्य सेवा"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("हेली लाउंज बार"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -656,6 +1031,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("???????"),
     "november": MessageLookupByLibrary.simpleMessage("नवंबर"),
     "october": MessageLookupByLibrary.simpleMessage("अक्टूबर"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("शुरू करें"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("आगे"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("छोड़ें"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "Explore में जगहें खोजें, विवरण देखें और उन्हें मेरी यात्रा में जोड़ें, दिन-ब-दिन, समय और रिमाइंडर के साथ।",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "गाइड पढ़ें, Travel Buddy से पूछें",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage(
       "24 घंटे खुला (रोजाना)",
     ),
@@ -720,6 +1109,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("फोन"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("एक भाषा चुनें"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
+      "मेरी यात्रा में जोड़ें",
+    ),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage(
+      "पहले से जुड़ा है",
+    ),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("वापस"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage(
+      "किस दिन में जोड़ें?",
+    ),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("बंद है"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("नया दिन"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("मैप्स में खोलें"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("अभी खुला है"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "सहेजे गए से हटाया गया",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("जगह सहेजें"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("सहेजा गया"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage("सहेजे गए से हटाएँ"),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("यात्रा देखें"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage("उपासना स्थल"),
     "placesToShop": MessageLookupByLibrary.simpleMessage("खरीदारी के स्थान"),
     "placesToStay": MessageLookupByLibrary.simpleMessage("रहने के स्थान"),
@@ -737,6 +1151,82 @@ class MessageLookup extends MessageLookupByLibrary {
       "बाहर निकलने के लिए पुनः बैक दबाएं",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("पिछला"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("खाता"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("18 से कम"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("आयु वर्ग"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "कृपया अपना आयु वर्ग चुनें",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("जल्द आ रहा है"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "अपना आयु वर्ग, देश और रुचियाँ जोड़ें",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("देश"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "कृपया अपना देश चुनें",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("डार्क मोड"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage("खाता हटाएँ"),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage("डिस्प्ले नाम"),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "कृपया डिस्प्ले नाम दर्ज करें",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage(
+      "प्रोफ़ाइल संपादित करें",
+    ),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "आकर्षण",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("संस्कृति"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("इवेंट"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("खाना"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("प्रकृति"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "नाइटलाइफ़",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("शॉपिंग"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("रुचियाँ"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "जितनी चाहें उतनी चुनें",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("लॉग आउट"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "आपकी सेव की गई जगहें और यात्रा इसी डिवाइस पर रहेंगी।",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("लॉग आउट करें?"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "KL Buddy सदस्य",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage(
+      "मेरी यात्रा का कार्यक्रम",
+    ),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "मुझे KL के मासिक अपडेट भेजें",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage(
+      "कोई देश नहीं मिला",
+    ),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage(
+      "प्राइवेसी सेटिंग्स",
+    ),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "विज्ञापन आपके डेटा का उपयोग कैसे करें, यह प्रबंधित करें",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "आपके क्षेत्र के लिए कोई प्राइवेसी विकल्प ज़रूरी नहीं है।",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage("देश खोजें"),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage("राज्य (वैकल्पिक)"),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage("निर्दिष्ट नहीं"),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("सिस्टम"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage(
+      "प्रोफ़ाइल अपडेट हो गई",
+    ),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage("?????? ???-??"),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage(
       "पुलाऊ लंगकावी द्वीप",
@@ -834,6 +1324,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "spaTime": MessageLookupByLibrary.simpleMessage("स्पा समय"),
     "spendNightOut": MessageLookupByLibrary.simpleMessage("रात का आनंद लें"),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "श्री कंदस्वामी मंदिर",
     ),
@@ -910,6 +1402,71 @@ class MessageLookup extends MessageLookupByLibrary {
       "रहने के लिए शीर्ष स्थान",
     ),
     "travelTips": MessageLookupByLibrary.simpleMessage("यात्रा युक्तियाँ"),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("खर्च जोड़ें"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("दिन जोड़ें"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "रिमाइंडर बदलें",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage(
+      "किस दिन में ले जाएँ?",
+    ),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "25 या 25.50 जैसी राशि दर्ज करें",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage("अनुमानित खर्च"),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "यह राशि बहुत बड़ी है",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "इस दिन के लिए अभी कुछ प्लान नहीं है।",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "कोई भी जगह खोलें और यहाँ अपने दिन प्लान करने के लिए मेरी यात्रा में जोड़ें पर टैप करें।",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "आपकी यात्रा खाली है",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("जगहें देखें"),
+    "tripMore": MessageLookupByLibrary.simpleMessage("और विकल्प"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
+      "दूसरे दिन में ले जाएँ",
+    ),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "यात्रा रिमाइंडर",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide के लिए नोटिफ़िकेशन बंद हैं",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "भविष्य का समय चुनें",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "रिमाइंडर हटाया गया",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage("यात्रा से हटाएँ"),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "रिमाइंडर हटाएँ",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage(
+      "क्रम बदलने के लिए खींचें",
+    ),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage(
+      "रिमाइंडर सेट करें",
+    ),
+    "tripShare": MessageLookupByLibrary.simpleMessage("यात्रा शेयर करें"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "मेरी यात्रा — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("मेरी KL यात्रा"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "नेशनल मोन्यूमेंट (तुगु नेगारा) स्वतंत्रता संग्राम के दौरान मलेशिया के शहीद सैनिकों को समर्पित है...",
     ),

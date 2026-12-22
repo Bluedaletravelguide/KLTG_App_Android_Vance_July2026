@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import '../generated/l10n.dart';
@@ -126,6 +127,7 @@ class _ExploreKLGridTile extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CachedNetworkImage(
+              cacheManager: AppImageCache.instance,
               imageUrl: image,
               fit: BoxFit.cover,
               memCacheWidth: 400,

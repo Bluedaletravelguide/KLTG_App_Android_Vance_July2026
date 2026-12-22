@@ -22,7 +22,94 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(version, buildNumber) => "应用版本：${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}，${name}";
+  static String m1(city) => "每月${city}资讯";
+
+  static String m2(city) => "每天测试你对${city}的了解。";
+
+  static String m3(city) => "每日${city}问答";
+
+  static String m4(city) => "在${city}地标打卡，集满你的护照。";
+
+  static String m5(company, terms, privacy) =>
+      "继续即表示你同意 ${company} 的${terms}和${privacy}。";
+
+  static String m6(time) => "${time} 后可重新发送";
+
+  static String m7(time) => "${time} 后可重新发送";
+
+  static String m8(email) => "如果 ${email} 存在账户，我们已发送重置链接。请检查收件箱和垃圾邮件文件夹。";
+
+  static String m9(city) => "所有到访${city}的人均可免费使用";
+
+  static String m10(appName) => "登录 ${appName}";
+
+  static String m11(city) => "${city} 护照";
+
+  static String m12(email) => "我们已向 ${email} 发送了一个链接。点击链接以确认你的账户。";
+
+  static String m13(city) => "你的账户已就绪，开始探索${city}吧。";
+
+  static String m14(greeting, name) => "${greeting}，${name}！";
+
+  static String m15(greeting) => "${greeting}！";
+
+  static String m16(newsletter) => "同时停止接收 ${newsletter}";
+
+  static String m22(greeting, name) => "${greeting}，${name}";
+
+  static String m23(feature) => "免费登录即可解锁${feature}。";
+
+  static String m24(city) => "精选老街巷、Jalan Alor 深夜美食、城市水疗和${city}各地的周末活动。";
+
+  static String m25(city) => "像本地人一样探索${city}";
+
+  static String m26(city) => "规划你在${city}的每一天";
+
+  static String m27(appName) =>
+      "在应用内阅读 ${appName} 电子书，并向我们的 AI 助手 Travel Buddy 获取快速旅行建议。";
+
+  static String m28(index, total) => "第 ${index} / ${total} 页";
+
+  static String m29(day) => "已加入${day}";
+
+  static String m30(day) => "已在${day}中";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: '暂无地点', one: '1 个地点', other: '${count} 个地点')}";
+
+  static String m32(current, total) => "第 ${current} 张，共 ${total} 张";
+
+  static String m33(points, stamps) => "${points} 积分 · ${stamps} 枚印章";
+
+  static String m34(count) => "已收藏（${count}）";
+
+  static String m35(count) => "收藏的地点（${count}）";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': '已通过 Google 登录', 'apple': '已通过 Apple 登录', 'other': '已通过电子邮件登录'})}";
+
+  static String m37(city) => "开启你的${city}之旅";
+
+  static String m38(city) => "${city}旅行的最佳伙伴";
+
+  static String m39(day) => "${day}预计总计";
+
+  static String m40(day) => "已移到${day}";
+
+  static String m41(day) => "在您的行程中：${day}";
+
+  static String m42(time) => "提醒 ${time}";
+
+  static String m43(time) => "已设置提醒：${time}";
+
+  static String m44(day) => "删除${day}";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: '这一天没有地点。', other: '将从行程中移除 ${count} 个地点。')}";
+
+  static String m46(title) => "已移除 ${title}";
+
+  static String m47(amount) => "行程总计 ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -30,6 +117,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("活动屏幕"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("关于我们"),
     "accentColor": MessageLookupByLibrary.simpleMessage("???"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("取消"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("清除"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("删除"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("保存"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("设置"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("撤销"),
     "address": MessageLookupByLibrary.simpleMessage("地址"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("永旺幻想"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -56,6 +149,98 @@ class MessageLookup extends MessageLookupByLibrary {
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "东盟雕塑园, 苏丹苏莱曼大道, 占美清真寺, 50480 吉隆坡",
     ),
+    "authBack": MessageLookupByLibrary.simpleMessage("返回"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage("返回登录"),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "新地点和活动通过邮件发送，仅在你选择订阅时。",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage("收集地标印章"),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage("请查收邮件"),
+    "authChecking": MessageLookupByLibrary.simpleMessage("正在检查…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage("会员功能即将推出"),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage("使用电子邮件继续"),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage("创建账户"),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage("设置密码"),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "保存你的个人资料，护照印章和每日问答上线时即可使用。",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage("创建免费账户"),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage("正在创建账户…"),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("关闭"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("电子邮件"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage("请输入有效的邮箱地址。"),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage("该邮箱已注册。"),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage("邮箱已验证 ✓"),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage("以访客身份浏览"),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage("忘记密码？"),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage("免费会员"),
+    "authFullName": MessageLookupByLibrary.simpleMessage("姓名"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("你的名字"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage("已有账户？登录"),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage("隐藏密码"),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage("我已验证"),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage("我们已重新发送链接。"),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage("请输入你的名字。"),
+    "authNewHere": MessageLookupByLibrary.simpleMessage("新用户？创建账户"),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "尚未验证——请查看收件箱和垃圾邮件文件夹。",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage("无网络连接，请重试。"),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage("打开邮件应用"),
+    "authOr": MessageLookupByLibrary.simpleMessage("或"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("密码"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage("输入密码"),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage("请输入密码。"),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage("至少 8 个字符"),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage("密码太长。"),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "请至少使用 8 个字符。",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage("隐私政策"),
+    "authResend": MessageLookupByLibrary.simpleMessage("重新发送"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage("重新发送邮件"),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage("重新发送链接"),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage("创建账户"),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "输入注册邮箱，我们会向你发送重置链接。",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage("重置密码"),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage("发送重置链接"),
+    "authSending": MessageLookupByLibrary.simpleMessage("正在发送…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage("显示密码"),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("登录"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage("登录或免费注册"),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage("通过 Apple 登录"),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("正在登录…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("暂时跳过"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("会员"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage("欢迎"),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage("开始探索"),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage("使用条款"),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage("此账户使用 Google 登录。"),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage("请验证你的邮箱——查看收件箱。"),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage("验证邮件已发送，请查收。"),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage("验证你的邮箱"),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "使用注册时的邮箱和密码登录。",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage("欢迎回来"),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage("邮箱或密码错误。"),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("Avenue K 购物中心"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage("每日：上午10点至晚上10点"),
     "avenueKShopLocation": MessageLookupByLibrary.simpleMessage(
@@ -155,6 +340,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contact": MessageLookupByLibrary.simpleMessage("联系"),
     "contactUs": MessageLookupByLibrary.simpleMessage("联系我们"),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage("使用 Google 继续"),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "马来西亚的货币单位分为两种。纸币使用马来西亚令吉（RM）表示，面额为RM1、RM5、RM10、RM20、RM50和RM100。而硬币则称为仙（sen），面额为5仙、10仙、20仙和50仙。",
     ),
@@ -164,6 +350,48 @@ class MessageLookup extends MessageLookupByLibrary {
       "独立广场（Dataran Merdeka）又名默迪卡广场，是吉隆坡最著名的地标之一...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("十二月"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage("删除我的账户"),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage("删除"),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "您的账户将被永久删除。此操作无法撤销。",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "删除您的账户？",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage("正在删除您的账户…"),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage("您的账户已删除"),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "无法删除您的账户，请重试。",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "您的账户和个人资料：姓名、邮箱、年龄段、国家和兴趣",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "通过邮箱、Google 或 Apple 登录此账户",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "保存在此设备上的行程和收藏会保留在此设备上。",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "请输入密码以确认。",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "您的登录已过期，请重新登录。",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "账户删除后将无法恢复。如需再次使用会员功能，您需要创建新账户。",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "此操作无法撤销",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "您也可以在网页上删除账户",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage("将删除的内容"),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "密码错误，请重试。",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("牙科"),
     "dentalPro": MessageLookupByLibrary.simpleMessage("DentalPro (吉隆坡，马来西亚)"),
     "dentalProHours": MessageLookupByLibrary.simpleMessage("周一至周六：上午9点至下午6点"),
@@ -198,7 +426,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "大马路，湖滨公园，50480 吉隆坡",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("全部"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage("探索类别"),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage("这里暂时没有内容。下拉即可刷新。"),
     "exploreKL": MessageLookupByLibrary.simpleMessage("探索吉隆坡"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "无法加载地点。请检查网络连接后重试。",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("我的行程"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "您处于离线状态，正在显示已保存的地点。",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("重试"),
     "extremeSports": MessageLookupByLibrary.simpleMessage("极限运动"),
     "federalTerritoryMosque": MessageLookupByLibrary.simpleMessage(
       "吉隆坡联邦直辖区清真寺",
@@ -240,7 +479,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("旅行者"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("早上好"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("晚上好"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("关帝庙"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "周一至周五：上午8:30 - 下午5:30 / 周末不开放",
@@ -248,6 +487,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "敦胡申翁路168号, 吉隆坡市中心, 50000 吉隆坡",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage("免费成为会员"),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage("每日 KL 问答"),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage("免费阅读所有电子书"),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide 电子书",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage("登录即可解锁所有电子书"),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("探索者"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage("已锁定的电子书"),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "免费加入。地标印章和每日问答即将推出。",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage("仅限会员"),
+    "guestMode": MessageLookupByLibrary.simpleMessage("访客模式"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("以后再说"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage("访客可用"),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage("其他登录方式"),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("KL 护照"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage("点按已锁定项目"),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage("免费与会员功能预览"),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage("阅读电子书"),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage("搜索地点、美食、活动..."),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage("搜索吉隆坡"),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage("登录即可解锁"),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("医疗保健"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("直升机酒廊"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -556,6 +820,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("??"),
     "november": MessageLookupByLibrary.simpleMessage("十一月"),
     "october": MessageLookupByLibrary.simpleMessage("十月"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("开始使用"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("下一步"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("跳过"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "在 Explore 中找到地点，查看详情，并按天添加到“我的行程”，还可设置时间和提醒。",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "阅读指南，询问 Travel Buddy",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage("24小时营业（每日）"),
     "operatingHours": MessageLookupByLibrary.simpleMessage("营业时间"),
     "ophthalmologist": MessageLookupByLibrary.simpleMessage("眼科医生"),
@@ -607,6 +885,23 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("电话"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("选择语言"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage("加入我的行程"),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("已添加"),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("返回"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage("加入哪一天？"),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("已打烊"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("新的一天"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("在地图中打开"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("营业中"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage("已取消收藏"),
+    "placeSave": MessageLookupByLibrary.simpleMessage("收藏地点"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("已收藏"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage("取消收藏"),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("查看行程"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage("宗教场所"),
     "placesToShop": MessageLookupByLibrary.simpleMessage("购物场所"),
     "placesToStay": MessageLookupByLibrary.simpleMessage("住宿地点"),
@@ -620,6 +915,60 @@ class MessageLookup extends MessageLookupByLibrary {
     "pods_website": MessageLookupByLibrary.simpleMessage(""),
     "pressBackAgainToExit": MessageLookupByLibrary.simpleMessage("再次按返回键以退出"),
     "previous": MessageLookupByLibrary.simpleMessage("上一页"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("账户"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("18 岁以下"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("年龄段"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage("请选择您的年龄段"),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("即将推出"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "添加您的年龄段、国家和兴趣",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("国家/地区"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "请选择您的国家/地区",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("深色模式"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage("删除账户"),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage("显示名称"),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "请输入显示名称",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage("编辑个人资料"),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage("景点"),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("文化"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("活动"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("美食"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("自然"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage("夜生活"),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("购物"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("兴趣"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage("可多选"),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("退出登录"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "您收藏的地点和行程仍会保留在此设备上。",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("要退出登录吗？"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "KL Buddy 会员",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage("我的行程安排"),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage("每月给我发送吉隆坡资讯"),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage("未找到国家/地区"),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage("隐私设置"),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage("管理广告如何使用您的数据"),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "您所在的地区无需进行隐私选择。",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage("搜索国家/地区"),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage("州（可选）"),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage("未指定"),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("跟随系统"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("个人资料"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("个人资料已更新"),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage("????"),
     "pulauLangkawi": MessageLookupByLibrary.simpleMessage("兰卡威岛"),
     "pulauLangkawiContent": MessageLookupByLibrary.simpleMessage(
@@ -699,6 +1048,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "spaTime": MessageLookupByLibrary.simpleMessage("水疗时间"),
     "spendNightOut": MessageLookupByLibrary.simpleMessage("享受一晚的狂欢"),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage("斯里甘达斯瓦米庙"),
     "sriKandaswamyTempleLocation": MessageLookupByLibrary.simpleMessage(
       "吉隆坡砖厂区, 50470 吉隆坡",
@@ -757,6 +1108,47 @@ class MessageLookup extends MessageLookupByLibrary {
     "timeZoneTitle": MessageLookupByLibrary.simpleMessage("时区"),
     "topPlacesToStay": MessageLookupByLibrary.simpleMessage("热门住宿地点"),
     "travelTips": MessageLookupByLibrary.simpleMessage("旅游贴士"),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("添加费用"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("添加一天"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage("更改提醒"),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage("移到哪一天？"),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "请输入金额，例如 25 或 25.50",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage("预计费用"),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage("金额过大"),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage("这一天还没有安排。"),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "打开任意地点并点按“加入我的行程”，即可在这里规划每一天。",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage("您的行程还是空的"),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("探索地点"),
+    "tripMore": MessageLookupByLibrary.simpleMessage("更多选项"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage("移到其他日期"),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage("行程提醒"),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide 的通知已关闭",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage("请选择将来的时间"),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage("已移除提醒"),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage("从行程中移除"),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage("移除提醒"),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage("拖动以重新排序"),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage("设置提醒"),
+    "tripShare": MessageLookupByLibrary.simpleMessage("分享行程"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "我的行程 — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("我的吉隆坡行程"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "国家纪念碑纪念了马来西亚在争取独立期间阵亡的士兵...",
     ),

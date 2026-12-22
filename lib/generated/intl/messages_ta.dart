@@ -23,7 +23,100 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "பயன்பாட்டு பதிப்பு: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}, ${name}";
+  static String m1(city) => "மாதாந்திர ${city} செய்திகள்";
+
+  static String m2(city) => "${city} பற்றிய உங்கள் அறிவை தினமும் சோதிக்கவும்.";
+
+  static String m3(city) => "தினசரி ${city} வினாடி வினா";
+
+  static String m4(city) =>
+      "உங்கள் பாஸ்போர்ட்டை நிரப்ப ${city} அடையாளச் சின்னங்களில் செக் இன் செய்யவும்.";
+
+  static String m5(company, terms, privacy) =>
+      "தொடர்வதன் மூலம், ${company} இன் ${terms} மற்றும் ${privacy} ஐ ஏற்கிறீர்கள்.";
+
+  static String m6(time) => "${time} இல் மீண்டும் அனுப்பு";
+
+  static String m7(time) => "${time} இல் மீண்டும் அனுப்பு";
+
+  static String m8(email) =>
+      "${email} க்கு கணக்கு இருந்தால், மீட்டமைப்பு இணைப்பை அனுப்பியுள்ளோம். உங்கள் இன்பாக்ஸ் மற்றும் ஸ்பேம் கோப்புறையைப் பாருங்கள்.";
+
+  static String m9(city) => "${city} வரும் அனைவருக்கும் இலவசம்";
+
+  static String m10(appName) => "${appName} இல் உள்நுழைக";
+
+  static String m11(city) => "${city} பாஸ்போர்ட்";
+
+  static String m12(email) =>
+      "${email} க்கு ஒரு இணைப்பை அனுப்பியுள்ளோம். உங்கள் கணக்கை உறுதிப்படுத்த அதைத் தட்டவும்.";
+
+  static String m13(city) =>
+      "உங்கள் கணக்கு தயார். ${city} ஐ ஆராயத் தொடங்குங்கள்.";
+
+  static String m14(greeting, name) => "${greeting}, ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "${newsletter} ஐயும் நிறுத்து";
+
+  static String m22(greeting, name) => "${greeting}, ${name}";
+
+  static String m23(feature) => "${feature} திறக்க இலவசமாக உள்நுழையவும்.";
+
+  static String m24(city) =>
+      "பாரம்பரிய சந்துகள், ஜாலான் அலோரின் இரவு உணவுகள், நகர ஸ்பாக்கள் மற்றும் ${city} முழுவதும் வார இறுதி நிகழ்வுகள்.";
+
+  static String m25(city) => "உள்ளூர்வாசி போல ${city}ஐக் கண்டறியுங்கள்";
+
+  static String m26(city) => "${city}இல் உங்கள் நாட்களைத் திட்டமிடுங்கள்";
+
+  static String m27(appName) =>
+      "ஆப்பில் ${appName} மின்நூல்களைப் படியுங்கள், விரைவான பயண உதவிக்கு எங்கள் AI உதவியாளர் Travel Buddyயிடம் கேளுங்கள்.";
+
+  static String m28(index, total) => "ஸ்லைடு ${index} / ${total}";
+
+  static String m29(day) => "${day}-இல் சேர்க்கப்பட்டது";
+
+  static String m30(day) => "ஏற்கனவே ${day}-இல் உள்ளது";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'இன்னும் இடங்கள் இல்லை', one: '1 இடம்', other: '${count} இடங்கள்')}";
+
+  static String m32(current, total) => "புகைப்படம் ${current} / ${total}";
+
+  static String m33(points, stamps) =>
+      "${points} புள்ளிகள் · ${stamps} முத்திரைகள்";
+
+  static String m34(count) => "சேமித்தவை (${count})";
+
+  static String m35(count) => "சேமித்த இடங்கள் (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'Google மூலம் உள்நுழைந்துள்ளீர்கள்', 'apple': 'Apple மூலம் உள்நுழைந்துள்ளீர்கள்', 'other': 'மின்னஞ்சல் மூலம் உள்நுழைந்துள்ளீர்கள்'})}";
+
+  static String m37(city) => "உங்கள் ${city} பயணத்தைத் தொடங்குங்கள்";
+
+  static String m38(city) => "${city}க்கான சிறந்த துணை";
+
+  static String m39(day) => "${day} மதிப்பிடப்பட்ட மொத்தம்";
+
+  static String m40(day) => "${day}க்கு நகர்த்தப்பட்டது";
+
+  static String m41(day) => "உங்கள் பயணத் திட்டத்தில்: ${day}";
+
+  static String m42(time) => "நினைவூட்டல் ${time}";
+
+  static String m43(time) => "${time}க்கு நினைவூட்டல் அமைக்கப்பட்டது";
+
+  static String m44(day) => "${day} நீக்கு";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'இந்த நாளில் இடங்கள் இல்லை.', one: 'உங்கள் பயணத்திலிருந்து 1 இடம் நீக்கப்படும்.', other: 'உங்கள் பயணத்திலிருந்து ${count} இடங்கள் நீக்கப்படும்.')}";
+
+  static String m46(title) => "${title} நீக்கப்பட்டது";
+
+  static String m47(amount) => "பயண மொத்தம் ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +124,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("நிகழ்வு திரை"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("எங்களைப் பற்றி"),
     "accentColor": MessageLookupByLibrary.simpleMessage("??????? ?????"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("ரத்துசெய்"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("அழி"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("நீக்கு"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("சேமி"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("அமைப்புகள்"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("செயல்தவிர்"),
     "address": MessageLookupByLibrary.simpleMessage("முகவரி"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon பேண்டஸி"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -58,6 +157,186 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aseanSculptureGardenLocation": MessageLookupByLibrary.simpleMessage(
       "ஆசியான் சிற்பக் பூங்கா, Persiaran Sultan Salahuddin, Taman Tasik Perdana, 50480 கோலாலம்பூர்",
+    ),
+    "authBack": MessageLookupByLibrary.simpleMessage("பின்செல்"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage(
+      "உள்நுழைவுக்குத் திரும்பு",
+    ),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "புதிய இடங்களும் நிகழ்வுகளும் மின்னஞ்சலில், நீங்கள் விரும்பினால் மட்டும்.",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "அடையாளச் சின்ன முத்திரைகளைச் சேகரிக்கவும்",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் இன்பாக்ஸைப் பார்க்கவும்",
+    ),
+    "authChecking": MessageLookupByLibrary.simpleMessage("சரிபார்க்கிறது…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "உறுப்பினர்களுக்கு விரைவில்",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "மின்னஞ்சலுடன் தொடரவும்",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "கணக்கை உருவாக்கு",
+    ),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "கடவுச்சொல்லை உருவாக்கவும்",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் சுயவிவரத்தைச் சேமித்து, பாஸ்போர்ட் முத்திரைகளும் தினசரி வினாடி வினாவும் வரும்போது தயாராக இருங்கள்.",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் இலவசக் கணக்கை உருவாக்குங்கள்",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "கணக்கு உருவாக்கப்படுகிறது…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("மூடு"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("மின்னஞ்சல்"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "மின்னஞ்சல் சரிபார்க்கப்பட்டது ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "விருந்தினராக ஆராயுங்கள்",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "கடவுச்சொல் மறந்ததா?",
+    ),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage(
+      "இலவச உறுப்பினர்",
+    ),
+    "authFullName": MessageLookupByLibrary.simpleMessage("முழுப் பெயர்"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("உங்கள் பெயர்"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழைக",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage(
+      "கடவுச்சொல்லை மறை",
+    ),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage(
+      "சரிபார்த்துவிட்டேன்",
+    ),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "இணைப்பை மீண்டும் அனுப்பியுள்ளோம்.",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் பெயரை உள்ளிடவும்.",
+    ),
+    "authNewHere": MessageLookupByLibrary.simpleMessage(
+      "புதியவரா? கணக்கை உருவாக்குங்கள்",
+    ),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "இன்னும் சரிபார்க்கப்படவில்லை — இன்பாக்ஸ் மற்றும் ஸ்பேம் கோப்புறையைப் பார்க்கவும்.",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "இணைய இணைப்பு இல்லை. மீண்டும் முயலவும்.",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage(
+      "மின்னஞ்சல் பயன்பாட்டைத் திற",
+    ),
+    "authOr": MessageLookupByLibrary.simpleMessage("அல்லது"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("கடவுச்சொல்"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
+    ),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கடவுச்சொல்லை உள்ளிடவும்.",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "குறைந்தது 8 எழுத்துகள்",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "இந்தக் கடவுச்சொல் மிக நீளமானது.",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும்.",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "தனியுரிமைக் கொள்கை",
+    ),
+    "authResend": MessageLookupByLibrary.simpleMessage("மீண்டும் அனுப்பு"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage(
+      "மின்னஞ்சலை மீண்டும் அனுப்பு",
+    ),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage(
+      "இணைப்பை மீண்டும் அனுப்பு",
+    ),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "கணக்கை உருவாக்கு",
+    ),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "பதிவு செய்த மின்னஞ்சலை உள்ளிடுங்கள், மீட்டமைப்பு இணைப்பை அனுப்புவோம்.",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கடவுச்சொல்லை மீட்டமைக்கவும்",
+    ),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage(
+      "மீட்டமைப்பு இணைப்பை அனுப்பு",
+    ),
+    "authSending": MessageLookupByLibrary.simpleMessage("அனுப்புகிறது…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage(
+      "கடவுச்சொல்லைக் காட்டு",
+    ),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("உள்நுழைக"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "உள்நுழைக அல்லது இலவசமாகச் சேருங்கள்",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "Apple மூலம் உள்நுழைக",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("உள்நுழைகிறது…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("இப்போது தவிர்"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("உறுப்பினர்"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage("வருக"),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage(
+      "ஆராயத் தொடங்கு",
+    ),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage(
+      "பயன்பாட்டு விதிமுறைகள்",
+    ),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "இந்தக் கணக்கு Google உள்நுழைவைப் பயன்படுத்துகிறது.",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் மின்னஞ்சலைச் சரிபார்க்கவும் — இன்பாக்ஸைப் பார்க்கவும்.",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "சரிபார்ப்பு மின்னஞ்சல் அனுப்பப்பட்டது. இன்பாக்ஸைப் பார்க்கவும்.",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் மின்னஞ்சலைச் சரிபார்க்கவும்",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "பதிவு செய்த மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழைக.",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "மீண்டும் வருக",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.",
     ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("அவென்யூ கே கடை"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
@@ -182,6 +461,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "contactUs": MessageLookupByLibrary.simpleMessage(
       "எங்களைத் தொடர்பு கொள்ளவும்",
     ),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Google மூலம் தொடரவும்",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "மலேசியாவின் நாணய அலகு இரண்டு வகையில் பிரிக்கப்பட்டுள்ளது. காகிதக் காசோலைகளை குறிக்க Ringgit Malaysia (RM) என்பதைக் குறிப்பிடுகிறோம். RM1, RM5, RM10, RM20, RM50 மற்றும் RM100 என நாணயங்களின் வகைகள் உள்ளன. நாணயக் காசுகள் சேன் (சில வரையறைகள்) என அழைக்கப்படுகின்றன. சேன் 5, 10, 20 மற்றும் 50 சேன் வகைகள் உள்ளன.",
     ),
@@ -191,6 +473,58 @@ class MessageLookup extends MessageLookupByLibrary {
       "மெர்டேக்கா சதுக்கம் (Dataran Merdeka) என்பது கோலாலம்பூரின் மிகவும் பிரபலமான சின்னமாகும்...",
     ),
     "december": MessageLookupByLibrary.simpleMessage("டிசம்பர்"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "என் கணக்கை நீக்கு",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage(
+      "நீக்கு",
+    ),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கணக்கு நிரந்தரமாக நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கணக்கை நீக்கவா?",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கணக்கு நீக்கப்படுகிறது…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கணக்கு நீக்கப்பட்டது",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கணக்கை நீக்க முடியவில்லை. மீண்டும் முயலவும்.",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் கணக்கும் சுயவிவரமும்: பெயர், மின்னஞ்சல், வயதுப் பிரிவு, நாடு மற்றும் ஆர்வங்கள்",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "மின்னஞ்சல், Google அல்லது Apple மூலம் இந்தக் கணக்கில் உள்நுழைவது",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "இந்தச் சாதனத்தில் சேமித்த பயணங்களும் புக்மார்க்குகளும் இந்தச் சாதனத்திலேயே இருக்கும்.",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "உறுதிப்படுத்த உங்கள் கடவுச்சொல்லை உள்ளிடவும்.",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையவும்.",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "கணக்கு நீக்கப்பட்ட பிறகு அதை மீட்டெடுக்க முடியாது. உறுப்பினர் வசதிகளை மீண்டும் பயன்படுத்த புதிய கணக்கை உருவாக்க வேண்டும்.",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "இதைத் திரும்பப் பெற முடியாது",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "இணையத்திலும் உங்கள் கணக்கை நீக்கலாம்",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "என்ன நீக்கப்படும்",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "தவறான கடவுச்சொல். மீண்டும் முயலவும்.",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("பல் மருத்துவர்"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "டெண்டல் ப்ரோ (கோலாலம்பூர், மலேசியா)",
@@ -243,7 +577,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Damansara, தாசிக் பெர்டானா, 50480 கோலாலம்பூர்",
     ),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("அனைத்தும்"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage("ஆராய்வு வகைகள்"),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "இங்கே இன்னும் எதுவும் இல்லை. புதுப்பிக்க கீழே இழுக்கவும்.",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("KLயை ஆராய்க"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "இடங்களை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("என் பயணம்"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சேமித்த இடங்கள் காட்டப்படுகின்றன.",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("மீண்டும் முயலவும்"),
     "extremeSports": MessageLookupByLibrary.simpleMessage(
       "தீவிர விளையாட்டுகள்",
     ),
@@ -297,7 +644,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("பயணி"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("காலை வணக்கம்"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("இரவு வணக்கம்"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("குவான் டி கோவில்"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "காலை 8:30 மணி - மாலை 5:30 மணி (வாரநாள்கள்) / வார இறுதி நாட்களில் மூடப்பட்டது",
@@ -305,6 +652,59 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, Jalan Tun H S Lee, நகர மையம், 50000 கோலாலம்பூர்",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage(
+      "உறுப்பினராகுங்கள், இது இலவசம்",
+    ),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage(
+      "தினசரி KL வினாடி வினா",
+    ),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "அனைத்து மின்புத்தகங்களையும் இலவசமாகப் படியுங்கள்",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide மின்னூல்கள்",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "அனைத்து மின்னூல்களையும் திறக்க உள்நுழையவும்",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("ஆய்வாளர்"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage(
+      "பூட்டிய மின்னூல்கள்",
+    ),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "சேர இலவசம். அடையாளச் சின்ன முத்திரைகளும் தினசரி வினாடி வினாவும் விரைவில்.",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage(
+      "உறுப்பினர்கள் மட்டும்",
+    ),
+    "guestMode": MessageLookupByLibrary.simpleMessage("விருந்தினர் பயன்முறை"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("இப்போது வேண்டாம்"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "விருந்தினர்களுக்குத் திறந்துள்ளது",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "பிற உள்நுழைவு வழிகள்",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("KL பாஸ்போர்ட்"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage(
+      "பூட்டிய உருப்படியைத் தட்டவும்",
+    ),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "இலவச & உறுப்பினர் முன்னோட்டம்",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage(
+      "மின்புத்தகங்களைப் படி",
+    ),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "இடங்கள், உணவு, நிகழ்வுகளைத் தேடுங்கள்...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "கோலாலம்பூரில் தேடுங்கள்",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "திறக்க உள்நுழையவும்",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("மருத்துவ சேவைகள்"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("ஹெலி லவுஞ்ச் பார்"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -656,6 +1056,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("????????????"),
     "november": MessageLookupByLibrary.simpleMessage("நவம்பர்"),
     "october": MessageLookupByLibrary.simpleMessage("அக்டோபர்"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("தொடங்கு"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("அடுத்து"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("தவிர்"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "Explore-இல் இடங்களைக் கண்டறிந்து, விவரங்களைப் பார்த்து, நேரம் மற்றும் நினைவூட்டல்களுடன் நாள்தோறும் என் பயணத்தில் சேருங்கள்.",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "வழிகாட்டியைப் படியுங்கள், Travel Buddyயிடம் கேளுங்கள்",
+    ),
+    "onboardingSlideOf": m28,
     "operatingHours": MessageLookupByLibrary.simpleMessage("வேலை நேரம்"),
     "ophthalmologist": MessageLookupByLibrary.simpleMessage("கண் மருத்துவர்"),
     "others": MessageLookupByLibrary.simpleMessage("மற்றவை"),
@@ -721,6 +1135,35 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickALanguage": MessageLookupByLibrary.simpleMessage(
       "மொழியை தேர்வு செய்க",
     ),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
+      "என் பயணத்தில் சேர்",
+    ),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage(
+      "ஏற்கனவே சேர்க்கப்பட்டது",
+    ),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("பின்செல்"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage(
+      "எந்த நாளில் சேர்க்க?",
+    ),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("மூடப்பட்டுள்ளது"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("புதிய நாள்"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Maps-இல் திற"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage(
+      "இப்போது திறந்துள்ளது",
+    ),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "சேமித்தவற்றிலிருந்து நீக்கப்பட்டது",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("இடத்தைச் சேமி"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("சேமிக்கப்பட்டது"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage(
+      "சேமித்தவற்றிலிருந்து நீக்கு",
+    ),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("பயணத்தைப் பார்"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage("ஆராதனை இடங்கள்"),
     "placesToShop": MessageLookupByLibrary.simpleMessage("ஷாப்பிங் இடங்கள்"),
     "placesToStay": MessageLookupByLibrary.simpleMessage("தங்க இடங்கள்"),
@@ -740,6 +1183,92 @@ class MessageLookup extends MessageLookupByLibrary {
       "வெளியேறவும் மீண்டும் பின்தொடர்பை அழுத்தவும்",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("முந்தையது"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("கணக்கு"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("18க்குக் கீழ்"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("வயதுப் பிரிவு"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் வயதுப் பிரிவைத் தேர்ந்தெடுக்கவும்",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("விரைவில்"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் வயதுப் பிரிவு, நாடு மற்றும் ஆர்வங்களைச் சேர்க்கவும்",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("நாடு"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் நாட்டைத் தேர்ந்தெடுக்கவும்",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("இருண்ட பயன்முறை"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "கணக்கை நீக்கு",
+    ),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage(
+      "காட்சிப் பெயர்",
+    ),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "காட்சிப் பெயரை உள்ளிடவும்",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage(
+      "சுயவிவரத்தைத் திருத்து",
+    ),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "சுற்றுலாத் தலங்கள்",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage(
+      "கலாச்சாரம்",
+    ),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("நிகழ்வுகள்"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("உணவு"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("இயற்கை"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "இரவு வாழ்க்கை",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("ஷாப்பிங்"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("ஆர்வங்கள்"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "விரும்பும் அளவு தேர்ந்தெடுக்கவும்",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("வெளியேறு"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "நீங்கள் சேமித்த இடங்களும் பயணமும் இந்தச் சாதனத்திலேயே இருக்கும்.",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("வெளியேறவா?"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "KL Buddy உறுப்பினர்",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage("என் பயணத் திட்டம்"),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "மாதாந்திர KL புதுப்பிப்புகளை எனக்கு அனுப்பு",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage(
+      "நாடுகள் எதுவும் கிடைக்கவில்லை",
+    ),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage(
+      "தனியுரிமை அமைப்புகள்",
+    ),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "விளம்பரங்கள் உங்கள் தரவைப் பயன்படுத்தும் விதத்தை நிர்வகிக்கவும்",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் பகுதிக்கு தனியுரிமைத் தேர்வுகள் தேவையில்லை.",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
+      "நாடுகளைத் தேடு",
+    ),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage(
+      "மாநிலம் (விருப்பத்தேர்வு)",
+    ),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage(
+      "குறிப்பிடப்படவில்லை",
+    ),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("சிஸ்டம்"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("சுயவிவரம்"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage(
+      "சுயவிவரம் புதுப்பிக்கப்பட்டது",
+    ),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage(
       "??????? ????-??????",
     ),
@@ -841,6 +1370,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "இரவில் வெளியே செலவிடுங்கள்",
     ),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "ஸ்ரீ கண்டசாமி கோவில்",
     ),
@@ -911,6 +1442,75 @@ class MessageLookup extends MessageLookupByLibrary {
       "தங்குவதற்கான சிறந்த இடங்கள்",
     ),
     "travelTips": MessageLookupByLibrary.simpleMessage("பயணக் குறிப்புகள்"),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("செலவைச் சேர்"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("நாளைச் சேர்"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "நினைவூட்டலை மாற்று",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage(
+      "எந்த நாளுக்கு நகர்த்த வேண்டும்?",
+    ),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "25 அல்லது 25.50 போன்ற தொகையை உள்ளிடவும்",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage(
+      "மதிப்பிடப்பட்ட செலவு",
+    ),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "அந்தத் தொகை மிக அதிகம்",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "இந்த நாளுக்கு இன்னும் எதுவும் திட்டமிடப்படவில்லை.",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "எந்த இடத்தையும் திறந்து, இங்கே உங்கள் நாட்களைத் திட்டமிட என் பயணத்தில் சேர் என்பதைத் தட்டவும்.",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "உங்கள் பயணம் காலியாக உள்ளது",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage(
+      "இடங்களை ஆராயுங்கள்",
+    ),
+    "tripMore": MessageLookupByLibrary.simpleMessage("மேலும் விருப்பங்கள்"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
+      "வேறு நாளுக்கு நகர்த்து",
+    ),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "பயண நினைவூட்டல்கள்",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide அறிவிப்புகள் அணைக்கப்பட்டுள்ளன",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "எதிர்கால நேரத்தைத் தேர்ந்தெடுக்கவும்",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "நினைவூட்டல் நீக்கப்பட்டது",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage(
+      "பயணத்திலிருந்து நீக்கு",
+    ),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "நினைவூட்டலை நீக்கு",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage(
+      "வரிசையை மாற்ற இழுக்கவும்",
+    ),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage("நினைவூட்டலை அமை"),
+    "tripShare": MessageLookupByLibrary.simpleMessage("பயணத்தைப் பகிர்"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "என் பயணம் — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("என் KL பயணம்"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "தேசிய நினைவுச் சின்னமான Tugu Negara, மலேசியாவின் விடுதலைக் களத்தில் வீரமரணமடைந்த வீரர்களை நினைவுகூருகிறது...",
     ),

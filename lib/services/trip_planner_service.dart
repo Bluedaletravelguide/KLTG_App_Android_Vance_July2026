@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,10 +21,44 @@ class TripPlannerService {
     if (_loaded) return;
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_key) ?? <String>[];
-    days.value = raw
+    final loaded = raw
         .map((s) => TripDay.fromJson((json.decode(s) as Map).cast<String, dynamic>()))
         .toList();
+    // Items saved before ids existed get one now, saved straight away so it
+    // stays the same (reminders are keyed by it). Nothing else changes.
+    final needIds = loaded.any((d) => d.items.any((i) => i.id.isEmpty));
+    days.value = needIds
+        ? [
+            for (final d in loaded)
+              TripDay(label: d.label, items: [for (final i in d.items) _withId(i)]),
+          ]
+        : loaded;
     _loaded = true;
+    if (needIds) await _persist();
+  }
+
+  static final _random = Random();
+
+  /// A new trip item id: time plus randomness, unique on this device.
+  static String newId() =>
+      '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}'
+      '${_random.nextInt(1 << 30).toRadixString(36)}';
+
+  static TripItem _withId(TripItem item) =>
+      item.id.isEmpty ? item.copyWith(id: newId()) : item;
+
+  /// Replaces the whole itinerary (labels renumbered "Day 1".."Day N", items
+  /// given ids if missing) and saves it. Used by TripRepository.
+  static Future<void> replaceDays(List<TripDay> updated) async {
+    await ensureLoaded();
+    days.value = [
+      for (var i = 0; i < updated.length; i++)
+        TripDay(
+          label: 'Day ${i + 1}',
+          items: [for (final item in updated[i].items) _withId(item)],
+        ),
+    ];
+    await _persist();
   }
 
   static Future<TripDay> addDay() async {
@@ -52,7 +87,7 @@ class TripPlannerService {
     final day = days.value[dayIndex];
     if (day.items.any((i) => i.dedupeKey == item.dedupeKey)) return false;
     final updated = [...days.value];
-    updated[dayIndex] = TripDay(label: day.label, items: [...day.items, item]);
+    updated[dayIndex] = TripDay(label: day.label, items: [...day.items, _withId(item)]);
     days.value = updated;
     await _persist();
     return true;

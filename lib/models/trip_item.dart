@@ -4,6 +4,11 @@ import 'package:kltheguide/models/listing_item.dart';
 /// fields rather than storing a reference) because listings have no stable
 /// id to reference — same tradeoff the existing blog bookmarks feature makes.
 class TripItem {
+  /// Stable id of this entry in the trip (not of the place: the same place
+  /// can be in two days). Empty only before TripPlannerService stores the
+  /// item: it gives one to new items, and to items saved by older app
+  /// versions when the trip is loaded.
+  final String id;
   final String title;
   final String imageUrl;
   final String description;
@@ -19,8 +24,12 @@ class TripItem {
   // Estimated cost in MYR (the app's home currency). Null means no budget
   // has been entered for this place yet.
   final double? estimatedCost;
+  // When to remind the user about this place (a local notification).
+  // Null means no reminder.
+  final DateTime? reminderAt;
 
   const TripItem({
+    this.id = '',
     required this.title,
     required this.imageUrl,
     required this.category,
@@ -32,9 +41,21 @@ class TripItem {
     this.website = '',
     this.scheduledMinutes,
     this.estimatedCost,
+    this.reminderAt,
   });
 
-  TripItem copyWithTime(int? scheduledMinutes) => TripItem(
+  static const _keep = Object();
+
+  /// A copy with the given fields changed. The nullable ones are cleared by
+  /// passing null explicitly; left out, they are kept.
+  TripItem copyWith({
+    String? id,
+    Object? scheduledMinutes = _keep,
+    Object? estimatedCost = _keep,
+    Object? reminderAt = _keep,
+  }) =>
+      TripItem(
+        id: id ?? this.id,
         title: title,
         imageUrl: imageUrl,
         category: category,
@@ -44,23 +65,22 @@ class TripItem {
         hours: hours,
         contact: contact,
         website: website,
-        scheduledMinutes: scheduledMinutes,
-        estimatedCost: estimatedCost,
+        scheduledMinutes: identical(scheduledMinutes, _keep)
+            ? this.scheduledMinutes
+            : scheduledMinutes as int?,
+        estimatedCost: identical(estimatedCost, _keep)
+            ? this.estimatedCost
+            : estimatedCost as double?,
+        reminderAt: identical(reminderAt, _keep)
+            ? this.reminderAt
+            : reminderAt as DateTime?,
       );
 
-  TripItem copyWithCost(double? estimatedCost) => TripItem(
-        title: title,
-        imageUrl: imageUrl,
-        category: category,
-        description: description,
-        address: address,
-        mapsUrl: mapsUrl,
-        hours: hours,
-        contact: contact,
-        website: website,
-        scheduledMinutes: scheduledMinutes,
-        estimatedCost: estimatedCost,
-      );
+  TripItem copyWithTime(int? scheduledMinutes) =>
+      copyWith(scheduledMinutes: scheduledMinutes);
+
+  TripItem copyWithCost(double? estimatedCost) =>
+      copyWith(estimatedCost: estimatedCost);
 
   factory TripItem.fromListingItem(ListingItem item, {required String category}) {
     return TripItem(
@@ -80,7 +100,10 @@ class TripItem {
   /// category, since listings have no stable id to key off of instead.
   String get dedupeKey => '$category|$title';
 
+  // Same keys as before; 'id' and 'reminderAt' were added later (older
+  // versions ignore them, and read stored trips without them).
   Map<String, dynamic> toJson() => {
+        if (id.isNotEmpty) 'id': id,
         'title': title,
         'imageUrl': imageUrl,
         'description': description,
@@ -92,9 +115,11 @@ class TripItem {
         'category': category,
         'scheduledMinutes': scheduledMinutes,
         'estimatedCost': estimatedCost,
+        if (reminderAt != null) 'reminderAt': reminderAt!.toUtc().toIso8601String(),
       };
 
   factory TripItem.fromJson(Map<String, dynamic> json) => TripItem(
+        id: (json['id'] ?? '').toString(),
         title: (json['title'] ?? '').toString(),
         imageUrl: (json['imageUrl'] ?? '').toString(),
         description: (json['description'] ?? '').toString(),
@@ -104,7 +129,9 @@ class TripItem {
         contact: (json['contact'] ?? '').toString(),
         website: (json['website'] ?? '').toString(),
         category: (json['category'] ?? '').toString(),
-        scheduledMinutes: json['scheduledMinutes'] as int?,
+        scheduledMinutes: (json['scheduledMinutes'] as num?)?.toInt(),
         estimatedCost: (json['estimatedCost'] as num?)?.toDouble(),
+        reminderAt: DateTime.tryParse((json['reminderAt'] ?? '').toString())
+            ?.toLocal(),
       );
 }

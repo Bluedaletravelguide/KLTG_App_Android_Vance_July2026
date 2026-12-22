@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/constants/app_config.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
-import 'package:kltheguide/ebook_page.dart';
-import 'package:kltheguide/explorekl.dart';
+import 'package:kltheguide/features/auth/auth_flow.dart';
+import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:kltheguide/features/ebook/ebook_page.dart';
+import 'package:kltheguide/features/events/events_list_page.dart';
+import 'package:kltheguide/features/explore/explore_page.dart';
 import 'package:kltheguide/features/home/home_page.dart';
+import 'package:kltheguide/features/notifications/push_view_model.dart';
+import 'package:kltheguide/features/onboarding/first_launch_sign_in.dart';
 import 'package:kltheguide/features/passport/passport_page.dart';
 import 'package:kltheguide/features/shell/launch_checks.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
@@ -76,18 +81,46 @@ class _ShellViewState extends State<_ShellView> {
   /// Kept to remove the listener in [dispose] (context is gone by then).
   late final ShellViewModel _shellVm;
 
+  /// Reloads the member on resume, so Home's verify-email banner goes away
+  /// once they've clicked the link in the email.
+  late final AppLifecycleListener _lifecycle;
+
+  /// Kept to remove the listener in [dispose].
+  late final PushViewModel _push;
+
+  /// The last [PushViewModel.openEventsRequest] acted on.
+  int _handledEventsRequest = 0;
+
+  /// True once the launch Sign In (if any) is closed: a notification tap
+  /// that launched the app waits for it.
+  bool _launchSignInDone = false;
+
   @override
   void initState() {
     super.initState();
-    _shellVm = _vm..addListener(_openPendingExploreCategory);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) LaunchChecks.run(context, stillVisible: () => mounted);
+    _shellVm = _vm..addListener(_onExploreRequested);
+    _push = context.read<PushViewModel>()..addListener(_onOpenEventsRequested);
+    _lifecycle = AppLifecycleListener(onResume: () {
+      if (mounted) context.read<AuthViewModel>().onAppResumed();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      // Sign In once at launch when due (T15); the launch popups wait
+      // until it is closed.
+      await FirstLaunchSignIn.showIfPending(context);
+      _launchSignInDone = true;
+      if (!mounted) return;
+      // A weekly events notification tap that launched the app.
+      _onOpenEventsRequested();
+      LaunchChecks.run(context, stillVisible: () => mounted);
     });
   }
 
   @override
   void dispose() {
-    _shellVm.removeListener(_openPendingExploreCategory);
+    _shellVm.removeListener(_onExploreRequested);
+    _push.removeListener(_onOpenEventsRequested);
+    _lifecycle.dispose();
     _homeScroll.dispose();
     for (final tracker in _trackers.values) {
       tracker.dispose();
@@ -124,22 +157,51 @@ class _ShellViewState extends State<_ShellView> {
     }
   }
 
-  /// Shows the category asked for by [ShellViewModel.openExplore] in the
-  /// Explore tab: its page on top of Explore's root, or the root itself for
-  /// Explore KL. Waits a frame, as the Explore navigator is built on the
-  /// tab's first visit.
-  void _openPendingExploreCategory() {
+  /// The last [ShellViewModel.exploreRequest] acted on.
+  int _handledExploreRequest = 0;
+
+  /// On [ShellViewModel.openExplore]: pops the Explore tab to its root, so
+  /// the [ExplorePage] (which selects the asked tab and chip itself) shows.
+  /// Waits a frame, as the Explore navigator is built on the tab's first
+  /// visit.
+  void _onExploreRequested() {
+    final request = _vm.exploreRequest;
+    if (request == _handledExploreRequest) return;
+    _handledExploreRequest = request;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final navigator = _navigatorOf(ShellTab.explore);
-      if (navigator == null) return;
-      final category = _vm.takePendingExploreCategory();
-      if (category == null) return;
+      if (navigator == null || !navigator.canPop()) return;
       navigator.popUntil((route) => route.isFirst);
-      final route = category.pageRoute;
-      if (route != null) navigator.pushNamed(route);
       AdOverlapRegistry.instance.markDirty();
     });
+  }
+
+  /// On a tapped weekly events notification: Sign In first for a guest
+  /// (nothing more if they don't sign in), then the All events page on
+  /// the Home tab (not pushed twice if it's already on top).
+  Future<void> _onOpenEventsRequested() async {
+    if (!_launchSignInDone) return;
+    final request = _push.openEventsRequest;
+    if (request == _handledEventsRequest) return;
+    _handledEventsRequest = request;
+
+    final auth = context.read<AuthViewModel>();
+    await auth.whenSessionChecked();
+    if (!mounted) return;
+    if (!auth.isAuthenticated) {
+      await showSignIn(context);
+      if (!mounted || !auth.isAuthenticated) return;
+    }
+
+    _vm.switchTo(ShellTab.home, screenName: EventsListPage.routeName);
+    final home = _trackers[ShellTab.home]!.state.value;
+    if (home.topRouteName == EventsListPage.routeName) return;
+    // The Home navigator exists from launch (Home is the first tab).
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    _navigatorOf(ShellTab.home)?.push(EventsListPage.route());
+    AdOverlapRegistry.instance.markDirty();
   }
 
   void _maybeShowBookPopup(ShellTab tab) {
@@ -185,23 +247,23 @@ class _ShellViewState extends State<_ShellView> {
     switch (tab) {
       case ShellTab.home:
         // The new Home has its own header (bell + avatar): no top bar.
-        return Scaffold(
-          body: SafeArea(
-            bottom: false,
-            child: HomePage(scrollController: _homeScroll),
-          ),
-        );
+        // HomePage handles the status bar itself (the guest hero runs
+        // under it).
+        return Scaffold(body: HomePage(scrollController: _homeScroll));
       case ShellTab.explore:
-        return const ExploreKL(); // has its own AppBar (design: no avatar)
+        // Has its own header (title + My Trip): no top bar.
+        return const Scaffold(
+          body: SafeArea(bottom: false, child: ExplorePage()),
+        );
       case ShellTab.maps:
         return Scaffold(
           appBar: ShellTopBar.sized(context),
           body: const MapsPage(),
         );
       case ShellTab.ebook:
-        return Scaffold(
-          appBar: ShellTopBar.sized(context),
-          body: Ebook(),
+        // Has its own header (title + basket): no top bar.
+        return const Scaffold(
+          body: SafeArea(bottom: false, child: EbookPage()),
         );
       case ShellTab.passport:
         return Scaffold(

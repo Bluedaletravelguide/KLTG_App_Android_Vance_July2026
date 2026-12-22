@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/widgets/state_views.dart';
@@ -114,6 +115,7 @@ class VoucherCardList extends StatelessWidget {
                                 child: AspectRatio(
                                   aspectRatio: 1.8,
                                   child: CachedNetworkImage(
+                                    cacheManager: AppImageCache.instance,
                                     imageUrl: item.image,
                                     fit: BoxFit.cover,
                                     width: double.infinity,

@@ -87,10 +87,15 @@ class ApiClient {
   /// [listFields] are sent as repeated `name[]=value` pairs, the form PHP
   /// reads as an array. Pass `sendToken: false` for calls that must not
   /// carry the current token (sign-in and registration).
+  ///
+  /// Pass `reportUnauthorized: false` for calls where a 401 means something
+  /// else than an expired session (a wrong password when deleting the
+  /// account), so it is not announced on [unauthorized].
   Future<Result<ApiResponse>> postRaw(
     Map<String, String> fields, {
     Map<String, List<String>> listFields = const {},
     bool sendToken = true,
+    bool reportUnauthorized = true,
     Duration? timeout,
   }) {
     final withToken = sendToken && hasAuthToken;
@@ -107,7 +112,7 @@ class ApiClient {
     return _guard(
       () => _http.post(baseUri, headers: headers, body: body),
       timeout,
-      tokenSent: withToken,
+      tokenSent: withToken && reportUnauthorized,
     );
   }
 

@@ -23,7 +23,109 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(version, buildNumber) =>
       "App Version: ${version}+${buildNumber}";
 
-  static String m1(greeting, name) => "${greeting}, ${name}";
+  static String m1(city) => "Monthly ${city} updates";
+
+  static String m2(city) => "Test what you know about ${city} every day.";
+
+  static String m3(city) => "Daily ${city} quiz";
+
+  static String m4(city) =>
+      "Check in at ${city} landmarks to fill your Passport.";
+
+  static String m5(company, terms, privacy) =>
+      "By continuing, you agree to ${company}\'s ${terms} and ${privacy}.";
+
+  static String m6(time) => "Resend email in ${time}";
+
+  static String m7(time) => "Resend link in ${time}";
+
+  static String m8(email) =>
+      "If an account exists for ${email}, we\'ve sent a reset link. Check your inbox and spam folder.";
+
+  static String m9(city) => "Free for everyone visiting ${city}";
+
+  static String m10(appName) => "Sign in to ${appName}";
+
+  static String m11(city) => "${city} PASSPORT";
+
+  static String m12(email) =>
+      "We sent a link to ${email}. Tap it to confirm your account.";
+
+  static String m13(city) => "Your account is ready. Start exploring ${city}.";
+
+  static String m14(greeting, name) => "${greeting}, ${name}!";
+
+  static String m15(greeting) => "${greeting}!";
+
+  static String m16(newsletter) => "Also stop the ${newsletter}";
+
+  static String m17(count) =>
+      "${Intl.plural(count, one: '1 free event this week', other: '${count} free events this week')}";
+
+  static String m18(city) => "Free events in ${city} every week.";
+
+  static String m19(credit) => "Poster: ${credit}";
+
+  static String m20(title) => "Poster for ${title}";
+
+  static String m21(city) => "This week in ${city}";
+
+  static String m22(greeting, name) => "${greeting}, ${name}";
+
+  static String m23(feature) => "Sign in free to unlock ${feature}.";
+
+  static String m24(city) =>
+      "Curated heritage lanes, late-night Jalan Alor eats, urban spas, and weekend events across ${city}.";
+
+  static String m25(city) => "Discover ${city} like a local";
+
+  static String m26(city) => "Plan your days in ${city}";
+
+  static String m27(appName) =>
+      "Read the ${appName} e-books in the app, and ask Travel Buddy, our AI assistant, for quick travel tips.";
+
+  static String m28(index, total) => "Slide ${index} of ${total}";
+
+  static String m29(day) => "Added to ${day}";
+
+  static String m30(day) => "Already in ${day}";
+
+  static String m31(count) =>
+      "${Intl.plural(count, zero: 'No places yet', one: '1 place', other: '${count} places')}";
+
+  static String m32(current, total) => "Photo ${current} of ${total}";
+
+  static String m33(points, stamps) => "${points} pts · ${stamps} Stamps";
+
+  static String m34(count) => "Saved (${count})";
+
+  static String m35(count) => "Saved places (${count})";
+
+  static String m36(method) =>
+      "${Intl.select(method, {'google': 'Signed in with Google', 'apple': 'Signed in with Apple', 'other': 'Signed in with email'})}";
+
+  static String m37(city) => "Begin your ${city} journey";
+
+  static String m38(city) => "The Ultimate ${city} Companion";
+
+  static String m39(day) => "Estimated ${day} total";
+
+  static String m40(day) => "Moved to ${day}";
+
+  static String m41(day) => "On your trip plan: ${day}";
+
+  static String m42(time) => "Reminder ${time}";
+
+  static String m43(time) => "Reminder set for ${time}";
+
+  static String m44(day) => "Remove ${day}";
+
+  static String m45(count) =>
+      "${Intl.plural(count, zero: 'This day has no places.', one: 'This removes 1 place from your trip.', other: 'This removes ${count} places from your trip.')}";
+
+  static String m46(title) => "Removed ${title}";
+
+  static String m47(amount) => "Trip total ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,6 +133,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "EventScreen": MessageLookupByLibrary.simpleMessage("Events"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
     "accentColor": MessageLookupByLibrary.simpleMessage("Accent Color"),
+    "actionCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "actionClear": MessageLookupByLibrary.simpleMessage("Clear"),
+    "actionRemove": MessageLookupByLibrary.simpleMessage("Remove"),
+    "actionSave": MessageLookupByLibrary.simpleMessage("Save"),
+    "actionSettings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "actionUndo": MessageLookupByLibrary.simpleMessage("Undo"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
     "aeonFantasy": MessageLookupByLibrary.simpleMessage("Aeon Fantasy"),
     "aeonFantasyHours": MessageLookupByLibrary.simpleMessage(
@@ -61,6 +169,164 @@ class MessageLookup extends MessageLookupByLibrary {
       "ASEAN Sculpture Garden, Persiaran Sultan Salahuddin, Taman Tasik Perdana, 50480 Kuala Lumpur",
     ),
     "august": MessageLookupByLibrary.simpleMessage("august"),
+    "authBack": MessageLookupByLibrary.simpleMessage("Back"),
+    "authBackToSignIn": MessageLookupByLibrary.simpleMessage("Back to sign in"),
+    "authBenefitNewsBody": MessageLookupByLibrary.simpleMessage(
+      "New places and events by email, only if you opt in.",
+    ),
+    "authBenefitNewsTitle": m1,
+    "authBenefitQuizBody": m2,
+    "authBenefitQuizTitle": m3,
+    "authBenefitStampsBody": m4,
+    "authBenefitStampsTitle": MessageLookupByLibrary.simpleMessage(
+      "Collect landmark stamps",
+    ),
+    "authCheckInbox": MessageLookupByLibrary.simpleMessage("Check your inbox"),
+    "authChecking": MessageLookupByLibrary.simpleMessage("Checking…"),
+    "authComingForMembers": MessageLookupByLibrary.simpleMessage(
+      "Coming soon for members",
+    ),
+    "authContinueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "Continue with email",
+    ),
+    "authCreateAccount": MessageLookupByLibrary.simpleMessage("Create account"),
+    "authCreatePasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Create a password",
+    ),
+    "authCreateSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Save your profile and be ready for Passport stamps and the daily quiz when they launch.",
+    ),
+    "authCreateTitle": MessageLookupByLibrary.simpleMessage(
+      "Create your free account",
+    ),
+    "authCreatingAccount": MessageLookupByLibrary.simpleMessage(
+      "Creating account…",
+    ),
+    "authDismiss": MessageLookupByLibrary.simpleMessage("Dismiss"),
+    "authEmail": MessageLookupByLibrary.simpleMessage("Email"),
+    "authEmailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid email address.",
+    ),
+    "authEmailTaken": MessageLookupByLibrary.simpleMessage(
+      "This email is already registered.",
+    ),
+    "authEmailVerified": MessageLookupByLibrary.simpleMessage(
+      "Email verified ✓",
+    ),
+    "authExploreAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Explore as guest",
+    ),
+    "authForgotPassword": MessageLookupByLibrary.simpleMessage(
+      "Forgot password?",
+    ),
+    "authFreeMembership": MessageLookupByLibrary.simpleMessage(
+      "Free membership",
+    ),
+    "authFullName": MessageLookupByLibrary.simpleMessage("Full name"),
+    "authFullNameHint": MessageLookupByLibrary.simpleMessage("Your name"),
+    "authHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Already have an account? Sign in",
+    ),
+    "authHidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
+    "authIveVerified": MessageLookupByLibrary.simpleMessage("I\'ve verified"),
+    "authLegal": m5,
+    "authLinkResent": MessageLookupByLibrary.simpleMessage(
+      "We sent the link again.",
+    ),
+    "authNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Please enter your name.",
+    ),
+    "authNewHere": MessageLookupByLibrary.simpleMessage(
+      "New here? Create an account",
+    ),
+    "authNotVerifiedYet": MessageLookupByLibrary.simpleMessage(
+      "Not verified yet — check your inbox and spam folder.",
+    ),
+    "authOffline": MessageLookupByLibrary.simpleMessage(
+      "No internet connection. Please try again.",
+    ),
+    "authOpenEmailApp": MessageLookupByLibrary.simpleMessage("Open email app"),
+    "authOr": MessageLookupByLibrary.simpleMessage("or"),
+    "authPassword": MessageLookupByLibrary.simpleMessage("Password"),
+    "authPasswordHint": MessageLookupByLibrary.simpleMessage(
+      "Enter your password",
+    ),
+    "authPasswordRequired": MessageLookupByLibrary.simpleMessage(
+      "Enter your password.",
+    ),
+    "authPasswordRule": MessageLookupByLibrary.simpleMessage(
+      "At least 8 characters",
+    ),
+    "authPasswordTooLong": MessageLookupByLibrary.simpleMessage(
+      "This password is too long.",
+    ),
+    "authPasswordTooShort": MessageLookupByLibrary.simpleMessage(
+      "Use at least 8 characters.",
+    ),
+    "authPrivacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "authResend": MessageLookupByLibrary.simpleMessage("Resend"),
+    "authResendEmail": MessageLookupByLibrary.simpleMessage("Resend email"),
+    "authResendEmailIn": m6,
+    "authResendLink": MessageLookupByLibrary.simpleMessage("Resend link"),
+    "authResendLinkIn": m7,
+    "authResetCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "Create an account",
+    ),
+    "authResetSentTo": m8,
+    "authResetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Enter the email you signed up with and we\'ll send you a reset link.",
+    ),
+    "authResetTitle": MessageLookupByLibrary.simpleMessage(
+      "Reset your password",
+    ),
+    "authSendResetLink": MessageLookupByLibrary.simpleMessage(
+      "Send reset link",
+    ),
+    "authSending": MessageLookupByLibrary.simpleMessage("Sending…"),
+    "authShowPassword": MessageLookupByLibrary.simpleMessage("Show password"),
+    "authSignIn": MessageLookupByLibrary.simpleMessage("Sign in"),
+    "authSignInOrJoin": MessageLookupByLibrary.simpleMessage(
+      "Sign in or join free",
+    ),
+    "authSignInSubtitle": m9,
+    "authSignInTitle": m10,
+    "authSignInWithApple": MessageLookupByLibrary.simpleMessage(
+      "Sign in with Apple",
+    ),
+    "authSigningIn": MessageLookupByLibrary.simpleMessage("Signing in…"),
+    "authSkipForNow": MessageLookupByLibrary.simpleMessage("Skip for now"),
+    "authStampMember": MessageLookupByLibrary.simpleMessage("MEMBER"),
+    "authStampPassport": m11,
+    "authStampWelcome": MessageLookupByLibrary.simpleMessage("WELCOME"),
+    "authStartExploring": MessageLookupByLibrary.simpleMessage(
+      "Start exploring",
+    ),
+    "authTermsOfUse": MessageLookupByLibrary.simpleMessage("Terms of Use"),
+    "authUsesGoogle": MessageLookupByLibrary.simpleMessage(
+      "This account uses Google sign-in.",
+    ),
+    "authVerifyBanner": MessageLookupByLibrary.simpleMessage(
+      "Please verify your email — check your inbox.",
+    ),
+    "authVerifyBody": m12,
+    "authVerifySent": MessageLookupByLibrary.simpleMessage(
+      "Verification email sent. Check your inbox.",
+    ),
+    "authVerifyTitle": MessageLookupByLibrary.simpleMessage(
+      "Verify your email",
+    ),
+    "authWelcomeBackSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Sign in with the email and password you signed up with.",
+    ),
+    "authWelcomeBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Welcome back",
+    ),
+    "authWelcomeBody": m13,
+    "authWelcomeGreeting": m14,
+    "authWelcomeGreetingNoName": m15,
+    "authWrongCredentials": MessageLookupByLibrary.simpleMessage(
+      "Incorrect email or password.",
+    ),
     "avenueKShop": MessageLookupByLibrary.simpleMessage("Avenue K Shop"),
     "avenueKShopHours": MessageLookupByLibrary.simpleMessage(
       "10:00 am - 10:00 pm (Daily)",
@@ -180,6 +446,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contact": MessageLookupByLibrary.simpleMessage("Contact"),
     "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Continue with Google",
+    ),
     "currencyDescription": MessageLookupByLibrary.simpleMessage(
       "Malaysia’s currency unit is divided into two. The term Ringgit Malaysia (RM) is used to refer to paper money. The denominations are RM1, RM5, RM10, RM 20, RM 50 and RM100. Whereas the coins are referred to as sen (cents). The denominations are 5 sen, 10 sen, 20 sen and 50 sen.",
     ),
@@ -189,6 +458,58 @@ class MessageLookup extends MessageLookupByLibrary {
       "Dataran Merdeka, also known as Merdeka Square, is KL s most well-known landmark.",
     ),
     "december": MessageLookupByLibrary.simpleMessage("December"),
+    "deleteAccountButton": MessageLookupByLibrary.simpleMessage(
+      "Delete my account",
+    ),
+    "deleteAccountConfirmAction": MessageLookupByLibrary.simpleMessage(
+      "Delete",
+    ),
+    "deleteAccountConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Your account will be deleted permanently. This can\'t be undone.",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Delete your account?",
+    ),
+    "deleteAccountDeleting": MessageLookupByLibrary.simpleMessage(
+      "Deleting your account…",
+    ),
+    "deleteAccountDone": MessageLookupByLibrary.simpleMessage(
+      "Your account has been deleted",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Your account couldn\'t be deleted. Please try again.",
+    ),
+    "deleteAccountItemProfile": MessageLookupByLibrary.simpleMessage(
+      "Your account and profile: name, email, age group, country and interests",
+    ),
+    "deleteAccountItemSignIn": MessageLookupByLibrary.simpleMessage(
+      "Signing in to this account with email, Google or Apple",
+    ),
+    "deleteAccountKept": MessageLookupByLibrary.simpleMessage(
+      "Trips and bookmarks saved on this device stay on this device.",
+    ),
+    "deleteAccountNewsletter": m16,
+    "deleteAccountPasswordHelper": MessageLookupByLibrary.simpleMessage(
+      "Enter your password to confirm.",
+    ),
+    "deleteAccountSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "Your session has expired. Please sign in again.",
+    ),
+    "deleteAccountWarningBody": MessageLookupByLibrary.simpleMessage(
+      "Once your account is deleted it can\'t be recovered. To use member features again you\'ll need to create a new account.",
+    ),
+    "deleteAccountWarningTitle": MessageLookupByLibrary.simpleMessage(
+      "This can\'t be undone",
+    ),
+    "deleteAccountWebLink": MessageLookupByLibrary.simpleMessage(
+      "You can also delete your account on the web",
+    ),
+    "deleteAccountWhatHeading": MessageLookupByLibrary.simpleMessage(
+      "What gets deleted",
+    ),
+    "deleteAccountWrongPassword": MessageLookupByLibrary.simpleMessage(
+      "Incorrect password. Please try again.",
+    ),
     "dental": MessageLookupByLibrary.simpleMessage("Dental"),
     "dentalPro": MessageLookupByLibrary.simpleMessage(
       "DentalPro (Kuala Lumpur, Malaysia)",
@@ -239,7 +560,69 @@ class MessageLookup extends MessageLookupByLibrary {
     "ethnologyMuseumLocation": MessageLookupByLibrary.simpleMessage(
       "Jalan Damansara, Tasik Perdana, 50480 Kuala Lumpur",
     ),
+    "eventsAbout": MessageLookupByLibrary.simpleMessage("About this event"),
+    "eventsAlertsAllow": MessageLookupByLibrary.simpleMessage("Allow"),
+    "eventsAlertsBody": MessageLookupByLibrary.simpleMessage(
+      "We\'ll send you one notification a week when new free events are up. You can turn it off in Settings.",
+    ),
+    "eventsAlertsNotNow": MessageLookupByLibrary.simpleMessage("Not now"),
+    "eventsAlertsTitle": MessageLookupByLibrary.simpleMessage(
+      "Get alerts when new free events are posted?",
+    ),
+    "eventsAllDay": MessageLookupByLibrary.simpleMessage("All day"),
+    "eventsAllTitle": MessageLookupByLibrary.simpleMessage(
+      "Free events this week",
+    ),
+    "eventsClosePoster": MessageLookupByLibrary.simpleMessage("Close"),
+    "eventsEmpty": MessageLookupByLibrary.simpleMessage(
+      "New free events every Thursday",
+    ),
+    "eventsFree": MessageLookupByLibrary.simpleMessage("Free"),
+    "eventsFreeEntry": MessageLookupByLibrary.simpleMessage("Free entry"),
+    "eventsGuestCount": m17,
+    "eventsGuestCountBody": MessageLookupByLibrary.simpleMessage(
+      "Sign in free to see dates, venues and details.",
+    ),
+    "eventsGuestNoCount": m18,
+    "eventsGuestNoCountBody": MessageLookupByLibrary.simpleMessage(
+      "Sign in free to unlock them.",
+    ),
+    "eventsLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load events. Check your connection and try again.",
+    ),
+    "eventsMembersOnly": MessageLookupByLibrary.simpleMessage(
+      "Free events are for members",
+    ),
+    "eventsNotificationChannel": MessageLookupByLibrary.simpleMessage(
+      "Free events",
+    ),
+    "eventsOpenPoster": MessageLookupByLibrary.simpleMessage(
+      "Open poster full screen",
+    ),
+    "eventsPosterCredit": m19,
+    "eventsPosterOf": m20,
+    "eventsRetry": MessageLookupByLibrary.simpleMessage("Try again"),
+    "eventsShare": MessageLookupByLibrary.simpleMessage("Share"),
+    "eventsThisWeekTitle": m21,
+    "eventsToday": MessageLookupByLibrary.simpleMessage("Today"),
+    "eventsTomorrow": MessageLookupByLibrary.simpleMessage("Tomorrow"),
+    "eventsTonight": MessageLookupByLibrary.simpleMessage("Tonight"),
+    "exploreAll": MessageLookupByLibrary.simpleMessage("All"),
+    "exploreCategories": MessageLookupByLibrary.simpleMessage(
+      "Explore categories",
+    ),
+    "exploreEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nothing here yet. Pull down to refresh.",
+    ),
     "exploreKL": MessageLookupByLibrary.simpleMessage("Explore KL"),
+    "exploreLoadError": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load places. Check your connection and try again.",
+    ),
+    "exploreMyTrip": MessageLookupByLibrary.simpleMessage("My Trip"),
+    "exploreOffline": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing saved places.",
+    ),
+    "exploreRetry": MessageLookupByLibrary.simpleMessage("Try again"),
     "extremeSports": MessageLookupByLibrary.simpleMessage("Extreme Sports"),
     "february": MessageLookupByLibrary.simpleMessage("february"),
     "federalTerritoryMosque": MessageLookupByLibrary.simpleMessage(
@@ -292,7 +675,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greetingGuestName": MessageLookupByLibrary.simpleMessage("traveller"),
     "greetingMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "greetingNight": MessageLookupByLibrary.simpleMessage("Good night"),
-    "greetingWithName": m1,
+    "greetingWithName": m22,
     "guanDiTemple": MessageLookupByLibrary.simpleMessage("Guan Di Temple"),
     "guanDiTempleHours": MessageLookupByLibrary.simpleMessage(
       "8.30 am - 5.30 pm (Weekdays) / Closed on Weekends",
@@ -300,6 +683,49 @@ class MessageLookup extends MessageLookupByLibrary {
     "guanDiTempleLocation": MessageLookupByLibrary.simpleMessage(
       "168, Jalan Tun H S Lee, City Centre, 50000 Kuala Lumpur",
     ),
+    "guestBecomeMember": MessageLookupByLibrary.simpleMessage(
+      "Become a member, it\'s free",
+    ),
+    "guestDailyQuiz": MessageLookupByLibrary.simpleMessage("Daily KL Quiz"),
+    "guestEbooksFreeTitle": MessageLookupByLibrary.simpleMessage(
+      "Read every e-book for free",
+    ),
+    "guestEbooksLabel": MessageLookupByLibrary.simpleMessage(
+      "KL The Guide E-Books",
+    ),
+    "guestEbooksTitle": MessageLookupByLibrary.simpleMessage(
+      "Sign in to unlock all e-books",
+    ),
+    "guestExplorerName": MessageLookupByLibrary.simpleMessage("Explorer"),
+    "guestLockedEbooks": MessageLookupByLibrary.simpleMessage("Locked E-Books"),
+    "guestMemberPitch": MessageLookupByLibrary.simpleMessage(
+      "Free to join. Landmark stamps and a daily quiz are coming soon.",
+    ),
+    "guestMembersOnly": MessageLookupByLibrary.simpleMessage("Members only"),
+    "guestMode": MessageLookupByLibrary.simpleMessage("Guest Mode"),
+    "guestNotNow": MessageLookupByLibrary.simpleMessage("Not now"),
+    "guestOpenForGuests": MessageLookupByLibrary.simpleMessage(
+      "Open for guests",
+    ),
+    "guestOtherSignIn": MessageLookupByLibrary.simpleMessage(
+      "Other sign-in options",
+    ),
+    "guestPassportLabel": MessageLookupByLibrary.simpleMessage("KL Passport"),
+    "guestPreviewHint": MessageLookupByLibrary.simpleMessage("Tap locked item"),
+    "guestPreviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Free & Member Preview",
+    ),
+    "guestReadEbooks": MessageLookupByLibrary.simpleMessage("Read e-books"),
+    "guestSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Search places, food, events...",
+    ),
+    "guestSearchLabel": MessageLookupByLibrary.simpleMessage(
+      "Search Kuala Lumpur",
+    ),
+    "guestSignInToUnlock": MessageLookupByLibrary.simpleMessage(
+      "Sign in to unlock",
+    ),
+    "guestUnlockFeature": m23,
     "healthcare": MessageLookupByLibrary.simpleMessage("Healthcare"),
     "heliLoungeBar": MessageLookupByLibrary.simpleMessage("Heli Lounge Bar"),
     "heliLoungeBarLocation": MessageLookupByLibrary.simpleMessage(
@@ -672,6 +1098,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "november": MessageLookupByLibrary.simpleMessage("November"),
     "october": MessageLookupByLibrary.simpleMessage("October"),
+    "onboardingGetStarted": MessageLookupByLibrary.simpleMessage("Get started"),
+    "onboardingNext": MessageLookupByLibrary.simpleMessage("Next"),
+    "onboardingSkip": MessageLookupByLibrary.simpleMessage("Skip"),
+    "onboardingSlide1Body": m24,
+    "onboardingSlide1Title": m25,
+    "onboardingSlide2Body": MessageLookupByLibrary.simpleMessage(
+      "Find places in Explore, check the details, and add them to My Trip, day by day, with times and reminders.",
+    ),
+    "onboardingSlide2Title": m26,
+    "onboardingSlide3Body": m27,
+    "onboardingSlide3Title": MessageLookupByLibrary.simpleMessage(
+      "Read the guide, ask Travel Buddy",
+    ),
+    "onboardingSlideOf": m28,
     "open24Hours": MessageLookupByLibrary.simpleMessage(
       "Open 24 hours (Daily)",
     ),
@@ -737,6 +1177,25 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phone": MessageLookupByLibrary.simpleMessage("Phone"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("Pick a Language"),
+    "placeAddToTrip": MessageLookupByLibrary.simpleMessage("Add to My Trip"),
+    "placeAddedToDay": m29,
+    "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Already added"),
+    "placeAlreadyInDay": m30,
+    "placeBack": MessageLookupByLibrary.simpleMessage("Back"),
+    "placeChooseDay": MessageLookupByLibrary.simpleMessage("Add to which day?"),
+    "placeClosed": MessageLookupByLibrary.simpleMessage("Closed"),
+    "placeDayCount": m31,
+    "placeNewDay": MessageLookupByLibrary.simpleMessage("New day"),
+    "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Open in Maps"),
+    "placeOpenNow": MessageLookupByLibrary.simpleMessage("Open now"),
+    "placePhotoOf": m32,
+    "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
+      "Removed from saved",
+    ),
+    "placeSave": MessageLookupByLibrary.simpleMessage("Save place"),
+    "placeSavedToast": MessageLookupByLibrary.simpleMessage("Saved"),
+    "placeUnsave": MessageLookupByLibrary.simpleMessage("Remove from saved"),
+    "placeViewTrip": MessageLookupByLibrary.simpleMessage("View trip"),
     "placesOfWorship": MessageLookupByLibrary.simpleMessage(
       "Places Of Worship",
     ),
@@ -756,6 +1215,78 @@ class MessageLookup extends MessageLookupByLibrary {
       "Press back again to exit",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
+    "profileAccount": MessageLookupByLibrary.simpleMessage("Account"),
+    "profileAgeBelow18": MessageLookupByLibrary.simpleMessage("Below 18"),
+    "profileAgeGroup": MessageLookupByLibrary.simpleMessage("Age group"),
+    "profileAgeRequired": MessageLookupByLibrary.simpleMessage(
+      "Please choose your age group",
+    ),
+    "profileComingSoon": MessageLookupByLibrary.simpleMessage("Coming soon"),
+    "profileCompleteHint": MessageLookupByLibrary.simpleMessage(
+      "Add your age group, country and interests",
+    ),
+    "profileCountry": MessageLookupByLibrary.simpleMessage("Country"),
+    "profileCountryRequired": MessageLookupByLibrary.simpleMessage(
+      "Please select your country",
+    ),
+    "profileDarkMode": MessageLookupByLibrary.simpleMessage("Dark mode"),
+    "profileDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "Delete account",
+    ),
+    "profileDisplayName": MessageLookupByLibrary.simpleMessage("Display name"),
+    "profileDisplayNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Please enter a display name",
+    ),
+    "profileEdit": MessageLookupByLibrary.simpleMessage("Edit profile"),
+    "profileInterestAttractions": MessageLookupByLibrary.simpleMessage(
+      "Attractions",
+    ),
+    "profileInterestCulture": MessageLookupByLibrary.simpleMessage("Culture"),
+    "profileInterestEvents": MessageLookupByLibrary.simpleMessage("Events"),
+    "profileInterestFood": MessageLookupByLibrary.simpleMessage("Food"),
+    "profileInterestNature": MessageLookupByLibrary.simpleMessage("Nature"),
+    "profileInterestNightlife": MessageLookupByLibrary.simpleMessage(
+      "Nightlife",
+    ),
+    "profileInterestShopping": MessageLookupByLibrary.simpleMessage("Shopping"),
+    "profileInterests": MessageLookupByLibrary.simpleMessage("Interests"),
+    "profileInterestsHint": MessageLookupByLibrary.simpleMessage(
+      "Pick as many as you like",
+    ),
+    "profileLogout": MessageLookupByLibrary.simpleMessage("Log out"),
+    "profileLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "Your saved places and trip stay on this device.",
+    ),
+    "profileLogoutTitle": MessageLookupByLibrary.simpleMessage("Log out?"),
+    "profileMemberFallback": MessageLookupByLibrary.simpleMessage(
+      "KL Buddy member",
+    ),
+    "profileMyTrip": MessageLookupByLibrary.simpleMessage("My Trip itinerary"),
+    "profileNewsletter": MessageLookupByLibrary.simpleMessage(
+      "Send me monthly KL updates",
+    ),
+    "profileNoCountry": MessageLookupByLibrary.simpleMessage(
+      "No countries found",
+    ),
+    "profilePointsStamps": m33,
+    "profilePrivacy": MessageLookupByLibrary.simpleMessage("Privacy settings"),
+    "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
+      "Manage how ads use your data",
+    ),
+    "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
+      "No privacy choices are needed for your region.",
+    ),
+    "profileSaved": m34,
+    "profileSavedPlaces": m35,
+    "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
+      "Search countries",
+    ),
+    "profileSignedInWith": m36,
+    "profileState": MessageLookupByLibrary.simpleMessage("State (optional)"),
+    "profileStateNone": MessageLookupByLibrary.simpleMessage("Not specified"),
+    "profileSystem": MessageLookupByLibrary.simpleMessage("System"),
+    "profileTitle": MessageLookupByLibrary.simpleMessage("Profile"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("Profile updated"),
     "promotionalPopups": MessageLookupByLibrary.simpleMessage(
       "Promotional Popups",
     ),
@@ -856,6 +1387,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Spend The Night Out",
     ),
+    "splashBegin": m37,
+    "splashTagline": m38,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Sri Kandaswamy Temple",
     ),
@@ -932,6 +1465,65 @@ class MessageLookup extends MessageLookupByLibrary {
       "Top Places to Stay",
     ),
     "travelTips": MessageLookupByLibrary.simpleMessage("Travel Tips"),
+    "tripAddCost": MessageLookupByLibrary.simpleMessage("Add cost"),
+    "tripAddDay": MessageLookupByLibrary.simpleMessage("Add day"),
+    "tripChangeReminder": MessageLookupByLibrary.simpleMessage(
+      "Change reminder",
+    ),
+    "tripChooseDay": MessageLookupByLibrary.simpleMessage("Move to which day?"),
+    "tripCostInvalid": MessageLookupByLibrary.simpleMessage(
+      "Enter an amount like 25 or 25.50",
+    ),
+    "tripCostTitle": MessageLookupByLibrary.simpleMessage("Estimated cost"),
+    "tripCostTooLarge": MessageLookupByLibrary.simpleMessage(
+      "That amount is too large",
+    ),
+    "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nothing planned for this day yet.",
+    ),
+    "tripDayTotal": m39,
+    "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Open any place and tap Add to My Trip to plan your days here.",
+    ),
+    "tripEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Your trip is empty",
+    ),
+    "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("Explore places"),
+    "tripMore": MessageLookupByLibrary.simpleMessage("More options"),
+    "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
+      "Move to another day",
+    ),
+    "tripMovedTo": m40,
+    "tripReminderBody": m41,
+    "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
+      "Trip reminders",
+    ),
+    "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
+      "Notifications are off for KL The Guide",
+    ),
+    "tripReminderOn": m42,
+    "tripReminderPast": MessageLookupByLibrary.simpleMessage(
+      "Choose a time in the future",
+    ),
+    "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
+      "Reminder removed",
+    ),
+    "tripReminderSet": m43,
+    "tripRemoveDay": m44,
+    "tripRemoveDayBody": m45,
+    "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Remove from trip"),
+    "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
+      "Remove reminder",
+    ),
+    "tripRemoved": m46,
+    "tripReorder": MessageLookupByLibrary.simpleMessage("Drag to reorder"),
+    "tripSetReminder": MessageLookupByLibrary.simpleMessage("Set reminder"),
+    "tripShare": MessageLookupByLibrary.simpleMessage("Share trip"),
+    "tripShareHeading": MessageLookupByLibrary.simpleMessage(
+      "My Trip — KL The Guide",
+    ),
+    "tripTitle": MessageLookupByLibrary.simpleMessage("My KL Trip"),
+    "tripTotal": m47,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "The National Monument commemorates Malaysia s fallen soldiers during the struggle for independence...",
     ),

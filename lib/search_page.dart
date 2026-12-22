@@ -1,13 +1,17 @@
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/data/models/place.dart';
+import 'package:kltheguide/features/place/place_detail_page.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/models/listing_item.dart';
 import 'package:kltheguide/models/nearby_place.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/services/location_service.dart';
 import 'package:kltheguide/services/maps_service.dart';
+import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/services/near_me_query.dart';
 import 'package:kltheguide/services/recent_searches_service.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
@@ -511,6 +515,13 @@ class _SearchPageState extends State<SearchPage> {
                       results[index].item,
                       index: index,
                       category: results[index].category,
+                      onTap: () => pushWithAd(
+                        context,
+                        PlaceDetailPage.route(Place.fromListingItem(
+                          results[index].item,
+                          category: results[index].category,
+                        )),
+                      ),
                     ),
                   ),
                 ),
@@ -944,6 +955,7 @@ class _NearbyPlaceCard extends StatelessWidget {
                     child: place.image.isEmpty
                         ? _placeholder()
                         : CachedNetworkImage(
+                            cacheManager: AppImageCache.instance,
                             imageUrl: place.image,
                             fit: BoxFit.cover,
                             memCacheWidth: 300,

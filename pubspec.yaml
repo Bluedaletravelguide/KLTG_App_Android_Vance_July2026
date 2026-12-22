@@ -41,7 +41,6 @@ dependencies:
   image: ^4.5.4
   flutter_map: ^7.0.2
   latlong2: ^0.9.1
-  onesignal_flutter: ^5.3.3
   share_plus: ^12.0.2
   auto_size_text: ^3.0.0
   file_picker: ^8.1.7
@@ -54,6 +53,9 @@ dependencies:
   firebase_core: ^3.15.1
   firebase_analytics: ^11.5.2
   shared_preferences_android: ^2.4.13
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  firebase_messaging: ^15.2.10
   
 dev_dependencies:
   flutter_test:
@@ -73,7 +75,9 @@ flutter:
   assets:
     - assets/images/
     - assets/models/landmarks_labels.txt
-    - assets/brand/
+    # Only what the app shows; the splash images and logo source in
+    # assets/brand/ are build inputs (tool/make_splash_images.dart).
+    - assets/brand/kl_skyline_wide.svg
   fonts:
     - family: MyFlutterApp
       fonts:
