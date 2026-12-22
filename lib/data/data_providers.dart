@@ -12,6 +12,7 @@ import 'package:kltheguide/data/repositories/explore_repository.dart';
 import 'package:kltheguide/data/repositories/home_repository.dart';
 import 'package:kltheguide/data/repositories/order_repository.dart';
 import 'package:kltheguide/data/repositories/place_repository.dart';
+import 'package:kltheguide/data/repositories/points_repository.dart';
 import 'package:kltheguide/data/repositories/push_repository.dart';
 import 'package:kltheguide/data/repositories/travel_buddy_repository.dart';
 import 'package:kltheguide/data/repositories/trip_repository.dart';
@@ -69,6 +70,9 @@ List<SingleChildWidget> buildDataProviders({
           apiClient: context.read(),
           cache: context.read(),
         ),
+      ),
+      Provider<PointsRepository>(
+        create: (context) => PointsRepository(apiClient: context.read()),
       ),
       Provider<VoucherRepository>(
         create: (context) => VoucherRepository(apiClient: context.read()),
